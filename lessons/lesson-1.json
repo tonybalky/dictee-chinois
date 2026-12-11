@@ -11,7 +11,9 @@
     "zh": "我給你介紹一下。",
     "py": "Wǒ gěi nǐ jièshào yíxià.",
     "en": "Let me introduce (someone) to you."
-   }
+   },
+   "audio": "audio/lesson-1/1.mp3",
+   "exAudio": "audio/lesson-1/1-ex.mp3"
   },
   {
    "zh": "介紹",
@@ -22,7 +24,9 @@
     "zh": "我來介紹我的朋友。",
     "py": "Wǒ lái jièshào wǒ de péngyǒu.",
     "en": "Let me introduce my friend."
-   }
+   },
+   "audio": "audio/lesson-1/2.mp3",
+   "exAudio": "audio/lesson-1/2-ex.mp3"
   },
   {
    "zh": "點菜",
@@ -33,7 +37,9 @@
     "zh": "你們要點菜嗎？",
     "py": "Nǐmen yào diǎncài ma?",
     "en": "Would you like to order?"
-   }
+   },
+   "audio": "audio/lesson-1/3.mp3",
+   "exAudio": "audio/lesson-1/3-ex.mp3"
   },
   {
    "zh": "魚",
@@ -44,7 +50,9 @@
     "zh": "我很喜歡吃魚。",
     "py": "Wǒ hěn xǐhuān chī yú.",
     "en": "I really like eating fish."
-   }
+   },
+   "audio": "audio/lesson-1/4.mp3",
+   "exAudio": "audio/lesson-1/4-ex.mp3"
   },
   {
    "zh": "非常",
@@ -55,7 +63,9 @@
     "zh": "這家餐廳的菜非常好吃。",
     "py": "Zhè jiā cāntīng de cài fēicháng hǎochī.",
     "en": "The food at this restaurant is extremely good."
-   }
+   },
+   "audio": "audio/lesson-1/5.mp3",
+   "exAudio": "audio/lesson-1/5-ex.mp3"
   },
   {
    "zh": "對",
@@ -66,7 +76,9 @@
     "zh": "他對我很好。",
     "py": "Tā duì wǒ hěn hǎo.",
     "en": "He is very kind to me."
-   }
+   },
+   "audio": "audio/lesson-1/6.mp3",
+   "exAudio": "audio/lesson-1/6-ex.mp3"
   },
   {
    "zh": "牛肉",
@@ -77,7 +89,9 @@
     "zh": "我想吃牛肉麵。",
     "py": "Wǒ xiǎng chī niúròu miàn.",
     "en": "I want to eat beef noodles."
-   }
+   },
+   "audio": "audio/lesson-1/7.mp3",
+   "exAudio": "audio/lesson-1/7-ex.mp3"
   },
   {
    "zh": "青菜",
@@ -88,7 +102,9 @@
     "zh": "多吃青菜對身體好。",
     "py": "Duō chī qīngcài duì shēntǐ hǎo.",
     "en": "Eating more vegetables is good for your health."
-   }
+   },
+   "audio": "audio/lesson-1/8.mp3",
+   "exAudio": "audio/lesson-1/8-ex.mp3"
   },
   {
    "zh": "雞",
@@ -99,7 +115,9 @@
     "zh": "這道雞很好吃。",
     "py": "Zhè dào jī hěn hǎochī.",
     "en": "This chicken dish is delicious."
-   }
+   },
+   "audio": "audio/lesson-1/9.mp3",
+   "exAudio": "audio/lesson-1/9-ex.mp3"
   },
   {
    "zh": "湯",
@@ -110,7 +128,9 @@
     "zh": "你要不要喝湯？",
     "py": "Nǐ yào bú yào hē tāng?",
     "en": "Would you like some soup?"
-   }
+   },
+   "audio": "audio/lesson-1/10.mp3",
+   "exAudio": "audio/lesson-1/10-ex.mp3"
   },
   {
    "zh": "信",
@@ -121,7 +141,9 @@
     "zh": "我給媽媽寫了一封信。",
     "py": "Wǒ gěi māma xiěle yì fēng xìn.",
     "en": "I wrote a letter to my mom."
-   }
+   },
+   "audio": "audio/lesson-1/11.mp3",
+   "exAudio": "audio/lesson-1/11-ex.mp3"
   },
   {
    "zh": "替",
@@ -132,7 +154,9 @@
     "zh": "請替我謝謝他。",
     "py": "Qǐng tì wǒ xièxie tā.",
     "en": "Please thank him for me."
-   }
+   },
+   "audio": "audio/lesson-1/12.mp3",
+   "exAudio": "audio/lesson-1/12-ex.mp3"
   },
   {
    "zh": "問……好",
@@ -143,7 +167,9 @@
     "zh": "請幫我問你父母好。",
     "py": "Qǐng bāng wǒ wèn nǐ fùmǔ hǎo.",
     "en": "Please give my regards to your parents."
-   }
+   },
+   "audio": "audio/lesson-1/13.mp3",
+   "exAudio": "audio/lesson-1/13-ex.mp3"
   },
   {
    "zh": "這麼",
@@ -154,7 +180,9 @@
     "zh": "今天怎麼這麼熱？",
     "py": "Jīntiān zěnme zhème rè?",
     "en": "Why is it so hot today?"
-   }
+   },
+   "audio": "audio/lesson-1/14.mp3",
+   "exAudio": "audio/lesson-1/14-ex.mp3"
   },
   {
    "zh": "自己",
@@ -165,7 +193,9 @@
     "zh": "我常常自己做飯。",
     "py": "Wǒ chángcháng zìjǐ zuòfàn.",
     "en": "I often cook for myself."
-   }
+   },
+   "audio": "audio/lesson-1/15.mp3",
+   "exAudio": "audio/lesson-1/15-ex.mp3"
   },
   {
    "zh": "哪裡",
@@ -176,7 +206,9 @@
     "zh": "你的中文很好！——哪裡，哪裡。",
     "py": "Nǐ de Zhōngwén hěn hǎo! — Nǎlǐ, nǎlǐ.",
     "en": "Your Chinese is very good! — Oh, not at all."
-   }
+   },
+   "audio": "audio/lesson-1/16.mp3",
+   "exAudio": "audio/lesson-1/16-ex.mp3"
   },
   {
    "zh": "碗",
@@ -187,7 +219,9 @@
     "zh": "我要一碗牛肉麵。",
     "py": "Wǒ yào yì wǎn niúròu miàn.",
     "en": "I'd like a bowl of beef noodles."
-   }
+   },
+   "audio": "audio/lesson-1/17.mp3",
+   "exAudio": "audio/lesson-1/17-ex.mp3"
   },
   {
    "zh": "飽",
@@ -198,7 +232,9 @@
     "zh": "我吃飽了，謝謝。",
     "py": "Wǒ chī bǎo le, xièxie.",
     "en": "I'm full, thank you."
-   }
+   },
+   "audio": "audio/lesson-1/18.mp3",
+   "exAudio": "audio/lesson-1/18-ex.mp3"
   },
   {
    "zh": "大家",
@@ -209,7 +245,9 @@
     "zh": "大家好！",
     "py": "Dàjiā hǎo!",
     "en": "Hello, everyone!"
-   }
+   },
+   "audio": "audio/lesson-1/19.mp3",
+   "exAudio": "audio/lesson-1/19-ex.mp3"
   },
   {
    "zh": "有用",
@@ -220,7 +258,9 @@
     "zh": "這本書很有用。",
     "py": "Zhè běn shū hěn yǒuyòng.",
     "en": "This book is very useful."
-   }
+   },
+   "audio": "audio/lesson-1/20.mp3",
+   "exAudio": "audio/lesson-1/20-ex.mp3"
   },
   {
    "zh": "慢用",
@@ -231,7 +271,9 @@
     "zh": "菜來了，請慢用。",
     "py": "Cài lái le, qǐng mànyòng.",
     "en": "Here's your food — enjoy your meal."
-   }
+   },
+   "audio": "audio/lesson-1/21.mp3",
+   "exAudio": "audio/lesson-1/21-ex.mp3"
   },
   {
    "zh": "水果",
@@ -242,7 +284,9 @@
     "zh": "台灣的水果很甜。",
     "py": "Táiwān de shuǐguǒ hěn tián.",
     "en": "Taiwan's fruit is very sweet."
-   }
+   },
+   "audio": "audio/lesson-1/22.mp3",
+   "exAudio": "audio/lesson-1/22-ex.mp3"
   },
   {
    "zh": "筷子",
@@ -253,7 +297,9 @@
     "zh": "你會用筷子嗎？",
     "py": "Nǐ huì yòng kuàizi ma?",
     "en": "Can you use chopsticks?"
-   }
+   },
+   "audio": "audio/lesson-1/23.mp3",
+   "exAudio": "audio/lesson-1/23-ex.mp3"
   },
   {
    "zh": "刀叉",
@@ -264,7 +310,9 @@
     "zh": "吃牛排要用刀叉。",
     "py": "Chī niúpái yào yòng dāochā.",
     "en": "You eat steak with a knife and fork."
-   }
+   },
+   "audio": "audio/lesson-1/24.mp3",
+   "exAudio": "audio/lesson-1/24-ex.mp3"
   },
   {
    "zh": "湯匙",
@@ -275,7 +323,9 @@
     "zh": "請給我一支湯匙。",
     "py": "Qǐng gěi wǒ yì zhī tāngchí.",
     "en": "Please give me a spoon."
-   }
+   },
+   "audio": "audio/lesson-1/25.mp3",
+   "exAudio": "audio/lesson-1/25-ex.mp3"
   },
   {
    "zh": "句",
@@ -286,7 +336,9 @@
     "zh": "這句話是什麼意思？",
     "py": "Zhè jù huà shì shénme yìsi?",
     "en": "What does this sentence mean?"
-   }
+   },
+   "audio": "audio/lesson-1/26.mp3",
+   "exAudio": "audio/lesson-1/26-ex.mp3"
   },
   {
    "zh": "封",
@@ -297,7 +349,9 @@
     "zh": "我收到了一封信。",
     "py": "Wǒ shōudàole yì fēng xìn.",
     "en": "I received a letter."
-   }
+   },
+   "audio": "audio/lesson-1/27.mp3",
+   "exAudio": "audio/lesson-1/27-ex.mp3"
   },
   {
    "zh": "毛筆",
@@ -308,7 +362,9 @@
     "zh": "他會用毛筆寫字。",
     "py": "Tā huì yòng máobǐ xiězì.",
     "en": "He can write with a calligraphy brush."
-   }
+   },
+   "audio": "audio/lesson-1/28.mp3",
+   "exAudio": "audio/lesson-1/28-ex.mp3"
   }
  ]
 }

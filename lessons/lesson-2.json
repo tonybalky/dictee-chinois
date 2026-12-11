@@ -1,0 +1,435 @@
+{
+ "id": "lesson-2",
+ "title": "Lesson 3",
+ "words": [
+  {
+   "zh": "以後",
+   "py": "yǐhòu",
+   "en": "afterwards, later",
+   "tag": "ADV",
+   "ex": {
+    "zh": "我們以後再見面。",
+    "py": "Wǒmen yǐhòu zài jiànmiàn.",
+    "en": "Let's meet again later."
+   },
+   "audio": "audio/lesson-2/1.mp3",
+   "exAudio": "audio/lesson-2/1-ex.mp3"
+  },
+  {
+   "zh": "打電話",
+   "py": "dǎ diànhuà",
+   "en": "to make a phone call",
+   "tag": "VO",
+   "ex": {
+    "zh": "我要打電話給他。",
+    "py": "Wǒ yào dǎ diànhuà gěi tā.",
+    "en": "I want to call him."
+   },
+   "audio": "audio/lesson-2/2.mp3",
+   "exAudio": "audio/lesson-2/2-ex.mp3"
+  },
+  {
+   "zh": "喂",
+   "py": "wéi",
+   "en": "hello (on phone)",
+   "tag": "P",
+   "ex": {
+    "zh": "喂，請問是誰？",
+    "py": "Wéi, qǐngwèn shì shéi?",
+    "en": "Hello, may I ask who's calling?"
+   },
+   "audio": "audio/lesson-2/3.mp3",
+   "exAudio": "audio/lesson-2/3-ex.mp3"
+  },
+  {
+   "zh": "借",
+   "py": "jiè",
+   "en": "to borrow / to lend",
+   "tag": "V",
+   "ex": {
+    "zh": "我可以借你的筆嗎？",
+    "py": "Wǒ kěyǐ jiè nǐ de bǐ ma?",
+    "en": "Can I borrow your pen?"
+   },
+   "audio": "audio/lesson-2/4.mp3",
+   "exAudio": "audio/lesson-2/4-ex.mp3"
+  },
+  {
+   "zh": "以前",
+   "py": "yǐqián",
+   "en": "before, previously",
+   "tag": "ADV",
+   "ex": {
+    "zh": "我以前住在台灣。",
+    "py": "Wǒ yǐqián zhù zài Táiwān.",
+    "en": "I used to live in Taiwan."
+   },
+   "audio": "audio/lesson-2/5.mp3",
+   "exAudio": "audio/lesson-2/5-ex.mp3"
+  },
+  {
+   "zh": "大概",
+   "py": "dàgài",
+   "en": "probably",
+   "tag": "ADV",
+   "ex": {
+    "zh": "大概五點會到。",
+    "py": "Dàgài wǔ diǎn huì dào.",
+    "en": "Will probably arrive around 5 o'clock."
+   },
+   "audio": "audio/lesson-2/6.mp3",
+   "exAudio": "audio/lesson-2/6-ex.mp3"
+  },
+  {
+   "zh": "麻煩",
+   "py": "máfan",
+   "en": "troublesome",
+   "tag": "SV",
+   "ex": {
+    "zh": "這個問題很麻煩。",
+    "py": "Zhège wèntí hěn máfan.",
+    "en": "This problem is troublesome."
+   },
+   "audio": "audio/lesson-2/7.mp3",
+   "exAudio": "audio/lesson-2/7-ex.mp3"
+  },
+  {
+   "zh": "煩",
+   "py": "fán",
+   "en": "to be annoyed",
+   "tag": "SV",
+   "ex": {
+    "zh": "別煩我。",
+    "py": "Bié fán wǒ.",
+    "en": "Don't annoy me."
+   },
+   "audio": "audio/lesson-2/8.mp3",
+   "exAudio": "audio/lesson-2/8-ex.mp3"
+  },
+  {
+   "zh": "告訴",
+   "py": "gàosù",
+   "en": "to tell",
+   "tag": "V",
+   "ex": {
+    "zh": "請告訴我真相。",
+    "py": "Qǐng gàosù wǒ zhēnxiàng.",
+    "en": "Please tell me the truth."
+   },
+   "audio": "audio/lesson-2/9.mp3",
+   "exAudio": "audio/lesson-2/9-ex.mp3"
+  },
+  {
+   "zh": "過",
+   "py": "guò",
+   "en": "experience marker",
+   "tag": "PART",
+   "ex": {
+    "zh": "我去過台灣。",
+    "py": "Wǒ qù guò Táiwān.",
+    "en": "I have been to Taiwan."
+   },
+   "audio": "audio/lesson-2/10.mp3",
+   "exAudio": "audio/lesson-2/10-ex.mp3"
+  },
+  {
+   "zh": "記得",
+   "py": "jìde",
+   "en": "to remember",
+   "tag": "V",
+   "ex": {
+    "zh": "我記得你的名字。",
+    "py": "Wǒ jìde nǐ de míngzì.",
+    "en": "I remember your name."
+   },
+   "audio": "audio/lesson-2/11.mp3",
+   "exAudio": "audio/lesson-2/11-ex.mp3"
+  },
+  {
+   "zh": "中學",
+   "py": "zhōngxué",
+   "en": "middle school",
+   "tag": "N",
+   "ex": {
+    "zh": "我妹妹在中學。",
+    "py": "Wǒ mèimei zài zhōngxué.",
+    "en": "My younger sister is in middle school."
+   },
+   "audio": "audio/lesson-2/12.mp3",
+   "exAudio": "audio/lesson-2/12-ex.mp3"
+  },
+  {
+   "zh": "又",
+   "py": "yòu",
+   "en": "again",
+   "tag": "ADV",
+   "ex": {
+    "zh": "他又遲到了。",
+    "py": "Tā yòu chídào le.",
+    "en": "He is late again."
+   },
+   "audio": "audio/lesson-2/13.mp3",
+   "exAudio": "audio/lesson-2/13-ex.mp3"
+  },
+  {
+   "zh": "認識",
+   "py": "rènshi",
+   "en": "to know (person)",
+   "tag": "V",
+   "ex": {
+    "zh": "我認識這個人。",
+    "py": "Wǒ rènshi zhège rén.",
+    "en": "I know this person."
+   },
+   "audio": "audio/lesson-2/14.mp3",
+   "exAudio": "audio/lesson-2/14-ex.mp3"
+  },
+  {
+   "zh": "認得",
+   "py": "rènde",
+   "en": "to recognize",
+   "tag": "V",
+   "ex": {
+    "zh": "我認得這個字。",
+    "py": "Wǒ rènde zhège zì.",
+    "en": "I recognize this character."
+   },
+   "audio": "audio/lesson-2/15.mp3",
+   "exAudio": "audio/lesson-2/15-ex.mp3"
+  },
+  {
+   "zh": "次",
+   "py": "cì",
+   "en": "time (measure word)",
+   "tag": "MW",
+   "ex": {
+    "zh": "這是第一次。",
+    "py": "Zhè shì dì yī cì.",
+    "en": "This is the first time."
+   },
+   "audio": "audio/lesson-2/16.mp3",
+   "exAudio": "audio/lesson-2/16-ex.mp3"
+  },
+  {
+   "zh": "本來",
+   "py": "běnlái",
+   "en": "originally",
+   "tag": "ADV",
+   "ex": {
+    "zh": "我本來要去，後來不去了。",
+    "py": "Wǒ běnlái yào qù, hòulái bù qù le.",
+    "en": "I was going to go, but later I didn't."
+   },
+   "audio": "audio/lesson-2/17.mp3",
+   "exAudio": "audio/lesson-2/17-ex.mp3"
+  },
+  {
+   "zh": "後來",
+   "py": "hòulái",
+   "en": "later, afterwards",
+   "tag": "ADV",
+   "ex": {
+    "zh": "後來他來了。",
+    "py": "Hòulái tā lái le.",
+    "en": "Later he came."
+   },
+   "audio": "audio/lesson-2/18.mp3",
+   "exAudio": "audio/lesson-2/18-ex.mp3"
+  },
+  {
+   "zh": "恐怕",
+   "py": "kǒngpà",
+   "en": "I'm afraid that",
+   "tag": "ADV",
+   "ex": {
+    "zh": "恐怕要下雨了。",
+    "py": "Kǒngpà yào xiàyǔ le.",
+    "en": "I'm afraid it's going to rain."
+   },
+   "audio": "audio/lesson-2/19.mp3",
+   "exAudio": "audio/lesson-2/19-ex.mp3"
+  },
+  {
+   "zh": "怕",
+   "py": "pà",
+   "en": "to fear",
+   "tag": "V",
+   "ex": {
+    "zh": "我不怕困難。",
+    "py": "Wǒ bù pà kùnnán.",
+    "en": "I'm not afraid of difficulties."
+   },
+   "audio": "audio/lesson-2/20.mp3",
+   "exAudio": "audio/lesson-2/20-ex.mp3"
+  },
+  {
+   "zh": "決定",
+   "py": "juédìng",
+   "en": "to decide / decision",
+   "tag": "V",
+   "ex": {
+    "zh": "我決定去台灣。",
+    "py": "Wǒ juédìng qù Táiwān.",
+    "en": "I decided to go to Taiwan."
+   },
+   "audio": "audio/lesson-2/21.mp3",
+   "exAudio": "audio/lesson-2/21-ex.mp3"
+  },
+  {
+   "zh": "接電話",
+   "py": "jiē diànhuà",
+   "en": "to answer the phone",
+   "tag": "VO",
+   "ex": {
+    "zh": "請幫我接電話。",
+    "py": "Qǐng bāng wǒ jiē diànhuà.",
+    "en": "Please answer the phone for me."
+   },
+   "audio": "audio/lesson-2/22.mp3",
+   "exAudio": "audio/lesson-2/22-ex.mp3"
+  },
+  {
+   "zh": "見面",
+   "py": "jiànmiàn",
+   "en": "to meet",
+   "tag": "VO",
+   "ex": {
+    "zh": "我們明天見面。",
+    "py": "Wǒmen míngtiān jiànmiàn.",
+    "en": "We'll meet tomorrow."
+   },
+   "audio": "audio/lesson-2/23.mp3",
+   "exAudio": "audio/lesson-2/23-ex.mp3"
+  },
+  {
+   "zh": "留",
+   "py": "liú",
+   "en": "to leave / to stay",
+   "tag": "V",
+   "ex": {
+    "zh": "請留個字條。",
+    "py": "Qǐng liú gè zìtiáo.",
+    "en": "Please leave a note."
+   },
+   "audio": "audio/lesson-2/24.mp3",
+   "exAudio": "audio/lesson-2/24-ex.mp3"
+  },
+  {
+   "zh": "字條",
+   "py": "zìtiáo",
+   "en": "note, memo",
+   "tag": "N",
+   "ex": {
+    "zh": "我在桌上留了字條。",
+    "py": "Wǒ zài zhuō shàng liú le zìtiáo.",
+    "en": "I left a note on the desk."
+   },
+   "audio": "audio/lesson-2/25.mp3",
+   "exAudio": "audio/lesson-2/25-ex.mp3"
+  },
+  {
+   "zh": "號碼",
+   "py": "hàomǎ",
+   "en": "number",
+   "tag": "N",
+   "ex": {
+    "zh": "你的電話號碼是多少？",
+    "py": "Nǐ de diànhuà hàomǎ shì duōshǎo?",
+    "en": "What's your phone number?"
+   },
+   "audio": "audio/lesson-2/26.mp3",
+   "exAudio": "audio/lesson-2/26-ex.mp3"
+  },
+  {
+   "zh": "從前",
+   "py": "cóngqián",
+   "en": "formerly, in the past",
+   "tag": "ADV",
+   "ex": {
+    "zh": "從前這裡是公園。",
+    "py": "Cóngqián zhèlǐ shì gōngyuán.",
+    "en": "This used to be a park."
+   },
+   "audio": "audio/lesson-2/27.mp3",
+   "exAudio": "audio/lesson-2/27-ex.mp3"
+  },
+  {
+   "zh": "洗",
+   "py": "xǐ",
+   "en": "to wash",
+   "tag": "V",
+   "ex": {
+    "zh": "我要洗手。",
+    "py": "Wǒ yào xǐshǒu.",
+    "en": "I want to wash my hands."
+   },
+   "audio": "audio/lesson-2/28.mp3",
+   "exAudio": "audio/lesson-2/28-ex.mp3"
+  },
+  {
+   "zh": "手",
+   "py": "shǒu",
+   "en": "hand",
+   "tag": "N",
+   "ex": {
+    "zh": "我的手很乾淨。",
+    "py": "Wǒ de shǒu hěn gānjìng.",
+    "en": "My hands are very clean."
+   },
+   "audio": "audio/lesson-2/29.mp3",
+   "exAudio": "audio/lesson-2/29-ex.mp3"
+  },
+  {
+   "zh": "高興",
+   "py": "gāoxìng",
+   "en": "happy",
+   "tag": "SV",
+   "ex": {
+    "zh": "我很高興見到你。",
+    "py": "Wǒ hěn gāoxìng jiàndào nǐ.",
+    "en": "I'm very happy to see you."
+   },
+   "audio": "audio/lesson-2/30.mp3",
+   "exAudio": "audio/lesson-2/30-ex.mp3"
+  },
+  {
+   "zh": "頭",
+   "py": "tóu",
+   "en": "head",
+   "tag": "N",
+   "ex": {
+    "zh": "我的頭很痛。",
+    "py": "Wǒ de tóu hěn tòng.",
+    "en": "My head hurts a lot."
+   },
+   "audio": "audio/lesson-2/31.mp3",
+   "exAudio": "audio/lesson-2/31-ex.mp3"
+  },
+  {
+   "zh": "義大利",
+   "py": "Yìdàlì",
+   "en": "Italy",
+   "tag": "N",
+   "ex": {
+    "zh": "我想去義大利旅行。",
+    "py": "Wǒ xiǎng qù Yìdàlì lǚxíng.",
+    "en": "I want to travel to Italy."
+   },
+   "audio": "audio/lesson-2/32.mp3",
+   "exAudio": "audio/lesson-2/32-ex.mp3"
+  },
+  {
+   "zh": "郵差",
+   "py": "yóuchāi",
+   "en": "postman",
+   "tag": "N",
+   "ex": {
+    "zh": "郵差送信來了。",
+    "py": "Yóuchāi sòng xìn lái le.",
+    "en": "The postman delivered the mail."
+   },
+   "audio": "audio/lesson-2/33.mp3",
+   "exAudio": "audio/lesson-2/33-ex.mp3"
+  }
+ ]
+}

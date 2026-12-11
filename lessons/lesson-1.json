@@ -1,0 +1,314 @@
+{
+ "id": "lesson-1",
+ "title": "Lesson 1",
+ "words": [
+  {
+   "zh": "給",
+   "py": "gěi",
+   "en": "for; to give",
+   "tag": "CV",
+   "ex": {
+    "zh": "我給你介紹一下。",
+    "py": "Wǒ gěi nǐ jièshào yíxià.",
+    "en": "Let me introduce (someone) to you."
+   }
+  },
+  {
+   "zh": "介紹",
+   "py": "jièshào",
+   "en": "to introduce",
+   "tag": "V",
+   "ex": {
+    "zh": "我來介紹我的朋友。",
+    "py": "Wǒ lái jièshào wǒ de péngyǒu.",
+    "en": "Let me introduce my friend."
+   }
+  },
+  {
+   "zh": "點菜",
+   "py": "diǎncài",
+   "en": "to order food",
+   "tag": "VO",
+   "ex": {
+    "zh": "你們要點菜嗎？",
+    "py": "Nǐmen yào diǎncài ma?",
+    "en": "Would you like to order?"
+   }
+  },
+  {
+   "zh": "魚",
+   "py": "yú",
+   "en": "fish",
+   "tag": "N",
+   "ex": {
+    "zh": "我很喜歡吃魚。",
+    "py": "Wǒ hěn xǐhuān chī yú.",
+    "en": "I really like eating fish."
+   }
+  },
+  {
+   "zh": "非常",
+   "py": "fēicháng",
+   "en": "extremely, very",
+   "tag": "ADV",
+   "ex": {
+    "zh": "這家餐廳的菜非常好吃。",
+    "py": "Zhè jiā cāntīng de cài fēicháng hǎochī.",
+    "en": "The food at this restaurant is extremely good."
+   }
+  },
+  {
+   "zh": "對",
+   "py": "duì",
+   "en": "to, toward (someone)",
+   "tag": "CV",
+   "ex": {
+    "zh": "他對我很好。",
+    "py": "Tā duì wǒ hěn hǎo.",
+    "en": "He is very kind to me."
+   }
+  },
+  {
+   "zh": "牛肉",
+   "py": "niúròu",
+   "en": "beef",
+   "tag": "N",
+   "ex": {
+    "zh": "我想吃牛肉麵。",
+    "py": "Wǒ xiǎng chī niúròu miàn.",
+    "en": "I want to eat beef noodles."
+   }
+  },
+  {
+   "zh": "青菜",
+   "py": "qīngcài",
+   "en": "green vegetables",
+   "tag": "N",
+   "ex": {
+    "zh": "多吃青菜對身體好。",
+    "py": "Duō chī qīngcài duì shēntǐ hǎo.",
+    "en": "Eating more vegetables is good for your health."
+   }
+  },
+  {
+   "zh": "雞",
+   "py": "jī",
+   "en": "chicken",
+   "tag": "N",
+   "ex": {
+    "zh": "這道雞很好吃。",
+    "py": "Zhè dào jī hěn hǎochī.",
+    "en": "This chicken dish is delicious."
+   }
+  },
+  {
+   "zh": "湯",
+   "py": "tāng",
+   "en": "soup",
+   "tag": "N",
+   "ex": {
+    "zh": "你要不要喝湯？",
+    "py": "Nǐ yào bú yào hē tāng?",
+    "en": "Would you like some soup?"
+   }
+  },
+  {
+   "zh": "信",
+   "py": "xìn",
+   "en": "letter (mail)",
+   "tag": "N",
+   "ex": {
+    "zh": "我給媽媽寫了一封信。",
+    "py": "Wǒ gěi māma xiěle yì fēng xìn.",
+    "en": "I wrote a letter to my mom."
+   }
+  },
+  {
+   "zh": "替",
+   "py": "tì",
+   "en": "for, on behalf of",
+   "tag": "CV",
+   "ex": {
+    "zh": "請替我謝謝他。",
+    "py": "Qǐng tì wǒ xièxie tā.",
+    "en": "Please thank him for me."
+   }
+  },
+  {
+   "zh": "問……好",
+   "py": "wèn…hǎo",
+   "en": "to send one's regards to",
+   "tag": "IE",
+   "ex": {
+    "zh": "請幫我問你父母好。",
+    "py": "Qǐng bāng wǒ wèn nǐ fùmǔ hǎo.",
+    "en": "Please give my regards to your parents."
+   }
+  },
+  {
+   "zh": "這麼",
+   "py": "zhème",
+   "en": "so, this (much)",
+   "tag": "ADV",
+   "ex": {
+    "zh": "今天怎麼這麼熱？",
+    "py": "Jīntiān zěnme zhème rè?",
+    "en": "Why is it so hot today?"
+   }
+  },
+  {
+   "zh": "自己",
+   "py": "zìjǐ",
+   "en": "oneself",
+   "tag": "N",
+   "ex": {
+    "zh": "我常常自己做飯。",
+    "py": "Wǒ chángcháng zìjǐ zuòfàn.",
+    "en": "I often cook for myself."
+   }
+  },
+  {
+   "zh": "哪裡",
+   "py": "nǎlǐ",
+   "en": "not at all (modest reply to a compliment)",
+   "tag": "IE",
+   "ex": {
+    "zh": "你的中文很好！——哪裡，哪裡。",
+    "py": "Nǐ de Zhōngwén hěn hǎo! — Nǎlǐ, nǎlǐ.",
+    "en": "Your Chinese is very good! — Oh, not at all."
+   }
+  },
+  {
+   "zh": "碗",
+   "py": "wǎn",
+   "en": "bowl (measure word)",
+   "tag": "MW",
+   "ex": {
+    "zh": "我要一碗牛肉麵。",
+    "py": "Wǒ yào yì wǎn niúròu miàn.",
+    "en": "I'd like a bowl of beef noodles."
+   }
+  },
+  {
+   "zh": "飽",
+   "py": "bǎo",
+   "en": "full (after eating)",
+   "tag": "SV",
+   "ex": {
+    "zh": "我吃飽了，謝謝。",
+    "py": "Wǒ chī bǎo le, xièxie.",
+    "en": "I'm full, thank you."
+   }
+  },
+  {
+   "zh": "大家",
+   "py": "dàjiā",
+   "en": "everyone",
+   "tag": "N",
+   "ex": {
+    "zh": "大家好！",
+    "py": "Dàjiā hǎo!",
+    "en": "Hello, everyone!"
+   }
+  },
+  {
+   "zh": "有用",
+   "py": "yǒuyòng",
+   "en": "useful",
+   "tag": "SV",
+   "ex": {
+    "zh": "這本書很有用。",
+    "py": "Zhè běn shū hěn yǒuyòng.",
+    "en": "This book is very useful."
+   }
+  },
+  {
+   "zh": "慢用",
+   "py": "mànyòng",
+   "en": "enjoy your meal",
+   "tag": "IE",
+   "ex": {
+    "zh": "菜來了，請慢用。",
+    "py": "Cài lái le, qǐng mànyòng.",
+    "en": "Here's your food — enjoy your meal."
+   }
+  },
+  {
+   "zh": "水果",
+   "py": "shuǐguǒ",
+   "en": "fruit",
+   "tag": "N",
+   "ex": {
+    "zh": "台灣的水果很甜。",
+    "py": "Táiwān de shuǐguǒ hěn tián.",
+    "en": "Taiwan's fruit is very sweet."
+   }
+  },
+  {
+   "zh": "筷子",
+   "py": "kuàizi",
+   "en": "chopsticks",
+   "tag": "N",
+   "ex": {
+    "zh": "你會用筷子嗎？",
+    "py": "Nǐ huì yòng kuàizi ma?",
+    "en": "Can you use chopsticks?"
+   }
+  },
+  {
+   "zh": "刀叉",
+   "py": "dāochā",
+   "en": "knife and fork",
+   "tag": "N",
+   "ex": {
+    "zh": "吃牛排要用刀叉。",
+    "py": "Chī niúpái yào yòng dāochā.",
+    "en": "You eat steak with a knife and fork."
+   }
+  },
+  {
+   "zh": "湯匙",
+   "py": "tāngchí",
+   "en": "spoon",
+   "tag": "N",
+   "ex": {
+    "zh": "請給我一支湯匙。",
+    "py": "Qǐng gěi wǒ yì zhī tāngchí.",
+    "en": "Please give me a spoon."
+   }
+  },
+  {
+   "zh": "句",
+   "py": "jù",
+   "en": "sentence (measure word)",
+   "tag": "MW",
+   "ex": {
+    "zh": "這句話是什麼意思？",
+    "py": "Zhè jù huà shì shénme yìsi?",
+    "en": "What does this sentence mean?"
+   }
+  },
+  {
+   "zh": "封",
+   "py": "fēng",
+   "en": "letter (measure word)",
+   "tag": "MW",
+   "ex": {
+    "zh": "我收到了一封信。",
+    "py": "Wǒ shōudàole yì fēng xìn.",
+    "en": "I received a letter."
+   }
+  },
+  {
+   "zh": "毛筆",
+   "py": "máobǐ",
+   "en": "writing brush (calligraphy)",
+   "tag": "N",
+   "ex": {
+    "zh": "他會用毛筆寫字。",
+    "py": "Tā huì yòng máobǐ xiězì.",
+    "en": "He can write with a calligraphy brush."
+   }
+  }
+ ]
+}

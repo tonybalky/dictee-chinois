@@ -63,6 +63,14 @@ function pickVoice() {
 }
 pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
 
+const player = new Audio();
+function play(src, text, rate) {          // recorded Google voice first, device voice as fallback
+  if (!src) return say(text, rate);
+  speechSynthesis.cancel();
+  player.pause(); player.src = src; player.playbackRate = rate < 0.8 ? 0.8 : 1;
+  player.play().then(() => { $("status").textContent = ""; }).catch(() => say(text, rate));
+}
+
 function say(text, rate) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -102,15 +110,15 @@ function nextWord() {
   updateCount();
   $("again").disabled = $("reveal").disabled = false; $("next").disabled = false;
   $("listen").textContent = "▶ Listen";
-  say(current().zh);
+  play(current().audio, current().zh);
 }
 
 $("listen").onclick = () => {
   if (pos >= order.length) { start(); return; }
   if (pos < 0) { nextWord(); return; }
-  say(current().zh);
+  play(current().audio, current().zh);
 };
-$("again").onclick = () => { if (pos >= 0 && pos < order.length) say(current().zh, 0.6); };
+$("again").onclick = () => { if (pos >= 0 && pos < order.length) play(current().audio, current().zh, 0.6); };
 $("next").onclick = nextWord;
 $("reveal").onclick = () => {
   const w = current(); if (!w) return;
@@ -121,7 +129,7 @@ $("reveal").onclick = () => {
          '</div><div class="exen">' + esc(w.ex.en) + '</div><button id="exsay">🔊 Listen to the sentence</button></div>';
   }
   $("answer").innerHTML = h;
-  const b = $("exsay"); if (b) b.onclick = () => say(w.ex.zh, 0.85);
+  const b = $("exsay"); if (b) b.onclick = () => play(w.exAudio, w.ex.zh, 0.85);
 };
 
 async function loadLesson(id) {

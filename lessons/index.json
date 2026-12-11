@@ -4,6 +4,11 @@
    "id": "lesson-1",
    "title": "Lesson 1",
    "count": 28
+  },
+  {
+   "id": "lesson-2",
+   "title": "Lesson 3",
+   "count": 33
   }
  ]
 }

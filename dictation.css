@@ -151,7 +151,15 @@ progress::-moz-progress-bar { background: var(--indigo); border-radius: 2rem; }
   border-color: #625a8f;
   color: var(--indigo-dark);
 }
-.reveal span { margin-left: .35rem; }
+.reveal span, #skip span { margin-left: .35rem; }
+#skip {
+  justify-self: center;
+  margin-top: .25rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+#skip:hover { color: var(--ink); background: var(--indigo-soft); }
 #audio-status { color: var(--muted); font-size: .875rem; margin-top: .65rem; }
 #audio-status:empty { display: none; }
 

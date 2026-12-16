@@ -20,7 +20,7 @@
     </section>
     <section class="card" aria-label="Dictation">
       <div class="progress-label" id="progress-label" role="status">Loading lessons…</div>
-      <progress id="progress" aria-label="Words graded" value="0" max="1" hidden></progress>
+      <progress id="progress" aria-label="Session progress" value="0" max="1" hidden></progress>
       <div id="message" hidden>
         <p id="message-text" role="status"></p>
         <button id="reload" type="button" hidden>Try again</button>
@@ -51,6 +51,7 @@
             <button id="example-audio" type="button">Play example</button>
           </div>
         </div>
+        <button id="skip" type="button">Skip word <span aria-hidden="true">→</span></button>
         <p id="audio-status" role="status"></p>
       </div>
       <div id="results" hidden>
@@ -68,6 +69,10 @@
           <section>
             <h3 id="correct-title"></h3>
             <ul id="correct-list"></ul>
+          </section>
+          <section id="skipped-results" hidden>
+            <h3 id="skipped-title"></h3>
+            <ul id="skipped-list"></ul>
           </section>
         </div>
       </div>

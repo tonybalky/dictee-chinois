@@ -1,0 +1,461 @@
+{
+ "id": "lesson-3",
+ "title": "Lesson 5",
+ "words": [
+  {
+   "zh": "華語",
+   "py": "huáyǔ",
+   "en": "Chinese language",
+   "tag": "N",
+   "ex": {
+    "zh": "我學華語。",
+    "py": "Wǒ xué huáyǔ.",
+    "en": "I study Chinese."
+   },
+   "audio": "audio/lesson-3/1.mp3",
+   "exAudio": "audio/lesson-3/1-ex.mp3"
+  },
+  {
+   "zh": "一樣",
+   "py": "yíyàng",
+   "en": "the same",
+   "tag": "SV",
+   "ex": {
+    "zh": "我們的書一樣。",
+    "py": "Wǒmen de shū yíyàng.",
+    "en": "Our books are the same."
+   },
+   "audio": "audio/lesson-3/2.mp3",
+   "exAudio": "audio/lesson-3/2-ex.mp3"
+  },
+  {
+   "zh": "樣子",
+   "py": "yàngzi",
+   "en": "appearance; look",
+   "tag": "N",
+   "ex": {
+    "zh": "他看起來很高興的樣子。",
+    "py": "Tā kàn qǐlái hěn gāoxìng de yàngzi.",
+    "en": "He looks happy."
+   },
+   "audio": "audio/lesson-3/3.mp3",
+   "exAudio": "audio/lesson-3/3-ex.mp3"
+  },
+  {
+   "zh": "世界",
+   "py": "shìjiè",
+   "en": "world",
+   "tag": "N",
+   "ex": {
+    "zh": "世界很大。",
+    "py": "Shìjiè hěn dà.",
+    "en": "The world is big."
+   },
+   "audio": "audio/lesson-3/4.mp3",
+   "exAudio": "audio/lesson-3/4-ex.mp3"
+  },
+  {
+   "zh": "語言",
+   "py": "yǔyán",
+   "en": "language",
+   "tag": "N",
+   "ex": {
+    "zh": "我喜歡學語言。",
+    "py": "Wǒ xǐhuān xué yǔyán.",
+    "en": "I like learning languages."
+   },
+   "audio": "audio/lesson-3/5.mp3",
+   "exAudio": "audio/lesson-3/5-ex.mp3"
+  },
+  {
+   "zh": "語法",
+   "py": "yǔfǎ",
+   "en": "grammar",
+   "tag": "N",
+   "ex": {
+    "zh": "這個語法很簡單。",
+    "py": "Zhège yǔfǎ hěn jiǎndān.",
+    "en": "This grammar point is simple."
+   },
+   "audio": "audio/lesson-3/6.mp3",
+   "exAudio": "audio/lesson-3/6-ex.mp3"
+  },
+  {
+   "zh": "辦法",
+   "py": "bànfǎ",
+   "en": "way; solution",
+   "tag": "N",
+   "ex": {
+    "zh": "我有一個辦法。",
+    "py": "Wǒ yǒu yí ge bànfǎ.",
+    "en": "I have a solution."
+   },
+   "audio": "audio/lesson-3/7.mp3",
+   "exAudio": "audio/lesson-3/7-ex.mp3"
+  },
+  {
+   "zh": "比",
+   "py": "bǐ",
+   "en": "than; to compare",
+   "tag": "CV",
+   "ex": {
+    "zh": "他比我高。",
+    "py": "Tā bǐ wǒ gāo.",
+    "en": "He is taller than me."
+   },
+   "audio": "audio/lesson-3/8.mp3",
+   "exAudio": "audio/lesson-3/8-ex.mp3"
+  },
+  {
+   "zh": "像",
+   "py": "xiàng",
+   "en": "to resemble; like",
+   "tag": "V",
+   "ex": {
+    "zh": "他像他爸爸。",
+    "py": "Tā xiàng tā bàba.",
+    "en": "He looks like his father."
+   },
+   "audio": "audio/lesson-3/9.mp3",
+   "exAudio": "audio/lesson-3/9-ex.mp3"
+  },
+  {
+   "zh": "一切",
+   "py": "yíqiè",
+   "en": "everything",
+   "tag": "N",
+   "ex": {
+    "zh": "一切都很好。",
+    "py": "Yíqiè dōu hěn hǎo.",
+    "en": "Everything is fine."
+   },
+   "audio": "audio/lesson-3/10.mp3",
+   "exAudio": "audio/lesson-3/10-ex.mp3"
+  },
+  {
+   "zh": "好像",
+   "py": "hǎoxiàng",
+   "en": "seem; as if",
+   "tag": "ADV",
+   "ex": {
+    "zh": "他好像很累。",
+    "py": "Tā hǎoxiàng hěn lèi.",
+    "en": "He seems tired."
+   },
+   "audio": "audio/lesson-3/11.mp3",
+   "exAudio": "audio/lesson-3/11-ex.mp3"
+  },
+  {
+   "zh": "瘦",
+   "py": "shòu",
+   "en": "thin",
+   "tag": "SV",
+   "ex": {
+    "zh": "他比我瘦。",
+    "py": "Tā bǐ wǒ shòu.",
+    "en": "He is thinner than me."
+   },
+   "audio": "audio/lesson-3/12.mp3",
+   "exAudio": "audio/lesson-3/12-ex.mp3"
+  },
+  {
+   "zh": "比較",
+   "py": "bǐjiào",
+   "en": "comparatively; to compare",
+   "tag": "ADV",
+   "ex": {
+    "zh": "今天比較冷。",
+    "py": "Jīntiān bǐjiào lěng.",
+    "en": "Today is relatively cold."
+   },
+   "audio": "audio/lesson-3/13.mp3",
+   "exAudio": "audio/lesson-3/13-ex.mp3"
+  },
+  {
+   "zh": "胖",
+   "py": "pàng",
+   "en": "fat; chubby",
+   "tag": "SV",
+   "ex": {
+    "zh": "這隻貓很胖。",
+    "py": "Zhè zhī māo hěn pàng.",
+    "en": "This cat is chubby."
+   },
+   "audio": "audio/lesson-3/14.mp3",
+   "exAudio": "audio/lesson-3/14-ex.mp3"
+  },
+  {
+   "zh": "歲",
+   "py": "suì",
+   "en": "years old",
+   "tag": "MW",
+   "ex": {
+    "zh": "我妹妹十歲。",
+    "py": "Wǒ mèimei shí suì.",
+    "en": "My younger sister is ten years old."
+   },
+   "audio": "audio/lesson-3/15.mp3",
+   "exAudio": "audio/lesson-3/15-ex.mp3"
+  },
+  {
+   "zh": "日子",
+   "py": "rìzi",
+   "en": "day; life",
+   "tag": "N",
+   "ex": {
+    "zh": "今天是好日子。",
+    "py": "Jīntiān shì hǎo rìzi.",
+    "en": "Today is a good day."
+   },
+   "audio": "audio/lesson-3/16.mp3",
+   "exAudio": "audio/lesson-3/16-ex.mp3"
+  },
+  {
+   "zh": "功課",
+   "py": "gōngkè",
+   "en": "homework",
+   "tag": "N",
+   "ex": {
+    "zh": "我做完功課了。",
+    "py": "Wǒ zuò wán gōngkè le.",
+    "en": "I finished my homework."
+   },
+   "audio": "audio/lesson-3/17.mp3",
+   "exAudio": "audio/lesson-3/17-ex.mp3"
+  },
+  {
+   "zh": "用功",
+   "py": "yònggōng",
+   "en": "studious; to study hard",
+   "tag": "SV",
+   "ex": {
+    "zh": "她學中文很用功。",
+    "py": "Tā xué Zhōngwén hěn yònggōng.",
+    "en": "She studies Chinese very hard."
+   },
+   "audio": "audio/lesson-3/18.mp3",
+   "exAudio": "audio/lesson-3/18-ex.mp3"
+  },
+  {
+   "zh": "聰明",
+   "py": "cōngmíng",
+   "en": "clever",
+   "tag": "SV",
+   "ex": {
+    "zh": "她很聰明。",
+    "py": "Tā hěn cōngmíng.",
+    "en": "She is clever."
+   },
+   "audio": "audio/lesson-3/19.mp3",
+   "exAudio": "audio/lesson-3/19-ex.mp3"
+  },
+  {
+   "zh": "笨",
+   "py": "bèn",
+   "en": "stupid; clumsy",
+   "tag": "SV",
+   "ex": {
+    "zh": "我不笨。",
+    "py": "Wǒ bú bèn.",
+    "en": "I am not stupid."
+   },
+   "audio": "audio/lesson-3/20.mp3",
+   "exAudio": "audio/lesson-3/20-ex.mp3"
+  },
+  {
+   "zh": "年紀",
+   "py": "niánjì",
+   "en": "age",
+   "tag": "N",
+   "ex": {
+    "zh": "他的年紀比我大。",
+    "py": "Tā de niánjì bǐ wǒ dà.",
+    "en": "He is older than me."
+   },
+   "audio": "audio/lesson-3/21.mp3",
+   "exAudio": "audio/lesson-3/21-ex.mp3"
+  },
+  {
+   "zh": "得不得了",
+   "py": "de bù déliǎo",
+   "en": "extremely (after an adjective)",
+   "tag": "IE",
+   "ex": {
+    "zh": "今天熱得不得了。",
+    "py": "Jīntiān rè de bù déliǎo.",
+    "en": "It's extremely hot today."
+   },
+   "audio": "audio/lesson-3/22.mp3",
+   "exAudio": "audio/lesson-3/22-ex.mp3"
+  },
+  {
+   "zh": "更",
+   "py": "gèng",
+   "en": "even more",
+   "tag": "ADV",
+   "ex": {
+    "zh": "今天更冷。",
+    "py": "Jīntiān gèng lěng.",
+    "en": "Today is even colder."
+   },
+   "audio": "audio/lesson-3/23.mp3",
+   "exAudio": "audio/lesson-3/23-ex.mp3"
+  },
+  {
+   "zh": "極了",
+   "py": "jí le",
+   "en": "extremely (after an adjective)",
+   "tag": "IE",
+   "ex": {
+    "zh": "這個蛋糕好吃極了。",
+    "py": "Zhège dàngāo hǎochī jí le.",
+    "en": "This cake is extremely delicious."
+   },
+   "audio": "audio/lesson-3/24.mp3",
+   "exAudio": "audio/lesson-3/24-ex.mp3"
+  },
+  {
+   "zh": "長",
+   "py": "cháng",
+   "en": "long",
+   "tag": "SV",
+   "ex": {
+    "zh": "這條路很長。",
+    "py": "Zhè tiáo lù hěn cháng.",
+    "en": "This road is long."
+   },
+   "audio": "audio/lesson-3/25.mp3",
+   "exAudio": "audio/lesson-3/25-ex.mp3"
+  },
+  {
+   "zh": "短",
+   "py": "duǎn",
+   "en": "short (length)",
+   "tag": "SV",
+   "ex": {
+    "zh": "這條路很短。",
+    "py": "Zhè tiáo lù hěn duǎn.",
+    "en": "This road is short."
+   },
+   "audio": "audio/lesson-3/26.mp3",
+   "exAudio": "audio/lesson-3/26-ex.mp3"
+  },
+  {
+   "zh": "矮",
+   "py": "ǎi",
+   "en": "short (height)",
+   "tag": "SV",
+   "ex": {
+    "zh": "這棵樹很矮。",
+    "py": "Zhè kē shù hěn ǎi.",
+    "en": "This tree is short."
+   },
+   "audio": "audio/lesson-3/27.mp3",
+   "exAudio": "audio/lesson-3/27-ex.mp3"
+  },
+  {
+   "zh": "多麼",
+   "py": "duōme",
+   "en": "how; so (exclamation)",
+   "tag": "ADV",
+   "ex": {
+    "zh": "這裡多麼漂亮啊！",
+    "py": "Zhèlǐ duōme piàoliang a!",
+    "en": "How beautiful it is here!"
+   },
+   "audio": "audio/lesson-3/28.mp3",
+   "exAudio": "audio/lesson-3/28-ex.mp3"
+  },
+  {
+   "zh": "公分",
+   "py": "gōngfēn",
+   "en": "centimeter",
+   "tag": "MW",
+   "ex": {
+    "zh": "這支筆長十公分。",
+    "py": "Zhè zhī bǐ cháng shí gōngfēn.",
+    "en": "This pen is ten centimeters long."
+   },
+   "audio": "audio/lesson-3/29.mp3",
+   "exAudio": "audio/lesson-3/29-ex.mp3"
+  },
+  {
+   "zh": "公里",
+   "py": "gōnglǐ",
+   "en": "kilometer",
+   "tag": "MW",
+   "ex": {
+    "zh": "學校離這裡三公里。",
+    "py": "Xuéxiào lí zhèlǐ sān gōnglǐ.",
+    "en": "The school is three kilometers from here."
+   },
+   "audio": "audio/lesson-3/30.mp3",
+   "exAudio": "audio/lesson-3/30-ex.mp3"
+  },
+  {
+   "zh": "英里",
+   "py": "yīnglǐ",
+   "en": "mile",
+   "tag": "MW",
+   "ex": {
+    "zh": "他跑了兩英里。",
+    "py": "Tā pǎo le liǎng yīnglǐ.",
+    "en": "He ran two miles."
+   },
+   "audio": "audio/lesson-3/31.mp3",
+   "exAudio": "audio/lesson-3/31-ex.mp3"
+  },
+  {
+   "zh": "公尺",
+   "py": "gōngchǐ",
+   "en": "meter",
+   "tag": "MW",
+   "ex": {
+    "zh": "這張桌子長兩公尺。",
+    "py": "Zhè zhāng zhuōzi cháng liǎng gōngchǐ.",
+    "en": "This table is two meters long."
+   },
+   "audio": "audio/lesson-3/32.mp3",
+   "exAudio": "audio/lesson-3/32-ex.mp3"
+  },
+  {
+   "zh": "英尺",
+   "py": "yīngchǐ",
+   "en": "foot (unit of length)",
+   "tag": "MW",
+   "ex": {
+    "zh": "這張桌子長六英尺。",
+    "py": "Zhè zhāng zhuōzi cháng liù yīngchǐ.",
+    "en": "This table is six feet long."
+   },
+   "audio": "audio/lesson-3/33.mp3",
+   "exAudio": "audio/lesson-3/33-ex.mp3"
+  },
+  {
+   "zh": "重",
+   "py": "zhòng",
+   "en": "heavy",
+   "tag": "SV",
+   "ex": {
+    "zh": "這個箱子很重。",
+    "py": "Zhège xiāngzi hěn zhòng.",
+    "en": "This suitcase is heavy."
+   },
+   "audio": "audio/lesson-3/34.mp3",
+   "exAudio": "audio/lesson-3/34-ex.mp3"
+  },
+  {
+   "zh": "公斤",
+   "py": "gōngjīn",
+   "en": "kilogram",
+   "tag": "MW",
+   "ex": {
+    "zh": "這個箱子重十公斤。",
+    "py": "Zhège xiāngzi zhòng shí gōngjīn.",
+    "en": "This suitcase weighs ten kilograms."
+   },
+   "audio": "audio/lesson-3/35.mp3",
+   "exAudio": "audio/lesson-3/35-ex.mp3"
+  }
+ ]
+}

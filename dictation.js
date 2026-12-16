@@ -42,7 +42,7 @@ function preloadWord(word) {
 
 function speak(text, rate, token) {
   if (!synthesis || !window.SpeechSynthesisUtterance) {
-    audioStatus.textContent = "Le son est indisponible sur cet appareil.";
+    audioStatus.textContent = "Audio is unavailable on this device.";
     return;
   }
   const utterance = new SpeechSynthesisUtterance(text);
@@ -56,7 +56,7 @@ function speak(text, rate, token) {
     if (token === playback) audioStatus.textContent = "";
   };
   utterance.onerror = () => {
-    if (token === playback) audioStatus.textContent = "La lecture a échoué. Réessayez ou vérifiez les voix chinoises de votre appareil.";
+    if (token === playback) audioStatus.textContent = "Audio couldn’t play. Try again or check your device’s Chinese voices.";
   };
   synthesis.speak(utterance);
 }
@@ -64,7 +64,7 @@ function speak(text, rate, token) {
 async function playAudio(src, text, rate = 1, example = false) {
   stopAudio();
   const token = playback;
-  audioStatus.textContent = "Chargement du son…";
+  audioStatus.textContent = "Loading audio…";
   if (!src) {
     speak(text, rate, token);
     return;
@@ -105,11 +105,12 @@ function shuffle(words) {
 
 function showWord() {
   revealed = false;
+  byId("exercise").classList.remove("is-revealed");
   byId("answer").hidden = true;
   byId("slow").hidden = true;
   byId("reveal").hidden = true;
-  byId("instruction").textContent = "Écoutez, puis écrivez sur papier";
-  byId("progress-label").textContent = `Mot ${results.length + 1} sur ${round.length}`;
+  byId("instruction").textContent = "Listen and write";
+  byId("progress-label").textContent = `Word ${results.length + 1} of ${round.length}`;
   byId("progress").value = results.length;
 }
 
@@ -131,6 +132,7 @@ function reveal() {
   const word = currentWord();
   if (!word || byId("reveal").hidden) return;
   revealed = true;
+  byId("exercise").classList.add("is-revealed");
   byId("characters").textContent = word.zh;
   byId("pinyin").textContent = word.py || "";
   byId("translation").textContent = [word.en, word.tag].filter(Boolean).join(" · ");
@@ -141,7 +143,7 @@ function reveal() {
     byId("example-translation").textContent = word.ex.en || "";
     if (word.exAudio) prepare(examplePlayer, word.exAudio);
   }
-  byId("instruction").textContent = "Comparez avec votre réponse";
+  byId("instruction").textContent = "Check your answer";
   byId("reveal").hidden = true;
   byId("answer").hidden = false;
   byId("characters").focus();
@@ -161,7 +163,7 @@ function renderList(id, words) {
   });
   if (!items.length) {
     const empty = document.createElement("li");
-    empty.textContent = "Aucun mot";
+    empty.textContent = "None";
     items.push(empty);
   }
   byId(id).replaceChildren(...items);
@@ -172,11 +174,11 @@ function showResults() {
   const correct = results.filter(result => result.correct).map(result => result.word);
   const incorrect = results.filter(result => !result.correct).map(result => result.word);
   byId("exercise").hidden = true;
-  byId("progress-label").textContent = "Dictée terminée";
+  byId("progress-label").textContent = "Dictation complete";
   byId("progress").value = round.length;
-  byId("score").textContent = `${correct.length} / ${round.length} · ${correct.length === 1 ? "mot réussi" : "mots réussis"}`;
-  byId("correct-title").textContent = `Réussis (${correct.length})`;
-  byId("incorrect-title").textContent = `À revoir (${incorrect.length})`;
+  byId("score").textContent = `${correct.length} of ${round.length} correct`;
+  byId("correct-title").textContent = `Correct (${correct.length})`;
+  byId("incorrect-title").textContent = `Missed (${incorrect.length})`;
   renderList("correct-list", correct);
   renderList("incorrect-list", incorrect);
   byId("retry").hidden = !incorrect.length;
@@ -218,13 +220,13 @@ async function loadLesson(id) {
   byId("exercise").hidden = true;
   byId("results").hidden = true;
   byId("message").hidden = true;
-  byId("progress-label").textContent = "Chargement de la leçon…";
+  byId("progress-label").textContent = "Loading lesson…";
   try {
     const ids = id === "all" ? lessons.map(lesson => lesson.id) : [id];
     const loaded = await Promise.all(ids.map(async lessonId => {
       const { words } = await readJson(`lessons/${encodeURIComponent(lessonId)}.json`);
       if (!Array.isArray(words) || words.some(word => typeof word?.zh !== "string" || !word.zh.trim())) {
-        throw new Error("Liste de mots invalide");
+        throw new Error("Invalid word list");
       }
       return words;
     }));
@@ -233,40 +235,40 @@ async function loadLesson(id) {
     if (lessonWords.length) {
       startRound(lessonWords);
     } else {
-      byId("progress-label").textContent = "Leçon vide";
-      showMessage("Aucun mot disponible dans cette leçon.");
+      byId("progress-label").textContent = "Empty lesson";
+      showMessage("This lesson has no words yet.");
     }
   } catch {
     if (token !== request) return;
-    byId("progress-label").textContent = "Chargement interrompu";
-    showMessage("Impossible de charger cette leçon.", true);
+    byId("progress-label").textContent = "Loading failed";
+    showMessage("This lesson couldn’t be loaded.", true);
   }
 }
 
 async function loadIndex() {
   byId("message").hidden = true;
-  byId("progress-label").textContent = "Chargement des leçons…";
+  byId("progress-label").textContent = "Loading lessons…";
   try {
     const index = await readJson("lessons/index.json");
     if (!Array.isArray(index.lessons) || index.lessons.some(lesson => !lesson?.id || !lesson.title)) {
-      throw new Error("Index invalide");
+      throw new Error("Invalid lesson index");
     }
     lessons = index.lessons;
     if (!lessons.length) {
-      byId("progress-label").textContent = "Leçons";
-      showMessage("Aucune leçon disponible.");
+      byId("progress-label").textContent = "Lessons";
+      showMessage("No lessons are available.");
       return;
     }
     lessonSelect.replaceChildren(...lessons.map(lesson =>
       new Option(lesson.count == null ? lesson.title : `${lesson.title} (${lesson.count})`, lesson.id)
     ));
-    if (lessons.length > 1) lessonSelect.add(new Option("Toutes les leçons", "all"));
+    if (lessons.length > 1) lessonSelect.add(new Option("All lessons", "all"));
     lessonSelect.value = lessons.at(-1).id;
     lessonSelect.disabled = false;
     await loadLesson(lessonSelect.value);
   } catch {
-    byId("progress-label").textContent = "Chargement interrompu";
-    showMessage("Impossible de charger la liste des leçons.", true);
+    byId("progress-label").textContent = "Loading failed";
+    showMessage("The lesson list couldn’t be loaded.", true);
   }
 }
 

@@ -171,25 +171,30 @@ function renderList(id, words) {
 
 function showResults() {
   stopAudio();
-  const correct = results.filter(result => result.correct).map(result => result.word);
-  const incorrect = results.filter(result => !result.correct).map(result => result.word);
+  const correct = results.filter(result => result.outcome === "correct").map(result => result.word);
+  const incorrect = results.filter(result => result.outcome === "missed").map(result => result.word);
+  const skipped = results.filter(result => result.outcome === "skipped").map(result => result.word);
+  const graded = correct.length + incorrect.length;
   byId("exercise").hidden = true;
   byId("progress-label").textContent = "Dictation complete";
   byId("progress").value = round.length;
-  byId("score").textContent = `${correct.length} of ${round.length} correct`;
+  byId("score").textContent = graded ? `${correct.length} of ${graded} correct` : "No words graded";
   byId("correct-title").textContent = `Correct (${correct.length})`;
   byId("incorrect-title").textContent = `Missed (${incorrect.length})`;
   renderList("correct-list", correct);
   renderList("incorrect-list", incorrect);
+  byId("skipped-results").hidden = !skipped.length;
+  byId("skipped-title").textContent = `Skipped (${skipped.length})`;
+  renderList("skipped-list", skipped);
   byId("retry").hidden = !incorrect.length;
   byId("results").hidden = false;
   byId("result-title").focus();
 }
 
-function grade(correct) {
+function advance(outcome) {
   const word = currentWord();
-  if (!revealed || !word || byId("exercise").hidden) return;
-  results.push({ word, correct });
+  if (!word || byId("exercise").hidden || (outcome !== "skipped" && !revealed)) return;
+  results.push({ word, outcome });
   if (!currentWord()) {
     showResults();
     return;
@@ -281,10 +286,11 @@ byId("example-audio").onclick = () => {
   const word = currentWord();
   if (revealed && word?.ex?.zh) void playAudio(word.exAudio, word.ex.zh, 1, true);
 };
-byId("correct").onclick = () => grade(true);
-byId("incorrect").onclick = () => grade(false);
+byId("correct").onclick = () => advance("correct");
+byId("incorrect").onclick = () => advance("missed");
+byId("skip").onclick = () => advance("skipped");
 byId("retry").onclick = () => {
-  const missed = results.filter(result => !result.correct).map(result => result.word);
+  const missed = results.filter(result => result.outcome === "missed").map(result => result.word);
   if (missed.length) startRound(missed, true);
 };
 byId("restart").onclick = () => {

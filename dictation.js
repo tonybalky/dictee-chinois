@@ -4,13 +4,9 @@ const byId = id => document.getElementById(id);
 const lessonSelect = byId("lesson");
 const audioStatus = byId("audio-status");
 const synthesis = window.speechSynthesis;
-const players = Array.from({ length: 2 }, () => {
-  const player = new Audio();
-  player.preload = "auto";
-  return player;
-});
-const examplePlayer = new Audio();
-let activePlayer;
+const player = new Audio();
+player.preload = "auto";
+let playbackTimeout;
 let playback = 0;
 let request = 0;
 let lessons = [];
@@ -23,21 +19,10 @@ const currentWord = () => round[results.length];
 
 function stopAudio() {
   playback++;
-  activePlayer?.pause();
-  activePlayer = undefined;
+  clearTimeout(playbackTimeout);
+  player.pause();
   synthesis?.cancel();
   audioStatus.textContent = "";
-}
-
-function prepare(player, src) {
-  if (player.getAttribute("src") === src) return;
-  player.src = src;
-}
-
-function preloadWord(word) {
-  if (!word?.audio || players.some(player => player.getAttribute("src") === word.audio)) return;
-  const player = players.find(candidate => candidate !== activePlayer);
-  prepare(player, word.audio);
 }
 
 function speak(text, rate, token) {
@@ -61,7 +46,7 @@ function speak(text, rate, token) {
   synthesis.speak(utterance);
 }
 
-async function playAudio(src, text, rate = 1, example = false) {
+async function playAudio(src, text, rate = 1) {
   stopAudio();
   const token = playback;
   audioStatus.textContent = "Loading audio…";
@@ -69,19 +54,31 @@ async function playAudio(src, text, rate = 1, example = false) {
     speak(text, rate, token);
     return;
   }
-  const player = example ? examplePlayer
-    : players.find(candidate => candidate.getAttribute("src") === src) || players[0];
-  activePlayer = player;
-  prepare(player, src);
-  player.currentTime = 0;
-  player.playbackRate = rate;
-  try {
-    await player.play();
-    if (token === playback) audioStatus.textContent = "";
-  } catch {
+  const url = new URL(src, document.baseURI).href;
+  const fallback = () => {
     if (token !== playback) return;
+    clearTimeout(playbackTimeout);
+    playback++;
     player.pause();
-    speak(text, rate, token);
+    speak(text, rate, playback);
+  };
+  try {
+    if (player.src !== url || player.error) {
+      player.src = url;
+      player.load();
+    } else if (player.readyState > 0) {
+      player.currentTime = 0;
+    }
+    player.playbackRate = rate;
+    player.muted = false;
+    playbackTimeout = setTimeout(fallback, 8000);
+    await player.play();
+    if (token === playback) {
+      clearTimeout(playbackTimeout);
+      audioStatus.textContent = "";
+    }
+  } catch {
+    fallback();
   }
 }
 
@@ -91,7 +88,6 @@ function playWord(rate) {
   byId("slow").hidden = false;
   byId("reveal").hidden = revealed;
   void playAudio(word.audio, word.zh, rate);
-  preloadWord(round[results.length + 1]);
 }
 
 function shuffle(words) {
@@ -124,7 +120,6 @@ function startRound(words, focus = false) {
   byId("progress").hidden = false;
   byId("progress").max = round.length;
   showWord();
-  preloadWord(currentWord());
   if (focus) byId("listen").focus();
 }
 
@@ -141,7 +136,6 @@ function reveal() {
     byId("example-characters").textContent = word.ex.zh;
     byId("example-pinyin").textContent = word.ex.py || "";
     byId("example-translation").textContent = word.ex.en || "";
-    if (word.exAudio) prepare(examplePlayer, word.exAudio);
   }
   byId("instruction").textContent = "Check your answer";
   byId("reveal").hidden = true;
@@ -279,7 +273,7 @@ byId("slow").onclick = () => playWord(0.8);
 byId("reveal").onclick = reveal;
 byId("example-audio").onclick = () => {
   const word = currentWord();
-  if (revealed && word?.ex?.zh) void playAudio(word.exAudio, word.ex.zh, 1, true);
+  if (revealed && word?.ex?.zh) void playAudio(word.exAudio, word.ex.zh);
 };
 byId("correct").onclick = () => grade(true);
 byId("incorrect").onclick = () => grade(false);

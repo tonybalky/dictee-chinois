@@ -107,7 +107,7 @@ async function measure(engine) {
       await action(
         name,
         'nav a[href="#' + name + '"]',
-        'nav a[href="#' + name + '"][aria-current]',
+        'body[data-mode="' + name + '"]',
       );
     };
     await navigate("cards");

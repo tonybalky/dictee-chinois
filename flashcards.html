@@ -1,0 +1,115 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mes cartes · Mandarin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#192f34;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:628px;margin:auto;padding:4vh 18px 25px}header,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:14px}h1{font:500 30px Georgia;margin:0;letter-spacing:-1px}.brand{display:flex;align-items:center;gap:11px}.seal{background:#b94332;color:white;border-radius:10px;padding:5px 8px;font:25px serif;transform:rotate(-4deg)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#38514c 50%),linear-gradient(135deg,#38514c 50%,transparent 50%);background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px;background-size:5px 5px;background-repeat:no-repeat}button,select{font:inherit;font-weight:550;cursor:pointer;color:inherit;border:1px solid #d9d9ce;background-color:#fffefa;border-radius:13px;height:46px;padding:0 14px;touch-action:manipulation}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px}button:hover,select:hover{border-color:#879a93}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:default}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools{font-size:14px}select{flex:1;min-width:0}#mix{padding:0;width:46px}#review{font-size:14px;color:#914030;background:transparent;border-color:#d6bcb0;min-height:39px}
+#meta{margin:22px 2px 10px;color:#506467;font-size:14px;font-weight:550}.track{height:4px;background:#dfdfd6;border-radius:6px;margin-bottom:18px}.track div{height:100%;background:#bd5038;border-radius:6px;transition:width .2s}
+#sheet{position:relative;isolation:isolate;background:#fffefa;border:1px solid #e3e0d7;border-radius:24px;box-shadow:0 5px 0 -1px #fffefa,0 6px 0 #dbdacf,0 14px 25px #2837340c;overflow:hidden}
+#turn{background:transparent;display:flex;flex-direction:column;width:100%;height:auto;min-height:clamp(298px,43svh,425px);border:0;padding:62px 24px 74px;gap:10px;position:relative;outline-offset:-5px}
+#turn:active{transform:none}#sheet.flip{animation:flip .28s ease-out}@keyframes flip{0%{transform:perspective(900px) rotateY(-70deg)}100%{transform:none}}
+#side{position:absolute;top:25px;left:24px;font-size:11px;letter-spacing:2px;color:#687a77;text-transform:uppercase}
+#listen{position:absolute;top:14px;right:16px;border:0;border-radius:50%;width:46px;background:#e3eee8;color:#165b52}
+#cue{font:500 clamp(30px,6vw,44px)/1.18 Georgia;overflow-wrap:anywhere;max-width:100%}#cue.zh{font:500 clamp(50px,12vw,86px)/1.3 'Songti TC','Noto Serif TC',serif;letter-spacing:.04em}
+#han{font:500 42px/1.2 'Songti TC',serif}#py{color:#af402d;font-size:22px;font-weight:500}#meaning{font:500 25px/1.15 Georgia}
+#hint{position:absolute;bottom:24px;font-size:13px;color:#455e5b;display:flex;align-items:center;gap:6px;background:#fffefae6;padding:7px 12px;border-radius:20px}
+#turn:has(+ #listen + #example:not([hidden])){min-height:clamp(260px,36svh,355px)}#example{position:relative;width:calc(100% - 36px);margin:-54px 18px 17px;padding:14px;flex-direction:column;height:auto;gap:5px;background:#f2f5ef;border:0;font-weight:400}
+#example span{display:flex;align-items:center;gap:8px;font:20px serif}#example small{font-size:14px;line-height:1.3}#ey{color:#526966}
+#art{position:absolute;width:100%;height:42%;bottom:0;left:0;stroke:none;z-index:-1}
+nav{margin-top:25px}nav button{height:54px}#again,#yes{flex:1}#again{color:#9b402d;background:#fae6dc;border-color:#ecd1c5}#yes,#retry{color:white;background:#18594f;border-color:#18594f}
+#prev,#next{padding:0;width:46px;background:transparent}
+footer{text-align:center;font-size:13px;color:#65716f;margin-top:20px}#end{text-align:center;padding:70px 12px;background:#fffefa;border-radius:22px}#end button{margin:6px}#msg{text-align:center;margin:10px 0;color:#92412a;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:510px){main{padding:20px 12px}h1{font-size:24px}header{margin-bottom:12px}.tools,nav{gap:6px}.tools button,.tools select{font-size:13px;padding:0 8px}#mix{width:40px}nav button{font-size:14px;padding:0 5px;gap:4px}#prev,#next{width:36px}#turn{padding-inline:12px}#cue.zh{font-size:clamp(42px,12vw,60px)}#meta{margin-top:16px}footer{display:none}#example{margin-inline:10px;width:calc(100% - 20px)}}
+@media(prefers-reduced-motion:reduce){#sheet.flip{animation:none}}
+.modes{--track:#e8e7df;--active:#18594f;--text:white}
+.modes{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--track);margin:0 0 18px}
+.modes a{flex:1;text-align:center;font:600 15px/42px system-ui;text-decoration:none;color:inherit;border-radius:11px}
+.modes a[aria-current]{background:var(--active);color:var(--text)}
+.modes a:hover{outline:1px solid currentColor}
+</style>
+<main>
+<svg style="display:none"><symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 4q8 8 0 16"/></symbol></svg>
+<header><div class="brand"><span class="seal">學</span><h1>Mes cartes</h1></div><button id="review"></button></header><nav class="modes" aria-label="Mode"><a href="./">Dictée</a><a href="flashcards.html" aria-current="page">Flashcards</a></nav>
+<div class="tools"><select id="lessons" aria-label="Leçon"></select><button id="direction"></button><button id="mix" title="Mélanger" aria-label="Mélanger"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button></div>
+<div id="meta" class="row"><span id="label"></span><span id="count"></span></div><div class="track"><div id="bar"></div></div>
+<section id="sheet">
+<svg id="art" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#acbfb3"/><stop offset="1" stop-color="#fcf9ee"/></linearGradient></defs>
+<path fill="#e7eae0" d="M0 18L33 36 63 29 107 66 131 61 210 110 260 101 299 121 375 85 410 91 505 38 521 43 600 0V180H0Z"/>
+<path fill="url(#fog)" d="M0 44L35 58 65 76 87 73 142 107 163 104 212 129 299 144 363 121 391 123 461 84 480 89 535 53 560 57 600 28V180H0Z"/>
+<path fill="#7e9c91" opacity=".62" d="M0 80Q46 84 90 123L119 121 204 155 321 180 446 142 493 119 526 113 600 63V180H0Z"/>
+<path fill="#426e64" opacity=".77" d="M0 115L24 118 57 137 82 137 156 180H0ZM600 98L563 123 543 120 509 151 445 180H600Z"/>
+<path d="M78 27q7-1 11 4 4-7 10-8M107 15q4 0 7 3 2-4 7-5" stroke="#68837a" stroke-width="1.6"/>
+</svg>
+<button id="turn" aria-label="Retourner la carte"><span id="side"></span><span id="cue"></span><span id="han" lang="zh-TW"></span><span id="py"></span><span id="meaning"></span><span id="hint">↻ &nbsp; Retourner la carte</span></button>
+<button id="listen" aria-label="Écouter le mot"><svg><use href="#sound"/></svg></button>
+<button id="example" aria-label="Écouter la phrase"><span><b id="ex" lang="zh-TW"></b><svg><use href="#sound"/></svg></span><small id="ey"></small><small id="et"></small></button>
+</section>
+<nav><button id="prev" aria-label="Précédente">←</button><button id="again">↻ À revoir</button><button id="yes">✓ Je sais</button><button id="next" aria-label="Suivante">→</button></nav>
+<section id="end" hidden><h2>Série terminée</h2><p id="score"></p><button id="retry">Réviser mes erreurs</button><button id="restart">Recommencer</button></section>
+<div id="msg" role="status"></div><footer>Espace pour retourner &nbsp; · &nbsp; ← → pour naviguer &nbsp; · &nbsp; A pour écouter</footer>
+</main>
+<script src="vocabulaire.js"></script>
+<script>
+const $=s=>document.getElementById(s), sel=$('lessons'), player=new Audio(), key='mandarin-v1';
+let flags={},reverse=false,deck=[],i=0,back=false,review=false,scope='Tout',answers={};
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved){flags=saved.flags;reverse=saved.reverse;scope=saved.scope}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({flags,reverse,scope}))}catch{}}
+const all=['Tout',...new Set(cards.map(c=>c.l))];
+for(const l of all)sel.add(new Option((l==='Tout'?'Toutes':l)+' · '+cards.filter(c=>l==='Tout'||c.l===l).length,l));
+if(!all.includes(scope))scope='Tout';
+const id=c=>c.l+c.z,marked=()=>cards.filter(c=>flags[id(c)]),word=()=>deck[i];
+function start(list,mode=false){
+ review=mode;deck=list;i=0;answers={};back=false;sel.value=mode?'Révision':scope;render()
+}
+function normal(){start(cards.filter(c=>scope==='Tout'||c.l===scope))}
+function render(){
+ player.pause();$('msg').textContent='';
+ const done=i===deck.length,c=word();
+ $('review').textContent=review?'Retour aux leçons':'À revoir · '+marked().length;
+ $('review').disabled=!review&&!marked().length;
+ if(review&&sel.options.length===all.length)sel.add(new Option('À revoir','Révision'));
+ if(!review&&sel.options.length>all.length)sel.remove(all.length);
+ sel.value=review?'Révision':scope;
+ $('direction').textContent=reverse?'FR → 中文':'中文 → FR';
+ $('count').textContent=Math.min(i+1,deck.length)+' / '+deck.length;
+ $('bar').style.width=(100*Math.min(i+1,deck.length)/deck.length)+'%';
+ $('label').textContent=review?'À revoir':c?.l||scope;
+ $('sheet').hidden=document.querySelector('nav:not(.modes)').hidden=done;
+ $('end').hidden=!done;
+ if(done){
+ const n=Object.values(answers).filter(Boolean).length,r=deck.filter(x=>flags[id(x)]).length;
+ $('score').textContent=n+' validées · '+r+' à revoir · '+deck.length+' cartes au total';
+ $('retry').hidden=!r;return}
+ $('prev').disabled=!i;
+ $('art').style.display=back?'none':'';$('hint').hidden=$('cue').hidden=back;
+ for(let name of ['han','py','meaning','example'])$(name).hidden=!back;
+ $('side').textContent=back?'Réponse':reverse?'Français':'Mandarin';
+ $('cue').className=reverse?'':'zh';$('cue').lang=reverse?'fr':'zh-TW';
+ $('cue').textContent=reverse?c.f:c.z;
+ for(const [a,b] of Object.entries({han:'z',py:'p',meaning:'f',ex:'x',ey:'y',et:'t'}))$(a).textContent=c[b];
+ $('listen').title=c.z==='行'?'Écouter 第一行 · première ligne':'Écouter le mot';
+ if(back&&c.z==='行')$('msg').textContent='Audio du mot · 第一行 (dì yī háng), première ligne';
+}
+function play(example=false){
+ if(!word())return;player.pause();player.src=example?word().b:word().a;
+ player.play().catch(e=>{if(e.name!=='AbortError')$('msg').textContent='Lecture impossible. Vérifie le son de ton appareil.'})
+}
+function move(n){i=Math.max(0,Math.min(deck.length,i+n));back=false;render()}
+function grade(ok){let k=id(word());answers[k]=ok;if(ok)delete flags[k];else flags[k]=true;save();move(1)}
+$('turn').onclick=()=>{back=!back;render();$('sheet').classList.remove('flip');void $('sheet').offsetWidth;$('sheet').classList.add('flip')};
+$('listen').onclick=()=>play();$('example').onclick=()=>play(true);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('again').onclick=()=>grade(false);$('yes').onclick=()=>grade(true);
+$('direction').onclick=()=>{reverse=!reverse;save();back=false;render()};
+$('review').onclick=()=>review?normal():start(marked(),true);
+$('retry').onclick=()=>start(deck.filter(c=>flags[id(c)]),true);
+$('restart').onclick=()=>start(deck,review);
+sel.onchange=()=>{if(sel.value!=='Révision'){scope=sel.value;save();normal()}};
+$('mix').onclick=()=>{for(let j=deck.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[deck[k],deck[j]]=[deck[j],deck[k]]}start(deck,review);$('msg').textContent='Cartes mélangées'};
+document.onkeydown=e=>{if(e.target.tagName==='A'||e.target===sel||e.ctrlKey||e.altKey||e.metaKey||!word())return;
+const action={' ':'turn',ArrowLeft:'prev',ArrowRight:'next',a:'listen'}[e.key];if(action){e.preventDefault();if(!e.repeat)$(action).click()}};
+normal()
+</script></html>

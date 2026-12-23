@@ -7,6 +7,12 @@
   <title>Chinese Dictation</title>
   <link rel="stylesheet" href="dictation.css">
   <script src="dictation.js?v=2" defer></script>
+  <style>.modes{--track:#25262e;--active:#aaa3ff;--text:#18152c}
+.modes{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--track);margin:0 0 18px}
+.modes a{flex:1;text-align:center;font:600 15px/42px system-ui;text-decoration:none;color:inherit;border-radius:11px}
+.modes a[aria-current]{background:var(--active);color:var(--text)}
+.modes a:hover{outline:1px solid currentColor}
+  </style>
 </head>
 <body>
   <main>
@@ -14,6 +20,7 @@
       <span class="wordmark-icon" aria-hidden="true"><span class="play-icon"></span></span>
       <h1>Chinese Dictation</h1>
     </header>
+    <nav class="modes" aria-label="Mode"><a href="./" aria-current="page">Dictée</a><a href="flashcards.html">Flashcards</a></nav>
     <section class="lesson-picker" aria-label="Lesson selection">
       <label for="lesson">Lesson</label>
       <select id="lesson" disabled></select>

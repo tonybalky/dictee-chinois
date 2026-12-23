@@ -1,288 +1,625 @@
 "use strict";
-
-const byId = id => document.getElementById(id);
-const lessonSelect = byId("lesson");
-const audioStatus = byId("audio-status");
-const synthesis = window.speechSynthesis;
-const player = new Audio();
-player.preload = "auto";
-let playbackTimeout;
-let playback = 0;
-let request = 0;
-let lessons = [];
-let lessonWords = [];
-let round = [];
-let results = [];
-let revealed = false;
-
-const currentWord = () => round[results.length];
-
-function stopAudio() {
-  playback++;
-  clearTimeout(playbackTimeout);
+const $ = (id) => document.getElementById(id),
+  stage = $("stage"),
+  sel = $("lessons"),
+  player = new Audio();
+const modes = {
+  dictation: ["Dictation", "M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"],
+  cards: ["Flashcards", "M7 4h14v13H7zM3 8v13h14"],
+  learn: ["Learn", "M2 9l10-5 10 5-10 5zM6 12v5q6 4 12 0v-5m4-3v7"],
+  write: ["Write", "M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"],
+  test: ["Test", "M5 4h14v18H5zM9 2h6v4H9zM8 14l3 3 5-6"],
+  match: ["Match", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+};
+const icon = (d) =>
+  '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+const sound = icon("M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 4q8 8 0 16");
+const btn = (id, text, cls = "") =>
+  '<button type="button" id="' +
+  id +
+  '" class="' +
+  cls +
+  '">' +
+  text +
+  "</button>";
+const on = (id, fn) => ($(id).onclick = fn);
+const shuffle = (list) => {
+  let a = [...list];
+  for (let j = a.length - 1; j > 0; j--) {
+    let k = Math.floor(Math.random() * (j + 1));
+    [a[j], a[k]] = [a[k], a[j]];
+  }
+  return a;
+};
+const key = "mandarin-v1",
+  legacy = (l) =>
+    l.replace("Lesson", "Leçon").replace("December 23", "23 décembre"),
+  id = (c) => legacy(c.l) + c.z;
+let prefs = {};
+try {
+  prefs = JSON.parse(localStorage.getItem(key)) || {};
+} catch {}
+let flags = prefs.flags || {},
+  reverse = !!prefs.reverse,
+  scope =
+    [...new Set(cards.map((c) => c.l))].find(
+      (l) => legacy(l) === prefs.scope,
+    ) || "All";
+const marked = () => cards.filter((c) => flags[id(c)]);
+function save() {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        flags,
+        reverse,
+        scope: scope === "All" ? "Tout" : legacy(scope),
+      }),
+    );
+  } catch {}
+}
+function flag(c, ok) {
+  if (ok) delete flags[id(c)];
+  else flags[id(c)] = true;
+  save();
+  updateReview();
+}
+function updateReview() {
+  $("review").textContent = review
+    ? "All lessons"
+    : "Review · " + marked().length;
+  $("review").disabled = !review && !marked().length;
+}
+const source = () =>
+  review ? marked() : cards.filter((c) => scope === "All" || c.l === scope);
+let mode,
+  review = false,
+  deck,
+  i,
+  results,
+  timer,
+  back,
+  autoPlay = false,
+  question,
+  mastered,
+  initial,
+  queue;
+function setup() {
+  mode = Object.hasOwn(modes, location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "dictation";
+  document.title = modes[mode][0] + " · My Mandarin";
+  document.querySelector("nav").innerHTML = Object.entries(modes)
+    .map(
+      ([m, [label, d]]) =>
+        '<a href="#' +
+        m +
+        '" ' +
+        (mode === m ? 'aria-current="page"' : "") +
+        ">" +
+        icon(d) +
+        label +
+        "</a>",
+    )
+    .join("");
+  if (!marked().length) review = false;
+  sel.replaceChildren();
+  for (const l of ["All", ...new Set(cards.map((c) => c.l))])
+    sel.add(
+      new Option(
+        (l === "All" ? "All lessons" : l) +
+          " · " +
+          (l === "All" ? cards.length : cards.filter((c) => c.l === l).length),
+        l,
+      ),
+    );
+  if (review) sel.add(new Option("Review list", "review"));
+  sel.value = review ? "review" : scope;
+  $("settings").innerHTML =
+    (mode === "cards"
+      ? btn("direction", reverse ? "EN → 中文" : "中文 → EN")
+      : "") +
+    (["cards", "dictation", "write"].includes(mode)
+      ? btn(
+          "mix",
+          icon(
+            "M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3",
+          ),
+        )
+      : "");
+  if ($("mix")) {
+    $("mix").setAttribute("aria-label", "Shuffle and restart");
+    $("mix").title = "Shuffle and restart";
+    on("mix", () => start(shuffle(initial)));
+  }
+  if (mode === "cards")
+    on("direction", () => {
+      reverse = !reverse;
+      save();
+      $("direction").textContent = reverse ? "EN → 中文" : "中文 → EN";
+      back = false;
+      if (i < deck.length) flash();
+    });
+  start(mode === "cards" ? source() : shuffle(source()));
+}
+sel.onchange = () => {
+  review = false;
+  scope = sel.value;
+  save();
+  setup();
+};
+on("review", () => {
+  review = !review;
+  if (!review) scope = "All";
+  save();
+  setup();
+});
+window.onhashchange = setup;
+function clear() {
+  clearInterval(timer);
   player.pause();
-  synthesis?.cancel();
-  audioStatus.textContent = "";
+  $("status").textContent = "";
+  stage.replaceChildren();
 }
-
-function speak(text, rate, token) {
-  if (!synthesis || !window.SpeechSynthesisUtterance) {
-    audioStatus.textContent = "Audio is unavailable on this device.";
-    return;
-  }
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voices = synthesis.getVoices();
-  utterance.voice = voices.find(voice => /^zh[-_]TW$/i.test(voice.lang))
-    || voices.find(voice => /^zh(?:[-_]|$)/i.test(voice.lang))
-    || null;
-  utterance.lang = utterance.voice?.lang || "zh-TW";
-  utterance.rate = rate;
-  utterance.onstart = () => {
-    if (token === playback) audioStatus.textContent = "";
-  };
-  utterance.onerror = () => {
-    if (token === playback) audioStatus.textContent = "Audio couldn’t play. Try again or check your device’s Chinese voices.";
-  };
-  synthesis.speak(utterance);
-}
-
-async function playAudio(src, text, rate = 1) {
-  stopAudio();
-  const token = playback;
-  audioStatus.textContent = "Loading audio…";
-  if (!src) {
-    speak(text, rate, token);
-    return;
-  }
-  const url = new URL(src, document.baseURI).href;
-  const fallback = () => {
-    if (token !== playback) return;
-    clearTimeout(playbackTimeout);
-    playback++;
-    player.pause();
-    speak(text, rate, playback);
-  };
-  try {
-    if (player.src !== url || player.error) {
-      player.src = url;
-      player.load();
-    } else if (player.readyState > 0) {
-      player.currentTime = 0;
-    }
-    player.playbackRate = rate;
-    player.muted = false;
-    playbackTimeout = setTimeout(fallback, 8000);
-    await player.play();
-    if (token === playback) {
-      clearTimeout(playbackTimeout);
-      audioStatus.textContent = "";
-    }
-  } catch {
-    fallback();
-  }
-}
-
-function playWord(rate) {
-  const word = currentWord();
-  if (!word || byId("exercise").hidden) return;
-  byId("slow").hidden = false;
-  byId("reveal").hidden = revealed;
-  void playAudio(word.audio, word.zh, rate);
-}
-
-function shuffle(words) {
-  const order = [...words];
-  for (let index = order.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [order[index], order[other]] = [order[other], order[index]];
-  }
-  return order;
-}
-
-function showWord() {
-  revealed = false;
-  byId("exercise").classList.remove("is-revealed");
-  byId("answer").hidden = true;
-  byId("slow").hidden = true;
-  byId("reveal").hidden = true;
-  byId("instruction").textContent = "Listen and write";
-  byId("progress-label").textContent = `Word ${results.length + 1} of ${round.length}`;
-  byId("progress").value = results.length;
-}
-
-function startRound(words, focus = false) {
-  stopAudio();
-  round = shuffle(words);
+function start(list) {
+  clear();
+  updateReview();
+  initial = [...list];
+  deck = [...list];
+  i = 0;
   results = [];
-  byId("results").hidden = true;
-  byId("message").hidden = true;
-  byId("exercise").hidden = false;
-  byId("progress").hidden = false;
-  byId("progress").max = round.length;
-  showWord();
-  if (focus) byId("listen").focus();
-}
-
-function reveal() {
-  const word = currentWord();
-  if (!word || byId("reveal").hidden) return;
-  revealed = true;
-  byId("exercise").classList.add("is-revealed");
-  byId("characters").textContent = word.zh;
-  byId("pinyin").textContent = word.py || "";
-  byId("translation").textContent = [word.en, word.tag].filter(Boolean).join(" · ");
-  byId("example").hidden = !word.ex?.zh;
-  if (word.ex?.zh) {
-    byId("example-characters").textContent = word.ex.zh;
-    byId("example-pinyin").textContent = word.ex.py || "";
-    byId("example-translation").textContent = word.ex.en || "";
+  back = false;
+  autoPlay = false;
+  mastered = new Set();
+  if (mode === "match") return match();
+  if (mode === "test") return testSetup();
+  if (mode === "learn") {
+    queue = deck.map((c) => ({ c, type: "choice" }));
+    return learnNext();
   }
-  byId("instruction").textContent = "Check your answer";
-  byId("reveal").hidden = true;
-  byId("answer").hidden = false;
-  byId("characters").focus();
+  show();
 }
-
-function renderList(id, words) {
-  const items = words.map(word => {
-    const item = document.createElement("li");
-    const characters = document.createElement("span");
-    characters.lang = "zh-Hant";
-    characters.textContent = word.zh;
-    const pinyin = document.createElement("span");
-    pinyin.lang = "zh-Latn-pinyin";
-    pinyin.textContent = word.py || "";
-    item.append(characters, pinyin);
-    return item;
+function progress(label, n, total, completed = n) {
+  $("label").textContent = label;
+  $("count").textContent = n + " / " + total;
+  $("bar").style.width = (100 * completed) / total + "%";
+}
+function play(c, rate = 1, example = false) {
+  player.pause();
+  player.src = example ? c.b : c.a;
+  player.playbackRate = rate;
+  $("status").textContent =
+    c.z === "行" && !example ? "Audio: 第一行 · first line" : "";
+  player.play().catch((e) => {
+    if (e.name !== "AbortError")
+      $("status").textContent = "Tap to play again or check your sound.";
   });
-  if (!items.length) {
-    const empty = document.createElement("li");
-    empty.textContent = "None";
-    items.push(empty);
-  }
-  byId(id).replaceChildren(...items);
 }
-
-function showResults() {
-  stopAudio();
-  const correct = results.filter(result => result.correct).map(result => result.word);
-  const incorrect = results.filter(result => !result.correct).map(result => result.word);
-  byId("exercise").hidden = true;
-  byId("progress-label").textContent = "Dictation complete";
-  byId("progress").value = round.length;
-  byId("score").textContent = `${correct.length} of ${round.length} correct`;
-  byId("correct-title").textContent = `Correct (${correct.length})`;
-  byId("incorrect-title").textContent = `Missed (${incorrect.length})`;
-  renderList("correct-list", correct);
-  renderList("incorrect-list", incorrect);
-  byId("retry").hidden = !incorrect.length;
-  byId("results").hidden = false;
-  byId("result-title").focus();
+const answer = (c) =>
+  '<span class="answer"><span class="zh" lang="zh-TW">' +
+  c.z +
+  '</span><span class="py">' +
+  c.p +
+  '</span><span class="english">' +
+  c.f +
+  "</span></span>";
+const example = (c) =>
+  btn(
+    "example",
+    '<span lang="zh-TW">' +
+      c.x +
+      " " +
+      sound +
+      "</span><small>" +
+      c.y +
+      "</small>" +
+      c.t,
+    "example",
+  );
+const speaker = () => btn("listen", sound, "sound");
+function wire(c) {
+  $("listen").setAttribute("aria-label", "Play word");
+  on("listen", () => play(c));
+  if ($("example")) on("example", () => play(c, 1, true));
 }
-
-function grade(correct) {
-  const word = currentWord();
-  if (!revealed || !word || byId("exercise").hidden) return;
-  results.push({ word, correct });
-  if (!currentWord()) {
-    showResults();
+const actions = (content) => '<div class="actions">' + content + "</div>";
+const gradeButtons = () =>
+  btn("again", "↻ Review", "warm") + btn("yes", "✓ Got it", "primary");
+function grade(c, ok) {
+  results[i] = { c, ok };
+  flag(c, ok);
+  advance();
+}
+function advance() {
+  i++;
+  back = false;
+  show();
+  if (mode === "dictation" && autoPlay && i < deck.length) play(deck[i]);
+}
+function show() {
+  clear();
+  if (i >= deck.length) return finish();
+  const c = deck[i];
+  progress(c.l, i + 1, deck.length, i);
+  if (mode === "cards") return flash();
+  if (mode === "dictation") {
+    stage.innerHTML =
+      '<div class="paper scenic"><span class="eyebrow">Dictation</span><h2>Listen and write</h2><p class="muted">Write the characters on paper.</p>' +
+      btn(
+        "listen",
+        sound + (autoPlay ? "Replay word" : "Play word"),
+        "primary listen",
+      ) +
+      btn("slow", "0.8× &nbsp; Play slowly", "ghost") +
+      "</div>" +
+      actions(btn("skip", "Skip") + btn("reveal", "Show answer", "primary"));
+    function listen(rate) {
+      autoPlay = true;
+      play(c, rate);
+    }
+    on("listen", () => listen(1));
+    on("slow", () => listen(0.8));
+    on("skip", () => grade(c, null));
+    on("reveal", () => {
+      stage.innerHTML =
+        '<div class="paper back">' +
+        speaker() +
+        answer(c) +
+        example(c) +
+        "</div>" +
+        actions(gradeButtons());
+      wire(c);
+      on("again", () => grade(c, false));
+      on("yes", () => grade(c, true));
+    });
     return;
   }
-  showWord();
-  playWord();
-  byId("listen").focus();
+  ask(c, mode === "write" ? "written" : deck[i].type);
 }
-
-async function readJson(path) {
-  const response = await fetch(path, { cache: "no-cache" });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
+function flash() {
+  clear();
+  const c = deck[i];
+  const front =
+    '<button class="paper front scenic" id="turn"><span class="eyebrow">' +
+    (reverse ? "English" : "Mandarin") +
+    '</span><span class="' +
+    (reverse ? "english" : "zh") +
+    '">' +
+    (reverse ? c.f : c.z) +
+    '</span><span class="hint">↻ &nbsp; Flip card</span></button>';
+  stage.innerHTML =
+    '<div class="wrap">' +
+    (back
+      ? '<div class="paper back">' +
+        btn("turn", answer(c)) +
+        example(c) +
+        "</div>"
+      : front) +
+    speaker() +
+    "</div>" +
+    actions(
+      btn("prev", "←", "arrow") + gradeButtons() + btn("next", "→", "arrow"),
+    );
+  $("prev").disabled = !i;
+  wire(c);
+  on("turn", () => {
+    back = !back;
+    flash();
+  });
+  on("again", () => grade(c, false));
+  on("yes", () => grade(c, true));
+  on("prev", () => {
+    i--;
+    back = false;
+    show();
+  });
+  on("next", advance);
 }
-
-function showMessage(text, retry = false) {
-  byId("message-text").textContent = text;
-  byId("reload").hidden = !retry;
-  byId("message").hidden = false;
+function testSetup() {
+  progress("Practice test", 0, deck.length);
+  stage.innerHTML =
+    '<div class="paper"><h2>Build your test</h2><p class="muted">Get your score and corrections at the end.</p><label class="opts">Questions<input id="amount" type="number" min="1" max="' +
+    deck.length +
+    '" value="' +
+    Math.min(10, deck.length) +
+    '" style="width:95px"></label><label class="opts">Format<select id="format"><option value="mixed">Mixed</option><option value="choice">Multiple choice</option><option value="written">Written</option><option value="tf">True / false</option></select></label>' +
+    btn("begin", "Start test", "primary") +
+    "</div>";
+  on("begin", () => {
+    if (!$("amount").value || !$("amount").reportValidity()) return;
+    const types = shuffle(["choice", "written", "tf"]);
+    deck = shuffle(deck)
+      .slice(0, Number($("amount").value))
+      .map((c, j) => ({
+        ...c,
+        type: $("format").value === "mixed" ? types[j % 3] : $("format").value,
+      }));
+    show();
+  });
 }
-
-async function loadLesson(id) {
-  const token = ++request;
-  stopAudio();
-  round = [];
-  lessonWords = [];
-  byId("progress").hidden = true;
-  byId("exercise").hidden = true;
-  byId("results").hidden = true;
-  byId("message").hidden = true;
-  byId("progress-label").textContent = "Loading lesson…";
-  try {
-    const ids = id === "all" ? lessons.map(lesson => lesson.id) : [id];
-    const loaded = await Promise.all(ids.map(async lessonId => {
-      const { words } = await readJson(`lessons/${encodeURIComponent(lessonId)}.json`);
-      if (!Array.isArray(words) || words.some(word => typeof word?.zh !== "string" || !word.zh.trim())) {
-        throw new Error("Invalid word list");
-      }
-      return words;
-    }));
-    if (token !== request) return;
-    lessonWords = loaded.flat();
-    if (lessonWords.length) {
-      startRound(lessonWords);
-    } else {
-      byId("progress-label").textContent = "Empty lesson";
-      showMessage("This lesson has no words yet.");
-    }
-  } catch {
-    if (token !== request) return;
-    byId("progress-label").textContent = "Loading failed";
-    showMessage("This lesson couldn’t be loaded.", true);
-  }
+function learnNext() {
+  clear();
+  if (!queue.length) return finish();
+  progress("Words mastered", mastered.size, deck.length);
+  question = queue.shift();
+  ask(question.c, question.type);
 }
-
-async function loadIndex() {
-  byId("message").hidden = true;
-  byId("progress-label").textContent = "Loading lessons…";
-  try {
-    const index = await readJson("lessons/index.json");
-    if (!Array.isArray(index.lessons) || index.lessons.some(lesson => !lesson?.id || !lesson.title)) {
-      throw new Error("Invalid lesson index");
-    }
-    lessons = index.lessons;
-    if (!lessons.length) {
-      byId("progress-label").textContent = "Lessons";
-      showMessage("No lessons are available.");
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .replace(/u:|v/g, "ü")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f\s….,'’?!。！？-]/g, "")
+    .replace(/([a-z])[0-5]/g, "$1");
+function ask(c, type) {
+  const pool = cards.filter(
+    (x) =>
+      x.f !== c.f && !(x.f.includes("extremely") && c.f.includes("extremely")),
+  );
+  const local = pool.filter((x) => x.l === c.l);
+  const others = shuffle(local.length >= 3 ? local : pool),
+    options = shuffle([c, ...others.slice(0, 3)]);
+  const offered = Math.random() < 0.5 ? c : others[0];
+  const written = type === "written",
+    tf = type === "tf",
+    test = mode === "test";
+  const title = written
+    ? "Write in Mandarin"
+    : tf
+      ? "Does this match?"
+      : "Choose the meaning";
+  let body = written
+    ? "<h2>" +
+      c.f +
+      '</h2><form><input id="entry" aria-label="Answer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Pinyin or characters"><small>Tones are optional.</small><button class="primary">Check answer</button></form>'
+    : '<span class="zh">' +
+      c.z +
+      "</span>" +
+      (tf
+        ? "<h2>" +
+          offered.f +
+          "</h2>" +
+          actions(btn("true", "True") + btn("false", "False"))
+        : '<div class="choices">' +
+          options.map((o, j) => btn("opt" + j, o.f)).join("") +
+          "</div>");
+  stage.innerHTML =
+    '<div class="paper"><span class="eyebrow">' +
+    title +
+    "</span>" +
+    (!written ? speaker() : "") +
+    body +
+    btn("skip", "I don’t know", "ghost") +
+    "</div>";
+  if (!written) wire(c);
+  function submit(ok, text) {
+    const result = { c, ok, text, prompt: tf ? offered.f : null };
+    if (test) {
+      results.push(result);
+      advance();
       return;
     }
-    lessonSelect.replaceChildren(...lessons.map(lesson =>
-      new Option(lesson.count == null ? lesson.title : `${lesson.title} (${lesson.count})`, lesson.id)
-    ));
-    if (lessons.length > 1) lessonSelect.add(new Option("All lessons", "all"));
-    lessonSelect.value = lessons.at(-1).id;
-    lessonSelect.disabled = false;
-    await loadLesson(lessonSelect.value);
-  } catch {
-    byId("progress-label").textContent = "Loading failed";
-    showMessage("The lesson list couldn’t be loaded.", true);
+    if (mode === "learn") {
+      if (ok && written) {
+        mastered.add(id(c));
+        flag(c, true);
+      } else {
+        if (!ok) flag(c, false);
+        queue.splice(Math.min(3, queue.length), 0, {
+          c,
+          type: ok ? "written" : type,
+        });
+      }
+      const j = results.findIndex((r) => id(r.c) === id(c));
+      if (j < 0) results.push(result);
+      else results[j] = result;
+    } else {
+      results.push(result);
+      flag(c, ok);
+    }
+    clear();
+    stage.innerHTML =
+      '<div class="paper back">' +
+      speaker() +
+      '<h2 class="' +
+      (ok ? "good" : "bad") +
+      '">' +
+      (ok ? "Correct!" : "Not quite") +
+      "</h2>" +
+      answer(c) +
+      example(c) +
+      "</div>" +
+      actions(
+        btn(
+          "continue",
+          mode === "learn" && !ok ? "Continue · retry later" : "Continue",
+          "primary",
+        ),
+      );
+    wire(c);
+    on("continue", mode === "learn" ? learnNext : advance);
+  }
+  on("skip", () => submit(null, "Skipped"));
+  if (written) {
+    $("entry").form.querySelector("button").textContent = test
+      ? "Submit"
+      : "Check answer";
+    $("entry").form.onsubmit = (e) => {
+      e.preventDefault();
+      const v = $("entry").value.trim();
+      if (v) submit([norm(c.p), norm(c.z)].includes(norm(v)), v);
+    };
+  } else if (tf) {
+    for (const value of [true, false])
+      on(String(value), () =>
+        submit(value === (c === offered), value ? "True" : "False"),
+      );
+  } else options.forEach((o, j) => on("opt" + j, () => submit(c === o, o.f)));
+}
+function match() {
+  deck = deck.slice(0, 6);
+  const other = shuffle(deck),
+    wrong = new Set(),
+    pairs = new Set();
+  let selected,
+    started,
+    penalty = 0,
+    locked = false;
+  const elapsed = () =>
+    started
+      ? ((performance.now() - started) / 1000 + penalty).toFixed(1)
+      : "0.0";
+  progress("Match the pairs", 0, deck.length);
+  stage.innerHTML =
+    '<div class="pairs">' +
+    deck
+      .map((c, j) => btn("left" + j, c.z, "cn") + btn("right" + j, other[j].f))
+      .join("") +
+    "</div>";
+  $("status").textContent =
+    "Match each word to its meaning. Tap a tile to start.";
+  function choose(slot, c, button) {
+    if (locked) return;
+    if (!started) {
+      started = performance.now();
+      timer = setInterval(
+        () => ($("label").textContent = elapsed() + " s"),
+        100,
+      );
+    }
+    if (selected?.slot === slot) {
+      selected.button.classList.remove("chosen");
+      if (selected.button === button) {
+        selected = null;
+        return;
+      }
+    }
+    if (!selected || selected.slot === slot) {
+      selected = { slot, c, button };
+      button.classList.add("chosen");
+      return;
+    }
+    const first = selected;
+    selected = null;
+    first.button.classList.remove("chosen");
+    if (first.c !== c) {
+      wrong.add(id(c));
+      wrong.add(id(first.c));
+      locked = true;
+      penalty += 2;
+      $("status").textContent = "Try again · +2 s";
+      for (const b of [button, first.button]) b.classList.add("bad");
+      setTimeout(() => {
+        for (const b of [button, first.button]) b.classList.remove("bad");
+        locked = false;
+      }, 450);
+      return;
+    }
+    pairs.add(id(c));
+    play(c);
+    for (const b of [first.button, button]) {
+      b.disabled = true;
+      b.classList.add("solved");
+    }
+    progress(elapsed() + " s", pairs.size, deck.length);
+    if (pairs.size === deck.length) {
+      results = deck.map((x) => ({ c: x, ok: !wrong.has(id(x)) }));
+      finish(elapsed() + " s including penalties");
+    }
+  }
+  deck.forEach((c, j) => {
+    on("left" + j, (e) => choose("left", c, e.currentTarget));
+    on("right" + j, (e) => choose("right", other[j], e.currentTarget));
+  });
+}
+function finish(note = "") {
+  clear();
+  i = deck.length;
+  if (mode === "cards")
+    results = deck.map((c, j) => results[j] || { c, ok: null });
+  if (mode === "test" || mode === "match")
+    for (const r of results) flag(r.c, r.ok);
+  const missed = results.filter((r) => !r.ok),
+    n = results.length - missed.length;
+  progress("Session complete", deck.length, deck.length);
+  stage.innerHTML =
+    '<div class="paper"><span class="eyebrow">' +
+    modes[mode][0] +
+    "</span><h2>" +
+    n +
+    " / " +
+    results.length +
+    (mode === "learn"
+      ? " mastered"
+      : mode === "match"
+        ? " first try"
+        : " correct") +
+    '</h2><p class="muted">' +
+    (note ||
+      Math.round((n / results.length) * 100) +
+        "% · " +
+        missed.length +
+        " to review") +
+    "</p>" +
+    (missed.length ? btn("retry", "Retry missed words", "primary") : "") +
+    btn("restart", mode === "match" ? "New round" : "Start again") +
+    '</div><div id="details"></div>';
+  if (missed.length) on("retry", () => start(shuffle(missed.map((r) => r.c))));
+  on("restart", () => start(shuffle(initial)));
+  for (const [label, group] of [
+    ["Review", missed],
+    ["Correct", results.filter((r) => r.ok)],
+  ]) {
+    if (!group.length) continue;
+    const list = document.createElement("details");
+    list.open = label === "Review";
+    list.innerHTML = "<summary>" + label + " · " + group.length + "</summary>";
+    for (const { c, text, ok, prompt } of group) {
+      const item = document.createElement("div");
+      item.className = "item";
+      item.innerHTML =
+        '<button aria-label="Play word">' +
+        sound +
+        "</button><b>" +
+        c.z +
+        "</b>" +
+        c.p +
+        "<p>" +
+        c.f +
+        "</p>";
+      item.querySelector("button").onclick = () => play(c);
+      if (!ok || prompt) {
+        const p = document.createElement("small");
+        p.textContent =
+          (prompt ? "Shown: " + prompt + " · " : "") +
+          (text ? "Your answer: " + text : ok === null ? "Skipped" : "Review");
+        item.append(p);
+      }
+      list.append(item);
+    }
+    $("details").append(list);
   }
 }
-
-lessonSelect.onchange = () => loadLesson(lessonSelect.value);
-byId("reload").onclick = () => lessonSelect.disabled ? loadIndex() : loadLesson(lessonSelect.value);
-byId("listen").onclick = () => playWord();
-byId("slow").onclick = () => playWord(0.8);
-byId("reveal").onclick = reveal;
-byId("example-audio").onclick = () => {
-  const word = currentWord();
-  if (revealed && word?.ex?.zh) void playAudio(word.exAudio, word.ex.zh);
+document.onkeydown = (e) => {
+  if (
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    e.target.matches("input,select,a") ||
+    e.repeat
+  )
+    return;
+  const target =
+    mode === "cards"
+      ? { " ": "turn", ArrowLeft: "prev", ArrowRight: "next", a: "listen" }[
+          e.key
+        ]
+      : e.key === "a"
+        ? "listen"
+        : null;
+  if (target && $(target)) {
+    e.preventDefault();
+    $(target).click();
+  }
 };
-byId("correct").onclick = () => grade(true);
-byId("incorrect").onclick = () => grade(false);
-byId("retry").onclick = () => {
-  const missed = results.filter(result => !result.correct).map(result => result.word);
-  if (missed.length) startRound(missed, true);
-};
-byId("restart").onclick = () => {
-  if (lessonWords.length) startRound(lessonWords, true);
-};
-
-void loadIndex();
+setup();

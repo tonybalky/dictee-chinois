@@ -1,84 +1,32 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121316">
-  <title>Chinese Dictation</title>
-  <link rel="stylesheet" href="dictation.css">
-  <script src="dictation.js?v=2" defer></script>
-  <style>.modes{--track:#25262e;--active:#aaa3ff;--text:#18152c}
-.modes{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--track);margin:0 0 18px}
-.modes a{flex:1;text-align:center;font:600 15px/42px system-ui;text-decoration:none;color:inherit;border-radius:11px}
-.modes a[aria-current]{background:var(--active);color:var(--text)}
-.modes a:hover{outline:1px solid currentColor}
-  </style>
-</head>
-<body>
-  <main>
-    <header class="masthead">
-      <span class="wordmark-icon" aria-hidden="true"><span class="play-icon"></span></span>
-      <h1>Chinese Dictation</h1>
-    </header>
-    <nav class="modes" aria-label="Mode"><a href="./" aria-current="page">Dictée</a><a href="flashcards.html">Flashcards</a></nav>
-    <section class="lesson-picker" aria-label="Lesson selection">
-      <label for="lesson">Lesson</label>
-      <select id="lesson" disabled></select>
-    </section>
-    <section class="card" aria-label="Dictation">
-      <div class="progress-label" id="progress-label" role="status">Loading lessons…</div>
-      <progress id="progress" aria-label="Words graded" value="0" max="1" hidden></progress>
-      <div id="message" hidden>
-        <p id="message-text" role="status"></p>
-        <button id="reload" type="button" hidden>Try again</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <title>Mandarin practice</title>
+    <link rel="stylesheet" href="dictation.css?v=4" />
+    <script defer src="vocabulaire.js?v=4"></script>
+    <script defer src="dictation.js?v=4"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span lang="zh-TW" class="seal">學</span>
+        <h1>My Mandarin</h1>
+        <button id="review"></button>
+      </header>
+      <nav aria-label="Study modes"></nav>
+      <div class="row">
+        <select id="lessons" aria-label="Lesson"></select>
+        <div id="settings"></div>
       </div>
-      <div id="exercise" hidden>
-        <h2 id="instruction" tabindex="-1">Listen and write</h2>
-        <div class="listening">
-          <p id="writing-hint">Write the characters on paper.</p>
-          <button id="listen" class="primary" type="button"><span class="play-icon" aria-hidden="true"></span><span>Play word</span></button>
-          <div class="playback-tools">
-            <button id="slow" type="button" hidden><span class="speed" aria-hidden="true">0.8×</span> Play slowly</button>
-          </div>
-        </div>
-        <button id="reveal" class="reveal" type="button" hidden>Reveal answer <span aria-hidden="true">↓</span></button>
-        <div id="answer" hidden>
-          <div id="characters" class="characters" lang="zh-Hant" tabindex="-1"></div>
-          <div id="pinyin" class="pinyin" lang="zh-Latn-pinyin"></div>
-          <div id="translation" lang="en"></div>
-          <p id="grade-label">Did you get it right?</p>
-          <div class="actions grading" role="group" aria-labelledby="grade-label">
-            <button id="incorrect" class="incorrect" type="button">Got it wrong</button>
-            <button id="correct" class="correct" type="button">Got it right</button>
-          </div>
-          <div id="example" class="example" hidden>
-            <div id="example-characters" lang="zh-Hant"></div>
-            <div id="example-pinyin" class="pinyin" lang="zh-Latn-pinyin"></div>
-            <div id="example-translation" lang="en"></div>
-            <button id="example-audio" type="button">Play example</button>
-          </div>
-        </div>
-        <p id="audio-status" role="status"></p>
+      <div class="row meta">
+        <span id="label"></span><span id="count"></span>
       </div>
-      <div id="results" hidden>
-        <h2 id="result-title" tabindex="-1">Session results</h2>
-        <p id="score"></p>
-        <div class="actions">
-          <button id="retry" class="primary" type="button">Retry missed words</button>
-          <button id="restart" type="button">Restart lesson</button>
-        </div>
-        <div class="result-lists">
-          <section>
-            <h3 id="incorrect-title"></h3>
-            <ul id="incorrect-list"></ul>
-          </section>
-          <section>
-            <h3 id="correct-title"></h3>
-            <ul id="correct-list"></ul>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
-</body>
+      <div class="track"><div id="bar"></div></div>
+      <section id="stage" aria-live="polite"></section>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
 </html>

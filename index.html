@@ -3,35 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f5f3ed" />
-    <title>Mandarin practice</title>
-    <link rel="stylesheet" href="dictation.css?v=7" />
+    <meta name="theme-color" content="#f3f0e4" />
+    <title>Mandarin · Study modes</title>
+    <link rel="stylesheet" href="dictation.css?v=8" />
     <script defer src="vocabulaire.js?v=7"></script>
     <script defer src="handwriting.js?v=7"></script>
-    <script defer src="dictation.js?v=7"></script>
+    <script defer src="dictation.js?v=8"></script>
   </head>
   <body>
     <main>
       <header>
-        <span lang="zh-TW" class="seal">學</span>
-        <h1>Mandarin</h1>
-        <select id="book" aria-label="Book">
-          <option value="1">Book 1</option>
-          <option value="2" selected>Book 2</option>
-        </select>
+        <a id="home" href="#home" aria-label="All study modes"
+          ><span id="return" aria-hidden="true">←</span
+          ><span class="seal" lang="zh-TW">學</span
+          ><span id="brand">Mandarin</span></a
+        >
         <button id="review"></button>
       </header>
-      <nav aria-label="Study modes"></nav>
-      <div class="row">
-        <select id="lessons" aria-label="Lesson"></select>
-        <div id="settings"></div>
+      <section id="desk">
+        <div id="welcome">
+          <div class="overline">Traditional Chinese</div>
+          <h1>Choose your practice</h1>
+        </div>
+        <div class="row" id="tools">
+          <select id="book" aria-label="Book">
+            <option value="1">Book 1</option>
+            <option value="2" selected>Book 2</option>
+          </select>
+          <div class="row" id="filters">
+            <select id="lessons" aria-label="Lesson"></select>
+            <div id="settings"></div>
+          </div>
+        </div>
+        <nav aria-label="Study modes"></nav>
+        <div id="progress">
+          <div class="row meta">
+            <span id="label"></span
+            ><button id="wordToggle" hidden>Show word</button
+            ><span id="count"></span>
+          </div>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <section id="stage" aria-live="polite"></section>
+        <p id="status" role="status"></p>
+      </section>
+      <div class="poem" lang="zh-TW" aria-hidden="true">
+        日積月累<span>臺灣</span>
       </div>
-      <div class="row meta">
-        <span id="label"></span><span id="count"></span>
-      </div>
-      <div class="track"><div id="bar"></div></div>
-      <section id="stage" aria-live="polite"></section>
-      <p id="status" role="status"></p>
+      <footer>
+        <span>日月潭 &nbsp; Sun Moon Lake</span
+        ><span>Taiwan &nbsp; · &nbsp; 23°52′ N</span>
+      </footer>
     </main>
   </body>
 </html>

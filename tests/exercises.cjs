@@ -19,8 +19,9 @@ async function main() {
     const text = (selector) => page.locator(selector).innerText();
     const wait = (selector) => page.locator(selector).first().waitFor();
     const go = async (mode) => {
+      if (await page.isHidden("nav")) await tap("#home");
       await tap('nav a[href="#' + mode + '"]');
-      await wait('a[aria-current][href="#' + mode + '"]');
+      await wait('body[data-mode="' + mode + '"]');
     };
     const enter = async (value) => {
       await page.fill("#entry", value);

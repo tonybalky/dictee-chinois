@@ -96,24 +96,48 @@ let mode,
   mastered,
   initial,
   queue;
+const descriptions = {
+  dictation: "Listen & write by hand",
+  cards: "Flip & review words",
+  learn: "Practice in small steps",
+  write: "Type or draw answers",
+  test: "Check your progress",
+  match: "Race against the clock",
+};
+const menu = document.querySelector("nav");
+menu.innerHTML = Object.entries(modes)
+  .map(
+    ([m, [label, d]], j) =>
+      '<a href="#' +
+      m +
+      '" style="--delay:' +
+      j * 45 +
+      'ms"><span class="tileIcon">' +
+      icon(d) +
+      "</span><span>" +
+      label +
+      "<small>" +
+      descriptions[m] +
+      '</small></span><span class="arrow" aria-hidden="true">↗</span></a>',
+  )
+  .join("");
 function setup() {
-  mode = Object.hasOwn(modes, location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "dictation";
-  document.title = modes[mode][0] + " · My Mandarin";
-  document.querySelector("nav").innerHTML = Object.entries(modes)
-    .map(
-      ([m, [label, d]]) =>
-        '<a href="#' +
-        m +
-        '" ' +
-        (mode === m ? 'aria-current="page"' : "") +
-        ">" +
-        icon(d) +
-        label +
-        "</a>",
-    )
-    .join("");
+  const hash = location.hash.slice(1);
+  mode = Object.hasOwn(modes, hash) ? hash : "home";
+  const home = mode === "home";
+  document.body.dataset.mode = mode;
+  document.title = home
+    ? "Mandarin · Study modes"
+    : modes[mode][0] + " · Mandarin";
+  $("brand").textContent = home ? "Mandarin" : "All modes";
+  $("welcome").querySelector("h1").textContent = home
+    ? "Choose your practice"
+    : modes[mode][0];
+  const hasWords = !!vocabulary().length;
+  menu.hidden = !home || !hasWords;
+  $("progress").hidden = home || !hasWords;
+  stage.hidden = home && hasWords;
+  $("status").hidden = home;
   if (!marked().length) review = false;
   sel.replaceChildren();
   const empty = !vocabulary().length;
@@ -149,6 +173,12 @@ function setup() {
     );
   if (review) sel.add(new Option("Review list", "review"));
   sel.value = review ? "review" : scope;
+  if (home) {
+    clear();
+    $("settings").replaceChildren();
+    updateReview();
+    return;
+  }
   $("settings").innerHTML =
     (mode === "cards"
       ? btn("direction", reverse ? "EN → 中文" : "中文 → EN")
@@ -197,8 +227,15 @@ on("review", () => {
   save();
   setup();
 });
-window.onhashchange = setup;
+window.onhashchange = () => {
+  window.scrollTo(0, 0);
+  setup();
+  const title = document.querySelector("h1");
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+};
 function clear() {
+  $("wordToggle").hidden = true;
   clearInterval(timer);
   player.pause();
   $("status").textContent = "";
@@ -237,6 +274,9 @@ function prepare(audio, path) {
     audio.src = path;
   }
 }
+player.onplaying = () => document.body.classList.add("playing");
+player.onpause = player.onended = () =>
+  document.body.classList.remove("playing");
 function play(c, rate = 1, example = false) {
   player.pause();
   const path = example ? c.b : c.a;
@@ -293,6 +333,7 @@ function advance() {
   show();
   if (mode === "dictation" && autoPlay && i < deck.length) play(deck[i]);
 }
+let showWord = false;
 let usePad = new URLSearchParams(location.search).has("draw");
 function setupPad(host, entry) {
   handwriting.mount(host, entry);
@@ -311,7 +352,7 @@ function show() {
   if (mode === "dictation") {
     prepare(player, c.a);
     stage.innerHTML =
-      '<div class="paper scenic"><span class="eyebrow">Dictation</span><h2>Listen and write</h2><p class="muted">Write on paper or draw below.</p>' +
+      '<div class="paper scenic"><div id="prompt"><div id="waves" aria-hidden="true"><i style="--h:10%;--n:0"></i><i style="--h:20%;--n:1"></i><i style="--h:12%;--n:2"></i><i style="--h:34%;--n:3"></i><i style="--h:55%;--n:4"></i><i style="--h:28%;--n:5"></i><i style="--h:72%;--n:6"></i><i style="--h:96%;--n:7"></i><i style="--h:50%;--n:8"></i><i style="--h:31%;--n:9"></i><i style="--h:69%;--n:10"></i><i style="--h:46%;--n:11"></i><i style="--h:80%;--n:12"></i><i style="--h:37%;--n:13"></i><i style="--h:18%;--n:14"></i><i style="--h:46%;--n:15"></i><i style="--h:27%;--n:16"></i><i style="--h:16%;--n:17"></i><i style="--h:8%;--n:18"></i></div><h2>Listen and write</h2></div>' +
       btn(
         "listen",
         sound + (autoPlay ? "Replay word" : "Play word"),
@@ -321,6 +362,24 @@ function show() {
       '<div class="drawingArea"><form id="inkForm"><input id="drawn" placeholder="Your characters" aria-label="Your characters" required autocomplete="off"><button class="primary">Check</button></form></div>' +
       "</div>" +
       actions(btn("skip", "Skip") + btn("reveal", "Show answer", "primary"));
+    const toggle = $("wordToggle");
+    toggle.hidden = false;
+    const character = document.createElement("span");
+    character.id = "reference";
+    character.lang = "zh-TW";
+    $("prompt").after(character);
+    function updatePrompt() {
+      toggle.textContent = showWord ? "Hide word" : "Show word";
+      toggle.setAttribute("aria-pressed", String(showWord));
+      $("prompt").hidden = showWord;
+      character.hidden = !showWord;
+      character.textContent = showWord ? c.z : "";
+    }
+    updatePrompt();
+    toggle.onclick = () => {
+      showWord = !showWord;
+      updatePrompt();
+    };
     const field = $("drawn");
     setupPad(field.closest(".drawingArea"), field);
     $("inkForm").onsubmit = (e) => {
@@ -342,6 +401,7 @@ function show() {
     on("slow", () => listen(0.8));
     on("skip", () => grade(c, null));
     on("reveal", () => {
+      toggle.hidden = true;
       prepare(upcoming, deck[i + 1]?.a);
       prepare(sample, c.b);
       stage.innerHTML =

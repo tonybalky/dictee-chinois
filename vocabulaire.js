@@ -1,5 +1,6 @@
 const cards = [
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "給",
     "p": "gěi",
@@ -11,6 +12,7 @@ const cards = [
     "b": "audio/lesson-1/1-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "介紹",
     "p": "jièshào",
@@ -22,6 +24,7 @@ const cards = [
     "b": "audio/lesson-1/2-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "點菜",
     "p": "diǎncài",
@@ -33,6 +36,7 @@ const cards = [
     "b": "audio/lesson-1/3-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "魚",
     "p": "yú",
@@ -44,6 +48,7 @@ const cards = [
     "b": "audio/lesson-1/4-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "非常",
     "p": "fēicháng",
@@ -55,6 +60,7 @@ const cards = [
     "b": "audio/lesson-1/5-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "對",
     "p": "duì",
@@ -66,6 +72,7 @@ const cards = [
     "b": "audio/lesson-1/6-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "牛肉",
     "p": "niúròu",
@@ -77,6 +84,7 @@ const cards = [
     "b": "audio/lesson-1/7-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "青菜",
     "p": "qīngcài",
@@ -88,6 +96,7 @@ const cards = [
     "b": "audio/lesson-1/8-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "雞",
     "p": "jī",
@@ -99,6 +108,7 @@ const cards = [
     "b": "audio/lesson-1/9-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "湯",
     "p": "tāng",
@@ -110,6 +120,7 @@ const cards = [
     "b": "audio/lesson-1/10-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "信",
     "p": "xìn",
@@ -121,6 +132,7 @@ const cards = [
     "b": "audio/lesson-1/11-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "替",
     "p": "tì",
@@ -132,6 +144,7 @@ const cards = [
     "b": "audio/lesson-1/12-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "問……好",
     "p": "wèn…hǎo",
@@ -143,6 +156,7 @@ const cards = [
     "b": "audio/lesson-1/13-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "這麼",
     "p": "zhème",
@@ -154,6 +168,7 @@ const cards = [
     "b": "audio/lesson-1/14-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "自己",
     "p": "zìjǐ",
@@ -165,6 +180,7 @@ const cards = [
     "b": "audio/lesson-1/15-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "哪裡",
     "p": "nǎlǐ",
@@ -176,6 +192,7 @@ const cards = [
     "b": "audio/lesson-1/16-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "碗",
     "p": "wǎn",
@@ -187,6 +204,7 @@ const cards = [
     "b": "audio/lesson-1/17-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "飽",
     "p": "bǎo",
@@ -198,6 +216,7 @@ const cards = [
     "b": "audio/lesson-1/18-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "大家",
     "p": "dàjiā",
@@ -209,6 +228,7 @@ const cards = [
     "b": "audio/lesson-1/19-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "有用",
     "p": "yǒuyòng",
@@ -220,6 +240,7 @@ const cards = [
     "b": "audio/lesson-1/20-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "慢用",
     "p": "mànyòng",
@@ -231,6 +252,7 @@ const cards = [
     "b": "audio/lesson-1/21-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "水果",
     "p": "shuǐguǒ",
@@ -242,6 +264,7 @@ const cards = [
     "b": "audio/lesson-1/22-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "筷子",
     "p": "kuàizi",
@@ -253,6 +276,7 @@ const cards = [
     "b": "audio/lesson-1/23-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "刀叉",
     "p": "dāochā",
@@ -264,6 +288,7 @@ const cards = [
     "b": "audio/lesson-1/24-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "湯匙",
     "p": "tāngchí",
@@ -275,6 +300,7 @@ const cards = [
     "b": "audio/lesson-1/25-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "句",
     "p": "jù",
@@ -286,6 +312,7 @@ const cards = [
     "b": "audio/lesson-1/26-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "封",
     "p": "fēng",
@@ -297,6 +324,7 @@ const cards = [
     "b": "audio/lesson-1/27-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 1",
     "z": "毛筆",
     "p": "máobǐ",
@@ -308,10 +336,11 @@ const cards = [
     "b": "audio/lesson-1/28-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "以後",
     "p": "yǐhòu",
-    "f": "afterwards, later",
+    "f": "after a given time, in the future",
     "a": "audio/lesson-2/1.mp3",
     "x": "我們以後再見面。",
     "y": "Wǒmen yǐhòu zài jiànmiàn.",
@@ -319,6 +348,7 @@ const cards = [
     "b": "audio/lesson-2/1-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "打電話",
     "p": "dǎ diànhuà",
@@ -330,6 +360,7 @@ const cards = [
     "b": "audio/lesson-2/2-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "喂",
     "p": "wéi",
@@ -341,6 +372,7 @@ const cards = [
     "b": "audio/lesson-2/3-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "借",
     "p": "jiè",
@@ -352,6 +384,7 @@ const cards = [
     "b": "audio/lesson-2/4-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "以前",
     "p": "yǐqián",
@@ -363,6 +396,7 @@ const cards = [
     "b": "audio/lesson-2/5-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "大概",
     "p": "dàgài",
@@ -374,6 +408,7 @@ const cards = [
     "b": "audio/lesson-2/6-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "麻煩",
     "p": "máfan",
@@ -385,6 +420,7 @@ const cards = [
     "b": "audio/lesson-2/7-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "煩",
     "p": "fán",
@@ -396,6 +432,7 @@ const cards = [
     "b": "audio/lesson-2/8-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "告訴",
     "p": "gàosù",
@@ -407,6 +444,7 @@ const cards = [
     "b": "audio/lesson-2/9-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "過",
     "p": "guò",
@@ -418,6 +456,7 @@ const cards = [
     "b": "audio/lesson-2/10-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "記得",
     "p": "jìde",
@@ -429,6 +468,7 @@ const cards = [
     "b": "audio/lesson-2/11-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "中學",
     "p": "zhōngxué",
@@ -440,6 +480,7 @@ const cards = [
     "b": "audio/lesson-2/12-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "又",
     "p": "yòu",
@@ -451,6 +492,7 @@ const cards = [
     "b": "audio/lesson-2/13-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "認識",
     "p": "rènshi",
@@ -462,6 +504,7 @@ const cards = [
     "b": "audio/lesson-2/14-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "認得",
     "p": "rènde",
@@ -473,6 +516,7 @@ const cards = [
     "b": "audio/lesson-2/15-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "次",
     "p": "cì",
@@ -484,6 +528,7 @@ const cards = [
     "b": "audio/lesson-2/16-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "本來",
     "p": "běnlái",
@@ -495,10 +540,11 @@ const cards = [
     "b": "audio/lesson-2/17-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "後來",
     "p": "hòulái",
-    "f": "later, afterwards",
+    "f": "later on (in a story about the past)",
     "a": "audio/lesson-2/18.mp3",
     "x": "後來他來了。",
     "y": "Hòulái tā lái le.",
@@ -506,6 +552,7 @@ const cards = [
     "b": "audio/lesson-2/18-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "恐怕",
     "p": "kǒngpà",
@@ -517,6 +564,7 @@ const cards = [
     "b": "audio/lesson-2/19-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "怕",
     "p": "pà",
@@ -528,6 +576,7 @@ const cards = [
     "b": "audio/lesson-2/20-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "決定",
     "p": "juédìng",
@@ -539,6 +588,7 @@ const cards = [
     "b": "audio/lesson-2/21-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "接電話",
     "p": "jiē diànhuà",
@@ -550,6 +600,7 @@ const cards = [
     "b": "audio/lesson-2/22-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "見面",
     "p": "jiànmiàn",
@@ -561,6 +612,7 @@ const cards = [
     "b": "audio/lesson-2/23-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "留",
     "p": "liú",
@@ -572,6 +624,7 @@ const cards = [
     "b": "audio/lesson-2/24-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "字條",
     "p": "zìtiáo",
@@ -583,6 +636,7 @@ const cards = [
     "b": "audio/lesson-2/25-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "號碼",
     "p": "hàomǎ",
@@ -594,6 +648,7 @@ const cards = [
     "b": "audio/lesson-2/26-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "從前",
     "p": "cóngqián",
@@ -605,6 +660,7 @@ const cards = [
     "b": "audio/lesson-2/27-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "洗",
     "p": "xǐ",
@@ -616,6 +672,7 @@ const cards = [
     "b": "audio/lesson-2/28-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "手",
     "p": "shǒu",
@@ -627,6 +684,7 @@ const cards = [
     "b": "audio/lesson-2/29-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "高興",
     "p": "gāoxìng",
@@ -638,6 +696,7 @@ const cards = [
     "b": "audio/lesson-2/30-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "頭",
     "p": "tóu",
@@ -649,6 +708,7 @@ const cards = [
     "b": "audio/lesson-2/31-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "義大利",
     "p": "Yìdàlì",
@@ -660,6 +720,7 @@ const cards = [
     "b": "audio/lesson-2/32-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 3",
     "z": "郵差",
     "p": "yóuchāi",
@@ -671,6 +732,7 @@ const cards = [
     "b": "audio/lesson-2/33-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "華語",
     "p": "huáyǔ",
@@ -682,6 +744,7 @@ const cards = [
     "b": "audio/lesson-3/1-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "一樣",
     "p": "yíyàng",
@@ -693,6 +756,7 @@ const cards = [
     "b": "audio/lesson-3/2-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "樣子",
     "p": "yàngzi",
@@ -704,6 +768,7 @@ const cards = [
     "b": "audio/lesson-3/3-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "世界",
     "p": "shìjiè",
@@ -715,6 +780,7 @@ const cards = [
     "b": "audio/lesson-3/4-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "語言",
     "p": "yǔyán",
@@ -726,6 +792,7 @@ const cards = [
     "b": "audio/lesson-3/5-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "語法",
     "p": "yǔfǎ",
@@ -737,6 +804,7 @@ const cards = [
     "b": "audio/lesson-3/6-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "辦法",
     "p": "bànfǎ",
@@ -748,6 +816,7 @@ const cards = [
     "b": "audio/lesson-3/7-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "比",
     "p": "bǐ",
@@ -759,6 +828,7 @@ const cards = [
     "b": "audio/lesson-3/8-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "像",
     "p": "xiàng",
@@ -770,6 +840,7 @@ const cards = [
     "b": "audio/lesson-3/9-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "一切",
     "p": "yíqiè",
@@ -781,6 +852,7 @@ const cards = [
     "b": "audio/lesson-3/10-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "好像",
     "p": "hǎoxiàng",
@@ -792,6 +864,7 @@ const cards = [
     "b": "audio/lesson-3/11-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "瘦",
     "p": "shòu",
@@ -803,6 +876,7 @@ const cards = [
     "b": "audio/lesson-3/12-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "比較",
     "p": "bǐjiào",
@@ -814,6 +888,7 @@ const cards = [
     "b": "audio/lesson-3/13-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "胖",
     "p": "pàng",
@@ -825,6 +900,7 @@ const cards = [
     "b": "audio/lesson-3/14-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "歲",
     "p": "suì",
@@ -836,6 +912,7 @@ const cards = [
     "b": "audio/lesson-3/15-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "日子",
     "p": "rìzi",
@@ -847,6 +924,7 @@ const cards = [
     "b": "audio/lesson-3/16-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "功課",
     "p": "gōngkè",
@@ -858,6 +936,7 @@ const cards = [
     "b": "audio/lesson-3/17-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "用功",
     "p": "yònggōng",
@@ -869,6 +948,7 @@ const cards = [
     "b": "audio/lesson-3/18-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "聰明",
     "p": "cōngmíng",
@@ -880,6 +960,7 @@ const cards = [
     "b": "audio/lesson-3/19-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "笨",
     "p": "bèn",
@@ -891,6 +972,7 @@ const cards = [
     "b": "audio/lesson-3/20-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "年紀",
     "p": "niánjì",
@@ -902,6 +984,7 @@ const cards = [
     "b": "audio/lesson-3/21-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "得不得了",
     "p": "de bù déliǎo",
@@ -913,6 +996,7 @@ const cards = [
     "b": "audio/lesson-3/22-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "更",
     "p": "gèng",
@@ -924,6 +1008,7 @@ const cards = [
     "b": "audio/lesson-3/23-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "極了",
     "p": "jí le",
@@ -935,6 +1020,7 @@ const cards = [
     "b": "audio/lesson-3/24-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "長",
     "p": "cháng",
@@ -946,6 +1032,7 @@ const cards = [
     "b": "audio/lesson-3/25-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "短",
     "p": "duǎn",
@@ -957,6 +1044,7 @@ const cards = [
     "b": "audio/lesson-3/26-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "矮",
     "p": "ǎi",
@@ -968,6 +1056,7 @@ const cards = [
     "b": "audio/lesson-3/27-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "多麼",
     "p": "duōme",
@@ -979,6 +1068,7 @@ const cards = [
     "b": "audio/lesson-3/28-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "公分",
     "p": "gōngfēn",
@@ -990,6 +1080,7 @@ const cards = [
     "b": "audio/lesson-3/29-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "公里",
     "p": "gōnglǐ",
@@ -1001,6 +1092,7 @@ const cards = [
     "b": "audio/lesson-3/30-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "英里",
     "p": "yīnglǐ",
@@ -1012,6 +1104,7 @@ const cards = [
     "b": "audio/lesson-3/31-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "公尺",
     "p": "gōngchǐ",
@@ -1023,6 +1116,7 @@ const cards = [
     "b": "audio/lesson-3/32-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "英尺",
     "p": "yīngchǐ",
@@ -1034,6 +1128,7 @@ const cards = [
     "b": "audio/lesson-3/33-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "重",
     "p": "zhòng",
@@ -1045,6 +1140,7 @@ const cards = [
     "b": "audio/lesson-3/34-ex.mp3"
   },
   {
+    "book": 2,
     "l": "Lesson 5",
     "z": "公斤",
     "p": "gōngjīn",
@@ -1056,6 +1152,7 @@ const cards = [
     "b": "audio/lesson-3/35-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "歡迎",
     "p": "huānyíng",
@@ -1067,6 +1164,7 @@ const cards = [
     "b": "audio/dec-23/1-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "搬",
     "p": "bān",
@@ -1078,6 +1176,7 @@ const cards = [
     "b": "audio/dec-23/2-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "搬家",
     "p": "bānjiā",
@@ -1089,6 +1188,7 @@ const cards = [
     "b": "audio/dec-23/3-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "出去",
     "p": "chūqù",
@@ -1100,6 +1200,7 @@ const cards = [
     "b": "audio/dec-23/4-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "超級市場",
     "p": "chāojíshìchǎng",
@@ -1111,6 +1212,7 @@ const cards = [
     "b": "audio/dec-23/5-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "機場",
     "p": "jīchǎng",
@@ -1122,6 +1224,7 @@ const cards = [
     "b": "audio/dec-23/6-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "接",
     "p": "jiē",
@@ -1133,6 +1236,7 @@ const cards = [
     "b": "audio/dec-23/7-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "送",
     "p": "sòng",
@@ -1144,6 +1248,7 @@ const cards = [
     "b": "audio/dec-23/8-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "平常",
     "p": "píngcháng",
@@ -1155,6 +1260,7 @@ const cards = [
     "b": "audio/dec-23/9-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "有空",
     "p": "yǒukòng",
@@ -1166,6 +1272,7 @@ const cards = [
     "b": "audio/dec-23/10-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "需要",
     "p": "xūyào",
@@ -1177,6 +1284,7 @@ const cards = [
     "b": "audio/dec-23/11-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "改天",
     "p": "gǎitiān",
@@ -1188,6 +1296,7 @@ const cards = [
     "b": "audio/dec-23/12-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "談",
     "p": "tán",
@@ -1199,6 +1308,7 @@ const cards = [
     "b": "audio/dec-23/13-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "談話",
     "p": "tánhuà",
@@ -1210,6 +1320,7 @@ const cards = [
     "b": "audio/dec-23/14-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "郊區",
     "p": "jiāoqū",
@@ -1221,6 +1332,7 @@ const cards = [
     "b": "audio/dec-23/15-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "市區",
     "p": "shìqū",
@@ -1232,6 +1344,7 @@ const cards = [
     "b": "audio/dec-23/16-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "地址",
     "p": "dìzhǐ",
@@ -1243,6 +1356,7 @@ const cards = [
     "b": "audio/dec-23/17-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "拿",
     "p": "ná",
@@ -1254,6 +1368,7 @@ const cards = [
     "b": "audio/dec-23/18-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "進來",
     "p": "jìnlái",
@@ -1265,6 +1380,7 @@ const cards = [
     "b": "audio/dec-23/19-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "盤子",
     "p": "pánzi",
@@ -1276,6 +1392,7 @@ const cards = [
     "b": "audio/dec-23/20-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "寄",
     "p": "jì",
@@ -1287,6 +1404,7 @@ const cards = [
     "b": "audio/dec-23/21-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "跑",
     "p": "pǎo",
@@ -1298,6 +1416,7 @@ const cards = [
     "b": "audio/dec-23/22-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "放",
     "p": "fàng",
@@ -1309,6 +1428,7 @@ const cards = [
     "b": "audio/dec-23/23-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "出門",
     "p": "chūmén",
@@ -1320,6 +1440,7 @@ const cards = [
     "b": "audio/dec-23/24-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "頁",
     "p": "yè",
@@ -1331,6 +1452,7 @@ const cards = [
     "b": "audio/dec-23/25-ex.mp3"
   },
   {
+    "book": 2,
     "l": "December 23",
     "z": "行",
     "p": "háng",

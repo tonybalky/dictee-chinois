@@ -461,3 +461,36 @@ summary {
     padding-inline: 6px;
   }
 }
+
+#book {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 6px 8px;
+  font-size: 15px;
+  background: transparent;
+  border-color: #c8cec5;
+}
+@media (max-width: 420px) {
+  header {
+    gap: 6px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  #review {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  #book {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
+@media (max-width: 360px) {
+  header .seal {
+    display: none;
+  }
+}
+[hidden] {
+  display: none !important;
+}

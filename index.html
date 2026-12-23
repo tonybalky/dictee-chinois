@@ -5,15 +5,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f3ed" />
     <title>Mandarin practice</title>
-    <link rel="stylesheet" href="dictation.css?v=4" />
-    <script defer src="vocabulaire.js?v=4"></script>
-    <script defer src="dictation.js?v=4"></script>
+    <link rel="stylesheet" href="dictation.css?v=6" />
+    <script defer src="vocabulaire.js?v=6"></script>
+    <script defer src="dictation.js?v=6"></script>
   </head>
   <body>
     <main>
       <header>
         <span lang="zh-TW" class="seal">學</span>
-        <h1>My Mandarin</h1>
+        <h1>Mandarin</h1>
+        <select id="book" aria-label="Book">
+          <option value="1">Book 1</option>
+          <option value="2" selected>Book 2</option>
+        </select>
         <button id="review"></button>
       </header>
       <nav aria-label="Study modes"></nav>

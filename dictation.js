@@ -34,23 +34,33 @@ const shuffle = (list) => {
 const key = "mandarin-v1",
   legacy = (l) =>
     l.replace("Lesson", "Leçon").replace("December 23", "23 décembre"),
-  id = (c) => legacy(c.l) + c.z;
+  id = (c) => (c.book === 2 ? "" : "book" + c.book + "-") + legacy(c.l) + c.z;
 let prefs = {};
 try {
   prefs = JSON.parse(localStorage.getItem(key)) || {};
 } catch {}
-let flags = prefs.flags || {},
+const bookMenu = $("book");
+let book = prefs.book === 1 && cards.some((c) => c.book === 1) ? 1 : 2;
+bookMenu.value = String(book);
+const vocabulary = () => cards.filter((c) => c.book === book);
+let flags =
+    prefs.flags &&
+    typeof prefs.flags === "object" &&
+    !Array.isArray(prefs.flags)
+      ? prefs.flags
+      : {},
   reverse = !!prefs.reverse,
   scope =
-    [...new Set(cards.map((c) => c.l))].find(
+    [...new Set(vocabulary().map((c) => c.l))].find(
       (l) => legacy(l) === prefs.scope,
     ) || "All";
-const marked = () => cards.filter((c) => flags[id(c)]);
+const marked = () => vocabulary().filter((c) => flags[id(c)]);
 function save() {
   try {
     localStorage.setItem(
       key,
       JSON.stringify({
+        book,
         flags,
         reverse,
         scope: scope === "All" ? "Tout" : legacy(scope),
@@ -71,7 +81,9 @@ function updateReview() {
   $("review").disabled = !review && !marked().length;
 }
 const source = () =>
-  review ? marked() : cards.filter((c) => scope === "All" || c.l === scope);
+  review
+    ? marked()
+    : vocabulary().filter((c) => scope === "All" || c.l === scope);
 let mode,
   review = false,
   deck,
@@ -104,12 +116,34 @@ function setup() {
     .join("");
   if (!marked().length) review = false;
   sel.replaceChildren();
-  for (const l of ["All", ...new Set(cards.map((c) => c.l))])
+  const empty = !vocabulary().length;
+  sel.parentElement.hidden = empty;
+  $("bar").parentElement.hidden = empty;
+  $("label").parentElement.hidden = empty;
+  if (empty) {
+    clear();
+    $("settings").replaceChildren();
+    updateReview();
+    stage.innerHTML =
+      '<div class="paper scenic"><span class="eyebrow">Book ' +
+      book +
+      '</span><h2>No lessons yet</h2><p class="muted">Your vocabulary sheets will appear here.</p>' +
+      btn("openBook", "Practice Book 2", "primary") +
+      "</div>";
+    on("openBook", () => {
+      bookMenu.value = "2";
+      bookMenu.onchange();
+    });
+    return;
+  }
+  for (const l of ["All", ...new Set(vocabulary().map((c) => c.l))])
     sel.add(
       new Option(
         (l === "All" ? "All lessons" : l) +
           " · " +
-          (l === "All" ? cards.length : cards.filter((c) => c.l === l).length),
+          (l === "All"
+            ? vocabulary().length
+            : vocabulary().filter((c) => c.l === l).length),
         l,
       ),
     );
@@ -142,6 +176,15 @@ function setup() {
     });
   start(mode === "cards" ? source() : shuffle(source()));
 }
+const bookScopes = {};
+bookMenu.onchange = () => {
+  bookScopes[book] = scope;
+  book = Number(bookMenu.value);
+  scope = bookScopes[book] || "All";
+  review = false;
+  if (vocabulary().length) save();
+  setup();
+};
 sel.onchange = () => {
   review = false;
   scope = sel.value;
@@ -184,12 +227,26 @@ function progress(label, n, total, completed = n) {
   $("count").textContent = n + " / " + total;
   $("bar").style.width = (100 * completed) / total + "%";
 }
+// Keep one playback element for iOS. Warm only the upcoming word and example.
+const upcoming = new Audio(),
+  sample = new Audio();
+function prepare(audio, path) {
+  if (!path || navigator.connection?.saveData) return;
+  if (audio.getAttribute("src") !== path || audio.error) {
+    audio.preload = "auto";
+    audio.src = path;
+  }
+}
 function play(c, rate = 1, example = false) {
   player.pause();
-  player.src = example ? c.b : c.a;
+  const path = example ? c.b : c.a;
+  if (player.getAttribute("src") !== path || player.error) player.src = path;
+  else if (player.readyState > 0) player.currentTime = 0;
   player.playbackRate = rate;
   $("status").textContent =
-    c.z === "行" && !example ? "Audio: 第一行 · first line" : "";
+    c.z === "行" && !example && !!$("example")
+      ? "Audio: 第一行 · first line"
+      : "";
   player.play().catch((e) => {
     if (e.name !== "AbortError")
       $("status").textContent = "Tap to play again or check your sound.";
@@ -243,6 +300,7 @@ function show() {
   progress(c.l, i + 1, deck.length, i);
   if (mode === "cards") return flash();
   if (mode === "dictation") {
+    prepare(player, c.a);
     stage.innerHTML =
       '<div class="paper scenic"><span class="eyebrow">Dictation</span><h2>Listen and write</h2><p class="muted">Write the characters on paper.</p>' +
       btn(
@@ -261,6 +319,8 @@ function show() {
     on("slow", () => listen(0.8));
     on("skip", () => grade(c, null));
     on("reveal", () => {
+      prepare(upcoming, deck[i + 1]?.a);
+      prepare(sample, c.b);
       stage.innerHTML =
         '<div class="paper back">' +
         speaker() +
@@ -308,6 +368,8 @@ function flash() {
   });
   on("again", () => grade(c, false));
   on("yes", () => grade(c, true));
+  $("prev").setAttribute("aria-label", "Previous card");
+  $("next").setAttribute("aria-label", "Next card");
   on("prev", () => {
     i--;
     back = false;
@@ -315,18 +377,24 @@ function flash() {
   });
   on("next", advance);
 }
+let lastTest;
 function testSetup() {
   progress("Practice test", 0, deck.length);
   stage.innerHTML =
-    '<div class="paper"><h2>Build your test</h2><p class="muted">Get your score and corrections at the end.</p><label class="opts">Questions<input id="amount" type="number" min="1" max="' +
+    '<div class="paper"><h2>Build your test</h2><p class="muted">Get your score and corrections at the end.</p><label class="opts">Questions<input id="amount" type="number" required min="1" max="' +
     deck.length +
     '" value="' +
     Math.min(10, deck.length) +
     '" style="width:95px"></label><label class="opts">Format<select id="format"><option value="mixed">Mixed</option><option value="choice">Multiple choice</option><option value="written">Written</option><option value="tf">True / false</option></select></label>' +
     btn("begin", "Start test", "primary") +
     "</div>";
+  if (lastTest) {
+    $("format").value = lastTest.format;
+    $("amount").value = Math.min(deck.length, lastTest.amount);
+  }
   on("begin", () => {
-    if (!$("amount").value || !$("amount").reportValidity()) return;
+    if (!$("amount").reportValidity()) return;
+    lastTest = { format: $("format").value, amount: Number($("amount").value) };
     const types = shuffle(["choice", "written", "tf"]);
     deck = shuffle(deck)
       .slice(0, Number($("amount").value))
@@ -352,9 +420,11 @@ const norm = (s) =>
     .replace(/[\u0300-\u036f\s….,'’?!。！？-]/g, "")
     .replace(/([a-z])[0-5]/g, "$1");
 function ask(c, type) {
-  const pool = cards.filter(
+  const pool = vocabulary().filter(
     (x) =>
-      x.f !== c.f && !(x.f.includes("extremely") && c.f.includes("extremely")),
+      x.f !== c.f &&
+      ![c.z, x.z].every((z) => ["以後", "後來"].includes(z)) &&
+      !(x.f.includes("extremely") && c.f.includes("extremely")),
   );
   const local = pool.filter((x) => x.l === c.l);
   const others = shuffle(local.length >= 3 ? local : pool),
@@ -371,7 +441,7 @@ function ask(c, type) {
   let body = written
     ? "<h2>" +
       c.f +
-      '</h2><form><input id="entry" aria-label="Answer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Pinyin or characters"><small>Tones are optional.</small><button class="primary">Check answer</button></form>'
+      '</h2><form><input id="entry" required pattern=".*\\S.*" aria-label="Answer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Pinyin or characters"><small>Tones are optional.</small><button class="primary">Check answer</button></form>'
     : '<span class="zh">' +
       c.z +
       "</span>" +
@@ -516,7 +586,6 @@ function match() {
       return;
     }
     pairs.add(id(c));
-    play(c);
     for (const b of [first.button, button]) {
       b.disabled = true;
       b.classList.add("solved");
@@ -526,6 +595,7 @@ function match() {
       results = deck.map((x) => ({ c: x, ok: !wrong.has(id(x)) }));
       finish(elapsed() + " s including penalties");
     }
+    play(c);
   }
   deck.forEach((c, j) => {
     on("left" + j, (e) => choose("left", c, e.currentTarget));
@@ -537,8 +607,14 @@ function finish(note = "") {
   i = deck.length;
   if (mode === "cards")
     results = deck.map((c, j) => results[j] || { c, ok: null });
-  if (mode === "test" || mode === "match")
-    for (const r of results) flag(r.c, r.ok);
+  if (["cards", "test", "match"].includes(mode)) {
+    for (const { c, ok } of results) {
+      if (ok) delete flags[id(c)];
+      else flags[id(c)] = true;
+    }
+    save();
+    updateReview();
+  }
   const missed = results.filter((r) => !r.ok),
     n = results.length - missed.length;
   progress("Session complete", deck.length, deck.length);
@@ -605,7 +681,8 @@ document.onkeydown = (e) => {
     e.ctrlKey ||
     e.metaKey ||
     e.altKey ||
-    e.target.matches("input,select,a") ||
+    e.target.closest("input,select,a") ||
+    (e.key === " " && e.target.closest("button")) ||
     e.repeat
   )
     return;

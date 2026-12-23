@@ -293,6 +293,15 @@ function advance() {
   show();
   if (mode === "dictation" && autoPlay && i < deck.length) play(deck[i]);
 }
+let usePad = new URLSearchParams(location.search).has("draw");
+function setupPad(host, entry) {
+  handwriting.mount(host, entry);
+  const toggle = host.querySelector(".pen");
+  toggle.addEventListener("click", () => {
+    usePad = toggle.getAttribute("aria-expanded") === "true";
+  });
+  if (usePad) toggle.click();
+}
 function show() {
   clear();
   if (i >= deck.length) return finish();
@@ -302,15 +311,29 @@ function show() {
   if (mode === "dictation") {
     prepare(player, c.a);
     stage.innerHTML =
-      '<div class="paper scenic"><span class="eyebrow">Dictation</span><h2>Listen and write</h2><p class="muted">Write the characters on paper.</p>' +
+      '<div class="paper scenic"><span class="eyebrow">Dictation</span><h2>Listen and write</h2><p class="muted">Write on paper or draw below.</p>' +
       btn(
         "listen",
         sound + (autoPlay ? "Replay word" : "Play word"),
         "primary listen",
       ) +
       btn("slow", "0.8× &nbsp; Play slowly", "ghost") +
+      '<div class="drawingArea"><form id="inkForm"><input id="drawn" placeholder="Your characters" aria-label="Your characters" required autocomplete="off"><button class="primary">Check</button></form></div>' +
       "</div>" +
       actions(btn("skip", "Skip") + btn("reveal", "Show answer", "primary"));
+    const field = $("drawn");
+    setupPad(field.closest(".drawingArea"), field);
+    $("inkForm").onsubmit = (e) => {
+      e.preventDefault();
+      const typed = field.value.trim();
+      if (!typed) return;
+      const correct = norm(typed) === norm(c.z);
+      $("reveal").click();
+      const feedback = document.createElement("p");
+      feedback.className = correct ? "good" : "bad";
+      feedback.textContent = (correct ? "Correct! " : "Your answer: ") + typed;
+      stage.querySelector(".paper").prepend(feedback);
+    };
     function listen(rate) {
       autoPlay = true;
       play(c, rate);
@@ -462,6 +485,12 @@ function ask(c, type) {
     btn("skip", "I don’t know", "ghost") +
     "</div>";
   if (!written) wire(c);
+  else {
+    const container = document.createElement("div");
+    $("entry").form.before(container);
+    container.className = "drawingArea";
+    setupPad(container, $("entry"));
+  }
   function submit(ok, text) {
     const result = { c, ok, text, prompt: tf ? offered.f : null };
     if (test) {

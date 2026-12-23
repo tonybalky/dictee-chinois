@@ -38,6 +38,7 @@ async function run() {
         "navigation",
         "exercises",
         "content",
+        "ink",
       ]) {
         const t = Date.now();
         const res = spawnSync(

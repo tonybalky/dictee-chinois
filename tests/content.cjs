@@ -7,7 +7,7 @@ async function test() {
       viewport: { width: 320, height: 650 },
       isMobile: true,
     });
-    await p.goto(process.argv[2]);
+    await p.goto(process.argv[2] + "#cards");
     await p.waitForSelector("#listen");
     const stats = await p.evaluate(async () => {
       const ctx = new AudioContext();

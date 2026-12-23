@@ -35,8 +35,9 @@ async function test() {
     const text = (selector) => page.innerText(selector);
     const exists = (selector) => page.waitForSelector(selector);
     const openMode = async (mode) => {
+      if (await page.isHidden("nav")) await tap("#home");
       await tap('nav a[href="#' + mode + '"]');
-      await exists('nav a[aria-current][href="#' + mode + '"]');
+      await exists('body[data-mode="' + mode + '"]');
     };
     const clip = async (selector, rate = 1) => {
       await page.evaluate(() => {
@@ -70,6 +71,15 @@ async function test() {
     };
 
     await page.goto(url.href);
+    await exists("nav");
+    assert.equal(await page.locator("nav a").count(), 6);
+    assert(await page.isHidden("#stage"));
+    await openMode("dictation");
+    await exists("#listen");
+    assert(await page.isHidden("nav"));
+    await page.goBack();
+    await exists("nav");
+    await page.goForward();
     await exists("#listen");
     assert.ok(await page.isDisabled("#review"));
     for (const mode of [
@@ -118,7 +128,12 @@ async function test() {
       /行|first line/i,
       "Dictation gave away the answer",
     );
+    await tap("#wordToggle");
+    assert.equal(await text("#reference"), "行");
+    await tap("#wordToggle");
+    assert(await page.isHidden("#reference"));
     await tap("#reveal");
+    assert(await page.isHidden("#wordToggle"));
     assert.equal(await text(".zh"), "行");
     assert.equal(await clip("#listen"), word);
     assert.notEqual(await clip("#example"), word);

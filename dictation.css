@@ -613,3 +613,1066 @@ select {
   font-size: 14px;
   padding: 6px 12px;
 }
+/* Jade study rooms */
+:root {
+  --ink: #143f3a;
+  --paper: #f6f3e9;
+  --rust: #ac3d28;
+  --line: #c6cfc2;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+}
+body:before,
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body:before {
+  background: url(lake.svg) center bottom/100% 100% no-repeat;
+  opacity: 0.095;
+  mask-image: linear-gradient(transparent 5%, black);
+}
+body:after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+body[data-mode="home"]:before {
+  opacity: 1;
+  mask-image: none;
+}
+main {
+  max-width: 1600px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(22px, 5vw, 88px) 20px;
+}
+header {
+  padding: 20px 0;
+  margin: 0;
+  border-bottom: 1px solid #27594236;
+  justify-content: space-between;
+}
+#home {
+  font: 600 18px Georgia;
+  letter-spacing: -0.5px;
+  border: 0;
+  gap: 12px;
+  min-height: 42px;
+}
+#return {
+  font: 24px Arial;
+  transition: transform 0.24s;
+}
+#home:hover #return {
+  transform: translateX(-5px);
+}
+.seal {
+  display: none;
+  background: #b53a27;
+  color: #fffbea;
+  line-height: 1;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 2px #b53a27,
+    inset 0 0 0 3px #fff6;
+}
+#review {
+  background: #fffdf166;
+  color: #893d2c;
+  border-color: #ae705995;
+  border-radius: 40px;
+  min-width: 116px;
+}
+#review:disabled {
+  opacity: 0.75;
+}
+#desk {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+  padding: clamp(20px, 3.8vh, 50px) 0 12px;
+}
+#stage,
+#progress,
+#status,
+nav {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+#stage:empty,
+#status:empty,
+#settings:empty,
+.poem,
+footer,
+.overline {
+  display: none;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 62px);
+  letter-spacing: -0.055em;
+  outline: none !important;
+}
+#tools {
+  justify-content: flex-end;
+}
+#filters {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#lessons {
+  width: 195px;
+  flex: 1 1 auto;
+}
+#tools select,
+#tools button {
+  background-color: #fffdf4df;
+  border: 1px solid var(--line);
+  min-height: 46px;
+  border-radius: 12px;
+}
+#tools #book {
+  background-color: #fffdf4df;
+}
+#progress .meta {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 24px 0 10px;
+}
+.track {
+  height: 5px;
+  margin-bottom: 20px;
+}
+.paper {
+  min-height: clamp(375px, 51svh, 680px);
+  background-color: #fffef9;
+  border-radius: 23px;
+  gap: 20px;
+  padding: 38px;
+  box-shadow:
+    0 3px #fffdf9,
+    0 4px #cbd0bf,
+    0 12px 26px #22392a09;
+  animation: unfold 0.32s both;
+}
+@keyframes unfold {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+}
+.paper.scenic {
+  background-image: none;
+}
+.paper.scenic:before,
+.paper.scenic:after {
+  position: absolute;
+  content: "";
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+}
+.paper.scenic:before {
+  border-left: 2px solid #ad533e60;
+  border-top: 2px solid #ad533e60;
+  left: 23px;
+  top: 23px;
+}
+.paper.scenic:after {
+  border-right: 2px solid #ad533e60;
+  border-bottom: 2px solid #ad533e60;
+  right: 23px;
+  bottom: 23px;
+}
+.paper.drawing:after,
+.paper.drawing:before {
+  display: none;
+}
+.paper h2 {
+  font-size: clamp(30px, 3vw, 46px);
+}
+#prompt {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+#waves {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 78px;
+}
+#waves i {
+  height: var(--h);
+  width: 5px;
+  background: var(--ink);
+  border-radius: 8px;
+}
+#waves i:nth-child(8),
+#waves i:nth-child(9) {
+  background: var(--rust);
+}
+.playing #waves i {
+  animation: vibrate 0.55s ease-in-out calc(var(--n) * -0.12s) infinite
+    alternate;
+}
+@keyframes vibrate {
+  to {
+    transform: scaleY(0.26);
+  }
+}
+.listen {
+  min-width: 225px;
+  min-height: 66px;
+  font-size: 21px;
+}
+.listen svg {
+  width: 26px;
+  height: 26px;
+}
+.ghost {
+  font-size: 16px;
+  min-height: 44px;
+}
+#slow {
+  margin-top: -15px;
+}
+.pen {
+  font-size: 16px;
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 28px;
+}
+.actions {
+  margin-top: 22px;
+  gap: 16px;
+}
+.actions button {
+  min-height: 62px;
+  font-size: 18px;
+  border-radius: 16px;
+}
+.actions .arrow {
+  flex-basis: 74px;
+}
+.primary {
+  background: var(--ink);
+}
+.primary:hover {
+  background: #235d54;
+}
+#skip:not(.ghost) {
+  flex: 0.36;
+}
+.zh,
+.front .zh {
+  font:
+    500 clamp(72px, 9.5vw, 150px)/1.16 "Kaiti TC",
+    "Songti TC",
+    "PingFang TC",
+    serif;
+  letter-spacing: 0.04em;
+}
+.english {
+  font-size: clamp(24px, 2.6vw, 38px);
+}
+.py {
+  font-size: clamp(23px, 2vw, 34px);
+}
+.example {
+  max-width: 760px;
+  padding: 19px;
+  font-size: 17px;
+  gap: 6px;
+}
+.example span {
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+.example small {
+  font-size: 16px;
+}
+.eyebrow {
+  font-size: 13px;
+  color: var(--rust);
+}
+.front .eyebrow {
+  left: 64px;
+  top: 29px;
+}
+.front {
+  gap: 28px;
+}
+.hint {
+  font-size: 17px;
+}
+.sound {
+  width: 60px;
+  height: 60px;
+  top: 22px;
+  right: 22px;
+}
+.sound svg {
+  width: 26px;
+  height: 26px;
+}
+.choices,
+#stage form:not(#inkForm),
+.opts {
+  max-width: 770px;
+  gap: 14px;
+}
+.choices {
+  grid-template-columns: 1fr 1fr;
+}
+.choices button,
+.pairs button,
+.opts,
+#stage form input,
+#stage form button {
+  font-size: clamp(18px, 1.55vw, 24px);
+}
+.choices button,
+.pairs button {
+  min-height: 84px;
+}
+.choices button:hover,
+.pairs button:hover:not(.chosen):not(.bad):not(:disabled) {
+  background: #ebf2e8;
+}
+.pairs {
+  gap: 12px 22px;
+}
+.pairs .cn {
+  font-size: 34px;
+}
+#stage form input,
+#stage form button {
+  min-height: 62px;
+}
+.opts {
+  max-width: 540px;
+}
+.opts select {
+  line-height: 1;
+}
+.paper > .primary {
+  padding: 14px 38px;
+  font-size: 18px;
+}
+.paper .actions {
+  width: min(100%, 520px);
+}
+#details {
+  font-size: 18px;
+}
+#details .item b {
+  font-size: 30px;
+}
+#status {
+  font-size: 16px;
+  min-height: 24px;
+}
+.paper.drawing {
+  gap: 10px;
+  padding: 20px;
+}
+.drawing #prompt {
+  display: none;
+}
+.drawing #slow {
+  margin: 0;
+}
+.ink canvas {
+  width: min(100%, 500px, 48svh);
+}
+.ink small {
+  font-size: 16px;
+}
+.ink small:last-child {
+  font-size: 12px;
+}
+.suggest button {
+  width: 60px;
+  font-size: 30px;
+}
+@media (min-width: 850px) {
+  .paper.drawing {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    grid-auto-rows: min-content;
+    gap: 20px;
+    justify-items: center;
+    padding: 28px;
+    min-height: 560px;
+    align-content: center;
+  }
+  .drawing.scenic .drawingArea,
+  .drawingArea:has(.ink:not([hidden])),
+  .pad:has(.ink:not([hidden])) {
+    display: contents;
+  }
+  .drawing .ink {
+    grid-column: 2;
+    grid-row: 1/8;
+    align-self: center;
+  }
+  .drawing .pen,
+  .drawing #inkForm,
+  .drawing .listen,
+  .drawing #slow,
+  .drawing h2,
+  .drawing form,
+  .drawing #skip {
+    grid-column: 1;
+  }
+  .drawing #inkForm {
+    grid-template-columns: 1fr;
+  }
+  .drawing #inkForm input {
+    font: 38px serif !important;
+  }
+  .drawing #inkForm button {
+    font-size: 17px;
+  }
+  .drawing .listen {
+    font-size: 19px;
+    min-height: 56px;
+  }
+  .drawing .ink canvas {
+    width: min(100%, 43svh, 430px);
+  }
+}
+[data-mode="home"] #home {
+  font-size: 29px;
+  letter-spacing: -1.2px;
+}
+[data-mode="home"] .seal {
+  display: block;
+}
+[data-mode="home"] #return {
+  display: none;
+}
+[data-mode="home"] #desk {
+  width: min(57%, 760px);
+  display: block;
+  margin: auto 0;
+  padding: 36px 0 80px;
+}
+[data-mode="home"] h1 {
+  font-size: clamp(40px, 4.45vw, 78px);
+  line-height: 1.05;
+}
+[data-mode="home"] .overline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--rust);
+  font:
+    600 11px Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 2.6px;
+  margin-bottom: 15px;
+}
+.overline:before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+[data-mode="home"] #tools {
+  justify-content: flex-start;
+  margin: 24px 0 18px;
+}
+[data-mode="home"] #tools select {
+  border-radius: 26px;
+  padding-left: 18px;
+}
+[data-mode="home"] #filters {
+  flex: 0 1 auto;
+}
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+nav a {
+  position: relative;
+  border: 1px solid #aab6a49c;
+  background: #fffdf4ed;
+  box-shadow: 0 4px 15px #2342310b;
+  min-height: clamp(98px, 12svh, 134px);
+  padding: 18px;
+  justify-content: flex-start;
+  gap: 16px;
+  font: 500 clamp(23px, 2.05vw, 34px)/1.1 Georgia;
+  letter-spacing: -0.035em;
+  border-radius: 18px;
+  transition:
+    transform 0.25s,
+    color 0.25s,
+    background 0.25s;
+  animation: fade-in 0.48s var(--delay) backwards;
+}
+nav small {
+  display: block;
+  font:
+    400 clamp(13px, 1vw, 16px)/1.25 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  margin-top: 7px;
+  color: #526963;
+}
+nav .arrow {
+  font: 18px Arial;
+  align-self: flex-start;
+  margin-left: auto;
+  opacity: 0.6;
+}
+.tileIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e1ebe1;
+  color: #19564a;
+}
+.tileIcon svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.65;
+}
+nav a:nth-child(1) .tileIcon,
+nav a:nth-child(4) .tileIcon {
+  color: #aa402d;
+  background: #f7e5d6;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+@media (hover: hover) {
+  nav a:hover {
+    background: #16483f;
+    color: #fff9e8;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 23px #173b332a;
+  }
+  nav a:hover small {
+    color: #e0ebdd;
+  }
+  nav a:hover .arrow {
+    opacity: 1;
+  }
+}
+[data-mode="home"] .poem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: absolute;
+  right: 6%;
+  top: 22%;
+  gap: 14px;
+  writing-mode: vertical-rl;
+  font:
+    clamp(26px, 2.5vw, 44px) "Kaiti TC",
+    serif;
+  letter-spacing: 0.28em;
+}
+.poem span {
+  background: var(--rust);
+  color: white;
+  font:
+    15px "Songti TC",
+    serif;
+  padding: 6px 3px;
+  letter-spacing: 0.12em;
+}
+[data-mode="home"] footer {
+  display: flex;
+  justify-content: space-between;
+  color: #fff9ed;
+  font:
+    11px Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+@media (max-width: 1110px) {
+  nav a {
+    padding: 14px;
+    gap: 10px;
+  }
+  .tileIcon {
+    width: 42px;
+    height: 42px;
+  }
+  nav .arrow {
+    display: none;
+  }
+  [data-mode="home"] #desk {
+    width: 62%;
+  }
+}
+@media (max-width: 849px) {
+  main {
+    padding: 0 18px 16px;
+  }
+  header {
+    padding: 13px 0;
+  }
+  #desk {
+    display: block;
+    padding: 18px 0;
+  }
+  #tools {
+    justify-content: flex-start;
+    margin-top: 16px;
+  }
+  #filters {
+    flex: 1;
+  }
+  #lessons {
+    width: 100px;
+  }
+  [data-mode="home"] #desk {
+    width: min(100%, 600px);
+    margin: auto 0;
+    padding: 54px 0 70px;
+  }
+  [data-mode="home"] .poem {
+    display: none;
+  }
+  [data-mode="home"]:before {
+    background-size: auto 100%;
+    background-position: 76% center;
+  }
+  [data-mode="home"] h1 {
+    font-size: clamp(35px, 6vw, 48px);
+  }
+  [data-mode="home"] .overline {
+    letter-spacing: 2px;
+  }
+  #welcome {
+    padding: 0;
+  }
+  #progress .meta {
+    font-size: 14px;
+    margin: 14px 1px 8px;
+  }
+  .track {
+    margin-bottom: 14px;
+  }
+  .paper {
+    padding: 30px 16px;
+    gap: 15px;
+    min-height: clamp(320px, 49svh, 525px);
+  }
+  .paper.back {
+    padding-top: 55px;
+  }
+  .paper.drawing {
+    padding: 12px;
+    gap: 8px;
+  }
+  .answers {
+    width: 100%;
+  }
+  #settings {
+    gap: 5px;
+  }
+  #settings button {
+    padding-inline: 9px;
+  }
+  .actions {
+    margin-top: 17px;
+    gap: 8px;
+  }
+  .actions button {
+    min-height: 54px;
+    font-size: 16px;
+  }
+  .actions .arrow {
+    flex: 0 0 42px;
+  }
+  #stage form input,
+  #stage form button {
+    font-size: 17px;
+    min-height: 52px;
+  }
+  .ink canvas {
+    width: min(100%, 380px, 39svh);
+  }
+  .suggest button {
+    width: clamp(38px, 12vw, 53px);
+  }
+}
+@media (max-width: 580px) {
+  body[data-mode="home"]:before {
+    background-size: auto 90%;
+    background-position: 75% bottom;
+  }
+  body[data-mode="home"] {
+    background: #edead8;
+  }
+  [data-mode="home"] #home {
+    font-size: 23px;
+  }
+  [data-mode="home"] .seal {
+    display: block;
+    font-size: 22px;
+  }
+  [data-mode="home"] #desk {
+    padding: 46px 0 65px;
+  }
+  [data-mode="home"] #tools {
+    margin: 18px 0 16px;
+  }
+  [data-mode="home"] h1 {
+    font-size: clamp(31px, 8.5vw, 46px);
+  }
+  [data-mode="home"] .overline {
+    font-size: 10px;
+    margin-bottom: 11px;
+  }
+  [data-mode="home"] footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 4px #143f3a;
+  }
+  main {
+    padding-inline: 14px;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    min-height: clamp(118px, 16svh, 156px);
+    font-size: 23px;
+  }
+  nav small {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  nav .arrow {
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .tileIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .tileIcon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+  }
+  #home {
+    font-size: 17px;
+  }
+  #review {
+    min-width: 100px;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  #tools {
+    gap: 6px;
+    font-size: 14px;
+  }
+  #tools #book {
+    padding-left: 9px;
+  }
+  #tools select,
+  #tools button {
+    min-height: 44px;
+  }
+  #tools #lessons {
+    width: 65px;
+  }
+  #settings button {
+    padding-inline: 7px;
+  }
+  #desk {
+    padding-top: 13px;
+  }
+  #stage .sound {
+    top: 10px;
+    right: 10px;
+    width: 45px;
+    height: 45px;
+  }
+  #stage .zh {
+    font-size: clamp(46px, 15vw, 88px);
+  }
+  .front .eyebrow {
+    font-size: 11px;
+    top: 30px;
+    left: 30px;
+  }
+  .paper.scenic:before {
+    top: 14px;
+    left: 14px;
+  }
+  .paper.scenic:after {
+    bottom: 14px;
+    right: 14px;
+  }
+  .paper .eyebrow {
+    font-size: 11px;
+  }
+  .paper .choices {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .choices button {
+    min-height: 52px;
+    font-size: 16px;
+    padding: 8px;
+  }
+  .pairs {
+    gap: 8px;
+  }
+  .pairs button {
+    min-height: 62px;
+    font-size: 15px;
+  }
+  .pairs .cn {
+    font-size: 26px;
+  }
+  .actions .arrow {
+    flex-basis: 35px;
+  }
+  .actions button {
+    font-size: 15px;
+  }
+  .drawing .ink small {
+    font-size: 13px;
+  }
+  .drawing .ink small:last-child {
+    font-size: 11px;
+  }
+  .drawing .listen {
+    min-width: 0;
+  }
+  .drawing #slow {
+    font-size: 14px;
+  }
+  #stage .example {
+    font-size: 15px;
+    padding: 13px;
+  }
+  #stage .example small {
+    font-size: 14px;
+  }
+  #stage .example span {
+    font-size: 21px;
+  }
+  #status {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  nav a {
+    padding: 10px;
+    gap: 7px;
+  }
+  nav small {
+    font-size: 11px;
+  }
+  #tools {
+    font-size: 12px;
+  }
+  #settings button {
+    padding: 5px;
+  }
+  #settings {
+    gap: 4px;
+  }
+  .actions button {
+    font-size: 14px;
+  }
+  .paper h2 {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#wordToggle {
+  padding: 5px 14px;
+  min-height: 36px;
+  color: #17463f;
+  border-radius: 28px;
+  background: #fffef8;
+  border-color: #b4c5b9;
+  margin-left: auto;
+  font-size: 14px;
+}
+#wordToggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#wordToggle + #count {
+  min-width: 62px;
+  text-align: right;
+}
+#reference {
+  font:
+    500 clamp(52px, 8vw, 106px)/1.2 "Kaiti TC",
+    "Songti TC",
+    serif;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.drawing #reference {
+  grid-column: 1/-1;
+  font-size: 46px;
+}
+[data-mode="home"] #tools #lessons {
+  width: 205px;
+  max-width: 100%;
+}
+@media (min-width: 850px) {
+  .drawing.scenic #reference {
+    grid-column: 1;
+    font-size: clamp(46px, 5vw, 66px);
+  }
+  .paper.drawing {
+    grid-auto-rows: auto;
+    gap: 10px;
+    min-height: 0;
+  }
+  .drawing .ink {
+    gap: 6px;
+  }
+  .drawing .ink canvas {
+    width: min(100%, 40svh, 440px);
+  }
+  .drawing #inkForm {
+    grid-template-columns: 1fr auto;
+  }
+  .drawing #inkForm input {
+    font-size: 26px !important;
+  }
+  .drawing .pen {
+    align-self: start;
+  }
+  [data-mode="match"] .pairs button {
+    min-height: clamp(56px, 9svh, 100px);
+  }
+  header {
+    padding-block: 14px;
+  }
+  #desk {
+    padding-top: clamp(18px, 2.4vh, 34px);
+  }
+  #progress .meta {
+    margin-top: 16px;
+  }
+  [data-mode="home"] header {
+    padding-block: 20px;
+  }
+}
+@media (max-width: 580px) {
+  #wordToggle {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+  #wordToggle + #count {
+    min-width: 50px;
+  }
+  #tools #lessons {
+    min-width: 0;
+  }
+  [data-mode="home"] #tools #lessons {
+    width: 182px;
+  }
+  [data-mode="cards"] #tools {
+    position: relative;
+  }
+  [data-mode="cards"] #settings #direction {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    min-height: 36px;
+  }
+  #stage:not(:has(.drawing)) .paper.scenic {
+    min-height: clamp(286px, 46svh, 490px);
+    gap: 12px;
+  }
+  #waves {
+    height: clamp(38px, 7svh, 65px);
+  }
+  #prompt {
+    gap: 12px;
+  }
+  #slow {
+    margin-top: -6px;
+  }
+  .listen {
+    min-height: 53px;
+  }
+  .drawing .ink canvas {
+    width: min(100%, 36svh, 380px);
+  }
+  .drawing .ink {
+    gap: 5px;
+  }
+  .meta {
+    gap: 4px;
+  }
+  .meta #label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  #stage .paper.scenic:not(.drawing) {
+    padding: 20px 10px;
+  }
+  #desk {
+    padding-top: 9px;
+  }
+  [data-mode="home"] #desk {
+    padding: 30px 0 50px;
+  }
+  .actions button {
+    min-height: 48px;
+  }
+  #wordToggle {
+    font-size: 12px;
+    min-height: 34px;
+  }
+}

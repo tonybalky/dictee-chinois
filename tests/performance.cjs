@@ -34,7 +34,7 @@ async function measure(engine) {
       });
       ready.observe(document, { subtree: true, childList: true });
     });
-    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await page.goto(url + "#dictation", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(
       () => window.studyProbe.ms.coldReady !== undefined,
     );
@@ -101,12 +101,15 @@ async function measure(engine) {
     await action("reveal", "#reveal", "#example");
     await action("example", "#example", "audio", 1);
     await action("nextWord", "#yes", "audio", 1);
-    const navigate = (name) =>
-      action(
+    const navigate = async (name) => {
+      await page.tap("#home");
+      await page.waitForSelector("nav");
+      await action(
         name,
         'nav a[href="#' + name + '"]',
-        'nav a[href="#' + name + '"][aria-current]',
+        'body[data-mode="' + name + '"]',
       );
+    };
     await navigate("cards");
     await action("flip", "#turn", "#example");
     for (const mode of ["learn", "write", "test", "match", "dictation"])

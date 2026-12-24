@@ -1752,6 +1752,9 @@ nav a:nth-child(4) .tileIcon {
   animation: creditExit 1.6s both;
 }
 #signature svg {
+  width: 112px;
+  height: 63px;
+  stroke: none;
   border-radius: 6px;
   box-shadow: 0 12px 34px #041f2860;
   margin-bottom: 12px;

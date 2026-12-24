@@ -114,7 +114,12 @@ async function test() {
     assert.match(await text("#review"), /2$/);
     await page.reload();
     await exists("#turn");
-    await tap("#review");
+    await tap("#home");
+    await tap("#notebook summary");
+    await exists(".savedWord");
+    assert.equal(await page.locator(".savedWord").count(), 2);
+    await tap("#practiceMissed");
+    await exists("#turn");
     assert.equal(await text("#turn .zh"), missedWord);
     assert.equal(await text("#count"), "1 / 2");
     await tap("#yes");
@@ -122,6 +127,9 @@ async function test() {
     assert(await page.isDisabled("#review"));
     await page.selectOption("#book", "1");
     assert.match(await text("#review"), /1$/);
+    await tap("#notebook summary");
+    await exists(".savedWord");
+    assert.match(await text("#reviewWords"), /Got it · 1/);
     await openMode("dictation");
     await page.selectOption("#book", "2");
     assert.equal(await page.inputValue("#book"), "2");

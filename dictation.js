@@ -57,13 +57,60 @@ let flags =
       (l) => (!requestedBook || prefs.book === book) && legacy(l) === prefs.scope,
     ) || "All";
 const marked = () => vocabulary().filter((c) => flags[id(c)]);
+const notebook = $("notebook");
+const missedBefore = new Set([
+  ...Object.keys(flags).filter(k => flags[k]),
+  ...(Array.isArray(prefs.missed) ? prefs.missed : []),
+]);
+function refreshNotebook() {
+  const pending = marked();
+  for (const c of pending) missedBefore.add(id(c));
+  const learned = vocabulary().filter(c => missedBefore.has(id(c)) && !flags[id(c)]);
+  $("reviewCount").textContent = pending.length + (pending.length === 1 ? " word" : " words");
+  $("reviewHint").textContent = pending.length
+    ? "Book " + book + " · Missed or skipped across all lessons"
+    : "Book " + book + " · Missed and skipped words appear here";
+  $("practiceMissed").hidden = !pending.length;
+  if (!notebook.open) return;
+  const list = $("reviewWords");
+  list.replaceChildren();
+  for (const [name, words] of [["Needs practice", pending], ["Got it", learned]]) {
+    if (!words.length) continue;
+    const heading = document.createElement("h3");
+    heading.textContent = name + " · " + words.length;
+    list.append(heading);
+    for (const c of words) {
+      const row = document.createElement("div");
+      row.className = "savedWord";
+      row.innerHTML = '<button type="button" class="pronounce">' + sound +
+        '</button><div><b lang="zh-TW">' + c.z + '</b> ' + c.p +
+        '<small>' + c.f + '</small></div><small>' + c.l + '</small>';
+      row.firstChild.setAttribute("aria-label", "Play " + c.z);
+      row.firstChild.onclick = () => play(c);
+      list.append(row);
+    }
+  }
+}
+notebook.ontoggle = refreshNotebook;
+on("practiceMissed", () => {
+  if (!marked().length) return;
+  review = true;
+  notebook.open = false;
+  if (mode !== "cards") location.hash = "cards";
+  else {
+    setup();
+    window.scrollTo(0, 0);
+  }
+});
 function save() {
+  for (const k of Object.keys(flags)) if (flags[k]) missedBefore.add(k);
   try {
     localStorage.setItem(
       key,
       JSON.stringify({
         book,
         flags,
+        missed: [...missedBefore],
         reverse,
         scope: scope === "All" ? "Tout" : legacy(scope),
       }),
@@ -77,6 +124,7 @@ function flag(c, ok) {
   updateReview();
 }
 function updateReview() {
+  refreshNotebook();
   $("review").textContent = review
     ? "All lessons"
     : "Review · " + marked().length;
@@ -128,6 +176,10 @@ function setup() {
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
   const home = mode === "home";
+  notebook.hidden = !home && mode !== "cards";
+  notebook.open = false;
+  if (home) menu.before(notebook);
+  else $("status").after(notebook);
   document.body.dataset.mode = mode;
   document.title = home
     ? "Mandarin · Study modes"
@@ -814,3 +866,19 @@ document.onkeydown = (e) => {
   }
 };
 setup();
+
+// An opening credit, independent of data loading and study navigation.
+const signature = $("signature");
+function dismissSignature() {
+  signature.remove();
+  for (const event of ["pointerdown", "keydown", "wheel", "touchstart"])
+    window.removeEventListener(event, dismissSignature);
+}
+if (signature) {
+  for (const event of ["pointerdown", "keydown", "wheel", "touchstart"])
+    window.addEventListener(event, dismissSignature, { passive: true });
+  signature.addEventListener("animationend", e => {
+    if (e.target === signature) dismissSignature();
+  });
+  setTimeout(dismissSignature, 1800);
+}

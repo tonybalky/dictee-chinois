@@ -62,8 +62,8 @@ async function test() {
       await ctx.close();
       return [cards.length, clips.size];
     });
-    assert(stats[0] >= 122);
-    assert(stats[1] >= 244);
+    assert(stats[0] >= 472);
+    assert(stats[1] >= 944);
     console.log(stats, "words and decodable audio clips");
   } finally {
     await browser.close();

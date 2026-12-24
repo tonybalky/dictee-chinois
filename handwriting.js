@@ -66,7 +66,7 @@ const handwriting = (() => {
   }
   let loading;
   function load() {
-    return (loading ??= fetch("handwriting/strokes.json")
+    return (loading ??= fetch("handwriting/strokes.json?v=9")
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();

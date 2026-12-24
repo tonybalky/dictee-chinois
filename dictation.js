@@ -41,6 +41,8 @@ try {
 } catch {}
 const bookMenu = $("book");
 let book = prefs.book === 1 && cards.some((c) => c.book === 1) ? 1 : 2;
+const requestedBook = new URLSearchParams(location.search).get("book");
+if (["1", "2"].includes(requestedBook)) book = Number(requestedBook);
 bookMenu.value = String(book);
 const vocabulary = () => cards.filter((c) => c.book === book);
 let flags =
@@ -52,7 +54,7 @@ let flags =
   reverse = !!prefs.reverse,
   scope =
     [...new Set(vocabulary().map((c) => c.l))].find(
-      (l) => legacy(l) === prefs.scope,
+      (l) => (!requestedBook || prefs.book === book) && legacy(l) === prefs.scope,
     ) || "All";
 const marked = () => vocabulary().filter((c) => flags[id(c)]);
 function save() {
@@ -79,6 +81,7 @@ function updateReview() {
     ? "All lessons"
     : "Review · " + marked().length;
   $("review").disabled = !review && !marked().length;
+  $("review").title = "Words to review in Book " + book + " on this browser";
 }
 const source = () =>
   review
@@ -210,6 +213,11 @@ const bookScopes = {};
 bookMenu.onchange = () => {
   bookScopes[book] = scope;
   book = Number(bookMenu.value);
+  if (requestedBook) {
+    const url = new URL(location.href);
+    url.searchParams.set("book", String(book));
+    history.replaceState(null, "", url);
+  }
   scope = bookScopes[book] || "All";
   review = false;
   if (vocabulary().length) save();
@@ -284,7 +292,7 @@ function play(c, rate = 1, example = false) {
   else if (player.readyState > 0) player.currentTime = 0;
   player.playbackRate = rate;
   $("status").textContent =
-    c.z === "行" && !example && !!$("example")
+    c.book === 2 && c.z === "行" && !example && !!$("example")
       ? "Audio: 第一行 · first line"
       : "";
   player.play().catch((e) => {
@@ -444,6 +452,9 @@ function flash() {
       btn("prev", "←", "arrow") + gradeButtons() + btn("next", "→", "arrow"),
     );
   $("prev").disabled = !i;
+  if (flags[id(c)]) $("status").textContent = "Saved in Review · Book " + book;
+  $("again").title = "Save this word to Review";
+  $("yes").title = "Remove this word from Review";
   wire(c);
   on("turn", () => {
     back = !back;
@@ -458,7 +469,12 @@ function flash() {
     back = false;
     show();
   });
-  on("next", advance);
+  on("next", () => {
+    // Unrated cards already count as missed at the end of the session.
+    // Keep that result if the learner leaves before reaching the last card.
+    if (!results[i]) grade(c, null);
+    else advance();
+  });
 }
 let lastTest;
 function testSetup() {
@@ -505,7 +521,10 @@ const norm = (s) =>
 function ask(c, type) {
   const pool = vocabulary().filter(
     (x) =>
-      x.f !== c.f &&
+      x.z !== c.z && x.f !== c.f &&
+      ![["哪裡", "哪兒"], ["這裡", "這兒"], ["那裡", "那兒"],
+        ["相片", "像片"], ["姐姐", "姊姊"], ["公車", "公共汽車"],
+        ["底下", "下面"]].some(pair => pair.includes(x.z) && pair.includes(c.z)) &&
       ![c.z, x.z].every((z) => ["以後", "後來"].includes(z)) &&
       !(x.f.includes("extremely") && c.f.includes("extremely")),
   );
@@ -606,7 +625,7 @@ function ask(c, type) {
     $("entry").form.onsubmit = (e) => {
       e.preventDefault();
       const v = $("entry").value.trim();
-      if (v) submit([norm(c.p), norm(c.z)].includes(norm(v)), v);
+      if (v) submit([c.z, ...c.p.split("/")].some(a => norm(a) === norm(v)), v);
     };
   } else if (tf) {
     for (const value of [true, false])
@@ -616,7 +635,13 @@ function ask(c, type) {
   } else options.forEach((o, j) => on("opt" + j, () => submit(c === o, o.f)));
 }
 function match() {
-  deck = deck.slice(0, 6);
+  // A character can appear in several lessons with different meanings.
+  const batch = [];
+  for (const c of deck) {
+    if (!batch.some(x => x.z === c.z || x.f === c.f)) batch.push(c);
+    if (batch.length === 6) break;
+  }
+  deck = batch;
   const other = shuffle(deck),
     wrong = new Set(),
     pairs = new Set();

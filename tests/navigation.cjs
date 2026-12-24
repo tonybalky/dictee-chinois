@@ -95,14 +95,43 @@ async function test() {
     }
     assert.equal(await page.inputValue("#book"), "2");
     await page.selectOption("#book", "1");
-    if (await page.locator("#openBook").count()) {
-      assert(await page.isHidden("#lessons"));
-      assert(await page.isHidden("#listen"));
-      await tap("#openBook");
-    } else {
-      assert(await page.evaluate(() => deck.every((c) => c.book === 1)));
-      await page.selectOption("#book", "2");
+    assert(await page.evaluate(() => deck.every((c) => c.book === 1)));
+    const sizes = {1:24, 2:19, 3:26, 4:33, 5:36, 6:26, 8:30, 9:44, 10:39, 11:34, 12:39};
+    assert.equal(await text("#count"), "1 / 350");
+    for (const [n, size] of Object.entries(sizes)) {
+      await page.selectOption("#lessons", "Lesson " + n);
+      assert.equal(await text("#count"), "1 / " + size);
+      await fits();
     }
+    assert.match(await clip("#listen"), /book1-12/);
+    await tap("#reveal");
+    assert.match(await clip("#example"), /book1-12.*-ex/);
+    await openMode("cards");
+    await page.selectOption("#lessons", "Lesson 1");
+    const missedWord = await text("#turn .zh");
+    await tap("#again");
+    await tap("#next");
+    assert.match(await text("#review"), /2$/);
+    await page.reload();
+    await exists("#turn");
+    await tap("#home");
+    await tap("#notebook summary");
+    await exists(".savedWord");
+    assert.equal(await page.locator(".savedWord").count(), 2);
+    await tap("#practiceMissed");
+    await exists("#turn");
+    assert.equal(await text("#turn .zh"), missedWord);
+    assert.equal(await text("#count"), "1 / 2");
+    await tap("#yes");
+    await page.selectOption("#book", "2");
+    assert(await page.isDisabled("#review"));
+    await page.selectOption("#book", "1");
+    assert.match(await text("#review"), /1$/);
+    await tap("#notebook summary");
+    await exists(".savedWord");
+    assert.match(await text("#reviewWords"), /Got it · 1/);
+    await openMode("dictation");
+    await page.selectOption("#book", "2");
     assert.equal(await page.inputValue("#book"), "2");
     assert(await page.evaluate(() => deck.every((c) => c.book === 2)));
     const counts = {

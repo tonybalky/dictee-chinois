@@ -5,12 +5,24 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f3f0e4" />
     <title>Mandarin · Study modes</title>
-    <link rel="stylesheet" href="dictation.css?v=8" />
-    <script defer src="vocabulaire.js?v=7"></script>
-    <script defer src="handwriting.js?v=7"></script>
-    <script defer src="dictation.js?v=8"></script>
+    <link rel="stylesheet" href="dictation.css?v=11" />
+    <script defer src="vocabulaire.js?v=9"></script>
+    <script defer src="handwriting.js?v=9"></script>
+    <script defer src="dictation.js?v=11"></script>
   </head>
   <body>
+    <div id="signature" aria-hidden="true">
+      <svg viewBox="0 0 160 90" width="96" height="54" role="img" aria-label="Cabo Verde">
+        <defs><path id="estrela" d="M0 -5 1.12 -1.55 4.76 -1.55 1.82 .59 2.94 4.05 0 1.91 -2.94 4.05 -1.82 .59 -4.76 -1.55 -1.12 -1.55Z"/></defs>
+        <path fill="#003893" d="M0 0h160v90H0z"/>
+        <path fill="#fff" d="M0 45h160v22.5H0z"/>
+        <path fill="#cf2027" d="M0 52.5h160V60H0z"/>
+        <g fill="#f7d116" transform="translate(0 -3.75)"><use href="#estrela" x="60.00" y="36.00"/><use href="#estrela" x="74.11" y="40.58"/><use href="#estrela" x="82.83" y="52.58"/><use href="#estrela" x="82.83" y="67.42"/><use href="#estrela" x="74.11" y="79.42"/><use href="#estrela" x="60.00" y="84.00"/><use href="#estrela" x="45.89" y="79.42"/><use href="#estrela" x="37.17" y="67.42"/><use href="#estrela" x="37.17" y="52.58"/><use href="#estrela" x="45.89" y="40.58"/></g>
+      </svg>
+      <small>Made by</small>
+      <strong>Silly Boy Swag</strong>
+      <span>Cabo Verde</span>
+    </div>
     <main>
       <header>
         <a id="home" href="#home" aria-label="All study modes"
@@ -35,6 +47,15 @@
             <div id="settings"></div>
           </div>
         </div>
+        <details id="notebook">
+          <summary><span><strong>Review</strong> <b id="reviewCount"></b>
+            <small id="reviewHint"></small></span><span class="expand" aria-hidden="true">⌄</span></summary>
+          <div class="savedBody">
+            <button class="primary" id="practiceMissed">Practice missed words</button>
+            <div id="reviewWords"></div>
+            <small>Saved on this browser. Choose Review on a flashcard to save it. Got it moves it to your history.</small>
+          </div>
+        </details>
         <nav aria-label="Study modes"></nav>
         <div id="progress">
           <div class="row meta">
@@ -51,8 +72,8 @@
         日積月累<span>臺灣</span>
       </div>
       <footer>
-        <span>日月潭 &nbsp; Sun Moon Lake</span
-        ><span>Taiwan &nbsp; · &nbsp; 23°52′ N</span>
+        <span>Made by Silly Boy Swag · Cabo Verde 🇨🇻</span
+        ><span>Taiwan · 日月潭</span>
       </footer>
     </main>
   </body>

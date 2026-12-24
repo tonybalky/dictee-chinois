@@ -38,7 +38,7 @@ async function main() {
     await page.goto(site);
     await wait("#lessons");
     const vocab = await page.evaluate(() =>
-      cards.map(({ z, p, f }) => ({ z, p, f })),
+      vocabulary().map(({ z, p, f }) => ({ z, p, f })),
     );
     assert.equal(
       new Set(vocab.map((x) => x.f)).size,
@@ -185,7 +185,7 @@ async function main() {
     await page.waitForFunction(
       (last) =>
         player.currentTime > 0 &&
-        player.src.endsWith(cards.find((c) => c.z === last).a),
+        player.src.endsWith(vocabulary().find((c) => c.z === last).a),
       left.at(-1),
     );
     await tap("#retry");

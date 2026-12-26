@@ -180,15 +180,6 @@ menu.innerHTML = Object.entries(modes)
   .join("");
 const tutorTile = $("meetJade");
 $("artwork").onclick = () => $("credit").showModal();
-const localTutor = location.hostname==="127.0.0.1" && location.port==="18766";
-if (!localTutor) tutorTile.onclick = event => {
-  event.preventDefault();
-  if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints<2) {
-    $("openMac").href = "http://127.0.0.1:18766/tutor/" + new URL(tutorTile.href).search + "#call";
-    $("openMac").hidden = false;
-  }
-  $("callInfo").showModal();
-};
 function setup() {
   if (requestedLesson) {
     const current = new URL(location.href);

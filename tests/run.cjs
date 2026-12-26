@@ -36,6 +36,7 @@ async function run() {
       for (const name of [
         "performance",
         "navigation",
+        "jade",
         "exercises",
         "content",
         "ink",

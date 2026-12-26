@@ -56,6 +56,12 @@ let flags =
     [...new Set(vocabulary().map((c) => c.l))].find(
       (l) => (!requestedBook || prefs.book === book) && legacy(l) === prefs.scope,
     ) || "All";
+const requestedLesson = new URLSearchParams(location.search).get("lesson");
+if (requestedLesson==="all") scope="All";
+else if (requestedLesson) {
+  const target = book===2 && requestedLesson==="6" ? "December 23" : "Lesson "+requestedLesson;
+  if (vocabulary().some(c=>c.l===target)) scope=target;
+}
 const marked = () => vocabulary().filter((c) => flags[id(c)]);
 const notebook = $("notebook");
 const missedBefore = new Set([
@@ -172,7 +178,22 @@ menu.innerHTML = Object.entries(modes)
       '</small></span><span class="arrow" aria-hidden="true">↗</span></a>',
   )
   .join("");
+const tutorTile = document.createElement("a");
+tutorTile.href = "./tutor/";
+tutorTile.id = "meetJade";
+tutorTile.innerHTML = '<span class="jadeIcon"><canvas id="portrait" width="550" height="1372" aria-hidden="true"></canvas></span><span>Practice with Jade<small>Listen and repeat · Mandarin</small></span><span class="arrow" aria-hidden="true">↗</span>';
+menu.prepend(tutorTile);
 function setup() {
+  if (requestedLesson) {
+    const current = new URL(location.href);
+    if (scope==="All") current.searchParams.set("lesson","all");
+    else current.searchParams.set("lesson",scope==="December 23"?6:scope.split(" ")[1]);
+    history.replaceState(null,"",current);
+  }
+  const tutorURL = new URL(tutorTile.href);
+  tutorURL.searchParams.set("book",book);
+  tutorURL.searchParams.set("lesson",scope==="December 23"?6:scope.split(" ")[1]||"all");
+  tutorTile.href=tutorURL.href;
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
   const home = mode === "home";
@@ -184,7 +205,7 @@ function setup() {
   document.title = home
     ? "Mandarin · Study modes"
     : modes[mode][0] + " · Mandarin";
-  $("brand").textContent = home ? "Mandarin" : "All modes";
+  $("brand").textContent = home ? "Mandarin" : "Home";
   $("welcome").querySelector("h1").textContent = home
     ? "Choose your practice"
     : modes[mode][0];
@@ -218,7 +239,7 @@ function setup() {
   for (const l of ["All", ...new Set(vocabulary().map((c) => c.l))])
     sel.add(
       new Option(
-        (l === "All" ? "All lessons" : l) +
+        (l === "All" ? "All lessons" : l === "December 23" ? "Lesson 6" : l) +
           " · " +
           (l === "All"
             ? vocabulary().length

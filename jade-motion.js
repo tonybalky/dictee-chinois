@@ -4,6 +4,7 @@ const portrait=(()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const layers=new Map();
   const view=canvas.parentElement;
+  const home=!!canvas.closest('#meetJade');
   let ready=false,blink=0,blinkEnd=0,smileEnd=0,nodStart=0,last='',lastFrame=0;
   let lastSignal=0,voiceStart=0;
   let vowel='',active=false,peak=.085,level=0,previous=0;
@@ -105,7 +106,7 @@ const portrait=(()=>{
     canvas.style.transform=motion?'translateY('+(nod*1.7+level*.55)+'%) rotate('+(lean+breath*.64-nod*1.75)+'deg) scaleY('+(1.005+breath*.004)+')':'none';
   }
   function frame(now){
-    if(canvas.offsetWidth && now-lastFrame>=35){lastFrame=now;paint(now)}
+    if((!home || document.body.dataset.mode==="home") && now-lastFrame>=35){lastFrame=now;paint(now)}
     requestAnimationFrame(frame);
   }
   function nod(){
@@ -114,7 +115,7 @@ const portrait=(()=>{
   }
   function stop(){
     active=false;level=0;peak=.085;previous=0;lastSignal=0;voiceStart=0;
-    document.querySelector('#meter').classList.remove('talk');
+    document.querySelector('#meter')?.classList.remove('talk');
   }
   function sample(analyser,buffer){
     analyser.getFloatTimeDomainData(buffer);
@@ -130,7 +131,7 @@ const portrait=(()=>{
     if(rms>.0035){previous=now;lastSignal=now}
     active=previous>0&&now-previous<72;
     vowel=level>.79?'AAA':crossings<5&&level>.32?'Oh':level>.38?'speakhappy':'speakneutral';
-    document.querySelector('#meter').classList.toggle('talk',active);
+    document.querySelector('#meter')?.classList.toggle('talk',active);
   }
   function connect(context,source,enabled){
     const analyser=context.createAnalyser();analyser.fftSize=1024;source.connect(analyser);

@@ -77,7 +77,7 @@ function refreshNotebook() {
     ? "Book " + book + " · Missed or skipped across all lessons"
     : "Book " + book + " · Missed and skipped words appear here";
   $("practiceMissed").hidden = !pending.length;
-  if (!notebook.open) return;
+  if (!notebook.open) { $("reviewWords").replaceChildren(); return; }
   const list = $("reviewWords");
   list.replaceChildren();
   for (const [name, words] of [["Needs practice", pending], ["Got it", learned]]) {
@@ -175,14 +175,20 @@ menu.innerHTML = Object.entries(modes)
       label +
       "<small>" +
       descriptions[m] +
-      '</small></span><span class="arrow" aria-hidden="true">↗</span></a>',
+      '</small></span></a>',
   )
   .join("");
-const tutorTile = document.createElement("a");
-tutorTile.href = "./tutor/";
-tutorTile.id = "meetJade";
-tutorTile.innerHTML = '<span class="jadeIcon"><canvas id="portrait" width="550" height="1372" aria-hidden="true"></canvas></span><span>Practice with Jade<small>Listen and repeat · Mandarin</small></span><span class="arrow" aria-hidden="true">↗</span>';
-menu.prepend(tutorTile);
+const tutorTile = $("meetJade");
+$("artwork").onclick = () => $("credit").showModal();
+const localTutor = location.hostname==="127.0.0.1" && location.port==="18766";
+if (!localTutor) tutorTile.onclick = event => {
+  event.preventDefault();
+  if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints<2) {
+    $("openMac").href = "http://127.0.0.1:18766/tutor/" + new URL(tutorTile.href).search + "#call";
+    $("openMac").hidden = false;
+  }
+  $("callInfo").showModal();
+};
 function setup() {
   if (requestedLesson) {
     const current = new URL(location.href);
@@ -199,7 +205,7 @@ function setup() {
   const home = mode === "home";
   notebook.hidden = !home && mode !== "cards";
   notebook.open = false;
-  if (home) menu.before(notebook);
+  if (home) menu.after(notebook);
   else $("status").after(notebook);
   document.body.dataset.mode = mode;
   document.title = home
@@ -207,7 +213,7 @@ function setup() {
     : modes[mode][0] + " · Mandarin";
   $("brand").textContent = home ? "Mandarin" : "Home";
   $("welcome").querySelector("h1").textContent = home
-    ? "Choose your practice"
+    ? "Practice"
     : modes[mode][0];
   const hasWords = !!vocabulary().length;
   menu.hidden = !home || !hasWords;
@@ -887,19 +893,3 @@ document.onkeydown = (e) => {
   }
 };
 setup();
-
-// An opening credit, independent of data loading and study navigation.
-const signature = $("signature");
-function dismissSignature() {
-  signature.remove();
-  for (const event of ["pointerdown", "keydown", "wheel", "touchstart"])
-    window.removeEventListener(event, dismissSignature);
-}
-if (signature) {
-  for (const event of ["pointerdown", "keydown", "wheel", "touchstart"])
-    window.addEventListener(event, dismissSignature, { passive: true });
-  signature.addEventListener("animationend", e => {
-    if (e.target === signature) dismissSignature();
-  });
-  setTimeout(dismissSignature, 1800);
-}

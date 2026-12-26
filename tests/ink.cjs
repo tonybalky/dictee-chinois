@@ -12,8 +12,8 @@ const pw = require("playwright"),
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(process.argv[2] + "?draw=1#dictation");
-    await p.waitForSelector("canvas");
-    const canvas = p.locator("canvas");
+    await p.waitForSelector("#stage canvas");
+    const canvas = p.locator("#stage canvas");
     await canvas.scrollIntoViewIfNeeded();
     const r = await canvas.boundingBox();
     const line = async (x, y, u, v) => {
@@ -42,9 +42,9 @@ const pw = require("playwright"),
     await p.waitForSelector("#yes");
     await p.goto(process.argv[2] + "?draw=1#write");
     await p.waitForSelector("#entry");
-    await p.waitForSelector("canvas");
+    await p.waitForSelector("#stage canvas");
     await p.tap(".pen");
-    assert(await p.isHidden("canvas"));
+    assert(await p.isHidden("#stage canvas"));
     await p.tap(".pen");
     const stats = await p.evaluate(async () => {
       const data = (await (await fetch("handwriting/strokes.json")).json())

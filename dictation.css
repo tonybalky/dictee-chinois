@@ -1738,65 +1738,60 @@ nav a:nth-child(4) .tileIcon {
   #notebook small { font-size: 12px; }
 }
 
-#signature {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 12px;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 42%, #215047, #092d2b);
-  color: #fff6de;
-  animation: creditExit 1.6s both;
+/* The portrait is native HTML so it can paint before any scripts finish. */
+#meetJade{display:none}
+[data-mode=home] #desk{
+ width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+ column-gap:clamp(24px,4vw,68px);row-gap:16px;padding:32px 0;
+ align-items:center;grid-template-rows:auto auto auto auto;
 }
-#signature svg {
-  width: 112px;
-  height: 63px;
-  stroke: none;
-  border-radius: 6px;
-  box-shadow: 0 12px 34px #041f2860;
-  margin-bottom: 12px;
-  animation: creditRise .42s ease-out both;
+[data-mode=home] #meetJade{
+ display:flex;grid-column:1;grid-row:1/5;position:relative;align-self:stretch;
+ align-items:center;justify-content:end;flex-direction:column;isolation:isolate;
+ overflow:hidden;border-radius:30px;min-height:clamp(520px,71svh,840px);gap:14px;
+ color:#fffbea;border:0;background:#eeeada url(lake.svg) 78% center/auto 100% no-repeat;
+ box-shadow:0 14px 42px #122f2524;padding-bottom:clamp(25px,5svh,56px);
 }
-#signature strong {
-  font: italic 500 clamp(37px, 7vw, 78px)/1.1 Georgia, serif;
-  letter-spacing: -.045em;
-  animation: creditRise .45s .09s both;
+#meetJade:after{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(180deg,transparent 49%,#0929224a 64%,#092f2ce8 100%)}
+.jadeFrame{position:absolute;inset:2% 0 auto;z-index:-2;display:flex;justify-content:center;height:122%;pointer-events:none}
+.jadeFrame :is(img,canvas){position:absolute;height:100%;width:auto;max-width:none;transform-origin:50% 90%}
+.jadeFrame.loaded img{visibility:hidden}
+.jadeFrame:not(.loaded) canvas{visibility:hidden}
+.jadeTitle{font:italic 500 clamp(76px,8vw,126px)/.97 Georgia,serif;letter-spacing:-.065em;text-shadow:0 3px 20px #10261d80}
+.jadePhone{display:flex;align-items:center;justify-content:center;gap:11px;border-radius:40px;color:#153f38;background:#fffbef;padding:15px 32px;min-width:175px;font:600 17px system-ui}
+#meetJade:active .jadePhone{transform:scale(.96)}
+[data-mode=home] #welcome,[data-mode=home] .poem{display:none}
+[data-mode=home] #tools,[data-mode=home] nav,[data-mode=home] #notebook{grid-column:2;min-width:0;margin:0}
+[data-mode=home] #tools{grid-row:1;align-self:end}
+[data-mode=home] nav{grid-row:2}
+[data-mode=home] #notebook{grid-row:3/5;align-self:start}
+[data-mode=home] nav a{animation:none}
+[data-mode=home] footer{line-height:1.5}
+@media(max-width:950px){
+ [data-mode=home] main{padding:0 16px 26px}
+ [data-mode=home] header{padding:12px 0;border:0}
+ [data-mode=home] #desk{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0 auto;padding:0 0 30px;max-width:650px}
+ [data-mode=home] #meetJade{height:clamp(400px,74svh,850px);min-height:0;flex:none;border-radius:24px}
+ [data-mode=home] #tools{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);margin:6px 0 0;gap:10px}
+ [data-mode=home] #tools #book,[data-mode=home] #tools #lessons{width:100%;min-width:0;padding-left:12px}
+ [data-mode=home] #notebook{align-self:stretch}
+ [data-mode=home] nav a{min-height:112px}
+ [data-mode=home] .jadeTitle{font-size:clamp(74px,11svh,106px)}
+ [data-mode=home] .jadeFrame{height:min(127%,235vw)}
+ [data-mode=home] #meetJade{background-position:75% center}
+ [data-mode=home]:before{background:none}
+ body[data-mode=home]{background:linear-gradient(#f4f0df 0%,#ece9d7 54%,#1a473e 100%)}
 }
-#signature small, #signature span {
-  color: #f2d39c;
-  font: 600 11px/1.5 system-ui;
-  text-transform: uppercase;
-  letter-spacing: .28em;
+@media(max-width:370px){
+ [data-mode=home] main{padding-inline:10px}
+ [data-mode=home] nav a{font-size:20px;padding:12px}
 }
-#signature span { animation: creditRise .45s .18s both; }
-#signature span::after {
-  display: block;
-  height: 2px;
-  margin-top: 18px;
-  content: "";
-  background: currentColor;
-  animation: creditLine 1.25s ease-out both;
-}
-@keyframes creditExit {
-  0%, 78% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-@keyframes creditLine { from { transform: scaleX(0); } }
-@keyframes creditRise { from { opacity: 0; transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) {
-  #signature { display: none; }
-}
-
-#meetJade {
-  grid-column: 1/-1; flex-direction: row; align-items: center;
-  justify-content: flex-start; background: #153f38; color: #fffdf4;
-  min-height: 78px; padding: 10px 18px; gap: 14px;
-}
-#meetJade small, #meetJade .arrow {color:#e1e8cf}
-#meetJade .arrow{margin-left:auto}
-.jadeIcon{display:block;flex:none;overflow:hidden;width:58px;height:58px;background:#ffdfbb;border-radius:50%}
-.jadeIcon canvas{width:100%;height:auto;display:block}
-@media(max-width:390px){#meetJade{padding-inline:10px;gap:9px;font-size:20px}#meetJade small{font-size:11px}}
+#artwork{font:inherit;color:inherit;text-transform:uppercase;letter-spacing:inherit;padding:2px 4px;border:none;background:none}
+dialog{background:#fffdf4;color:#153f38;width:min(390px,92%);border:0;border-radius:25px;padding:26px}
+dialog::backdrop{background:#0826219c;backdrop-filter:blur(5px)}
+dialog h2{font:36px Georgia}
+dialog p{margin:14px 0 22px;line-height:1.6}
+dialog p a{display:inline;text-decoration:underline;font:inherit}
+dialog button{width:100%;background:#153f38;color:white}
+#openMac{margin:12px 0;text-decoration:underline}
+@media(max-width:385px){[data-mode=home] footer{letter-spacing:.2px}}

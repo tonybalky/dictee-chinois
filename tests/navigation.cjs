@@ -72,7 +72,7 @@ async function test() {
 
     await page.goto(url.href);
     await exists("nav");
-    assert.equal(await page.locator("nav a").count(), 7);
+    assert.equal(await page.locator("nav a").count(), 6);
     assert(await page.isHidden("#stage"));
     await openMode("dictation");
     await exists("#listen");

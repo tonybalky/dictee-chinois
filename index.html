@@ -5,26 +5,25 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f3f0e4" />
     <title>Mandarin · Study modes</title>
-    <link rel="stylesheet" href="dictation.css?v=13" />
+    <link rel="preload" as="image" href="jade.webp" fetchpriority="high">
+    <link rel="stylesheet" href="dictation.css?v=14" />
     <script defer src="vocabulaire.js?v=9"></script>
     <script defer src="handwriting.js?v=9"></script>
-    <script defer src="dictation.js?v=13"></script>
-    <script defer src="jade-tiles.js"></script>
-    <script defer src="jade-motion.js"></script>
+    <script defer src="dictation.js?v=14"></script>
+
   </head>
-  <body>
-    <div id="signature" aria-hidden="true">
-      <svg viewBox="0 0 160 90" width="96" height="54" role="img" aria-label="Cabo Verde">
-        <defs><path id="estrela" d="M0 -5 1.12 -1.55 4.76 -1.55 1.82 .59 2.94 4.05 0 1.91 -2.94 4.05 -1.82 .59 -4.76 -1.55 -1.12 -1.55Z"/></defs>
-        <path fill="#003893" d="M0 0h160v90H0z"/>
-        <path fill="#fff" d="M0 45h160v22.5H0z"/>
-        <path fill="#cf2027" d="M0 52.5h160V60H0z"/>
-        <g fill="#f7d116" transform="translate(0 -3.75)"><use href="#estrela" x="60.00" y="36.00"/><use href="#estrela" x="74.11" y="40.58"/><use href="#estrela" x="82.83" y="52.58"/><use href="#estrela" x="82.83" y="67.42"/><use href="#estrela" x="74.11" y="79.42"/><use href="#estrela" x="60.00" y="84.00"/><use href="#estrela" x="45.89" y="79.42"/><use href="#estrela" x="37.17" y="67.42"/><use href="#estrela" x="37.17" y="52.58"/><use href="#estrela" x="45.89" y="40.58"/></g>
-      </svg>
-      <small>Made by</small>
-      <strong>@cvboyswag</strong>
-      <span>Cabo Verde</span>
-    </div>
+  <body data-mode="home">
+    <dialog id="callInfo" aria-labelledby="callTitle">
+      <h2 id="callTitle">Call Jade</h2>
+      <p>Voice calls are available in the private Mac app. Mobile calling is not connected yet.</p>
+      <a id="openMac" hidden>Open the Mac app</a>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="credit">
+      <h2>Artwork</h2>
+      <p>Green Haired Girl by <a href="https://duokhay.itch.io/green-haired-girl-free-character-sprite" rel="noopener" target="_blank">duokhaydraws</a>, cropped and animated under <a href="https://creativecommons.org/licenses/by-nc/3.0/" rel="noopener" target="_blank">CC BY-NC 3.0</a>.</p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
     <main>
       <header>
         <a id="home" href="#home" aria-label="All study modes"
@@ -35,9 +34,17 @@
         <button id="review"></button>
       </header>
       <section id="desk">
+        <a id="meetJade" href="./tutor/" aria-label="Call Jade">
+          <span class="jadeFrame">
+            <img src="jade.webp" width="372" height="928" alt="" fetchpriority="high">
+            <canvas id="portrait" width="550" height="1372" aria-hidden="true"></canvas>
+          </span>
+          <span class="jadeTitle">Jade</span>
+          <span class="jadePhone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c.7 9 8 16.3 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5Z"/></svg>Call Jade</span>
+        </a>
         <div id="welcome">
           <div class="overline">Traditional Chinese</div>
-          <h1>Choose your practice</h1>
+          <h1>Practice</h1>
         </div>
         <div class="row" id="tools">
           <select id="book" aria-label="Book">
@@ -75,8 +82,10 @@
       </div>
       <footer>
         <span>Made by @cvboyswag · Cabo Verde 🇨🇻</span
-        ><span>Taiwan · 日月潭</span>
+        ><button id="artwork">Credits</button><span>Taiwan · 日月潭</span>
       </footer>
     </main>
+    <script defer src="jade-tiles.js?v=14"></script>
+    <script defer src="jade-motion.js?v=14"></script>
   </body>
 </html>

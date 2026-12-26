@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color"  content="#f5f1e5">
+<title>Jade · Mandarin</title>
+<link rel="stylesheet" href="tutor.css?v=13"><script defer src="../vocabulaire.js"></script><script defer src="../jade-tiles.js?v=11"></script><script defer src="../jade-motion.js?v=11"></script><script defer src="tutor.js?v=13"></script>
+</head>
+<body>
+<header>
+  <a href="../?book=2#home"><span class="seal">學</span> Mandarin</a>
+  <button id="credits" aria-label="About Jade">ⓘ</button>
+</header>
+<main>
+  <section class="card">
+    <div class="eyebrow">Mandarin · Listen &amp; repeat</div>
+    <button id="jade" aria-label="Play this sentence"><span class="face"><canvas id="portrait" aria-hidden="true" width="550" height="1372"></canvas></span></button>
+    <h1>Jade</h1>
+    <div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="sentence" aria-live="polite">
+      <p id="zh" lang="zh-Hant"></p><p id="py"></p><p id="en"></p>
+    </div>
+    <div class="controls">
+      <button id="previous" aria-label="Previous sentence">←</button>
+      <button id="preview" class="primary">▶ Listen</button>
+      <button id="next" aria-label="Next sentence">→</button>
+    </div>
+    <small id="progress"></small>
+    <button id="retryPortrait" hidden>Retry animation</button>
+    <p id="message" role="status"></p>
+  </section>
+  <nav id="practice" aria-label="Practice modes">
+    <div><strong>Practice</strong><a id="all" href="../#home">Home</a></div>
+    <div class="scope">
+      <div class="select"><select id="practiceBook" aria-label="Practice book"></select></div>
+      <div class="select"><select id="practiceLesson" aria-label="Practice lesson"></select></div>
+    </div>
+    <span id="context" role="status"></span>
+    <a data-mode="dictation" href="../#dictation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg>Dictation</a>
+    <a data-mode="cards" href="../#cards"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h14v13H7zM3 8v13h14"/></svg>Flashcards</a>
+    <a data-mode="learn" href="../#learn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 4 12 0v-5m4-3v7"/></svg>Learn</a>
+    <a data-mode="write" href="../#write"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>Write</a>
+    <a data-mode="test" href="../#test"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v18H5zM9 2h6v4H9zM8 14l3 3 5-6"/></svg>Test</a>
+    <a data-mode="match" href="../#match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Match</a>
+  </nav>
+</main>
+<footer><span>Made by @cvboyswag 🇨🇻</span></footer>
+<dialog id="about">
+  <button id="close" aria-label="Close">×</button>
+  <h2>About Jade</h2>
+  <p>Listen to recorded Mandarin sentences and repeat them at your own pace. Live AI calls are only available in the private Mac app.</p>
+  <small>Green Haired Girl artwork by <a href="https://duokhay.itch.io/green-haired-girl-free-character-sprite" rel="noopener" target="_blank">duokhaydraws</a> · cropped and animated under <a href="https://creativecommons.org/licenses/by-nc/3.0/" rel="noopener" target="_blank">CC BY-NC 3.0</a>.</small>
+</dialog>
+<audio id="remote" playsinline preload="none"></audio>
+</body></html>

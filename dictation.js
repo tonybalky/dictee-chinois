@@ -34,17 +34,50 @@ const shuffle = (list) => {
 const key = "mandarin-v1",
   legacy = (l) =>
     l.replace("Lesson", "Leçon").replace("December 23", "23 décembre"),
-  id = (c) => (c.book === 2 ? "" : "book" + c.book + "-") + legacy(c.l) + c.z;
+  id = (c) => c.uid || (c.book === 2 ? "" : "book" + c.book + "-") + legacy(c.l) + c.z;
 let prefs = {};
 try {
   prefs = JSON.parse(localStorage.getItem(key)) || {};
 } catch {}
-const bookMenu = $("book");
-let book = prefs.book === 1 && cards.some((c) => c.book === 1) ? 1 : 2;
-const requestedBook = new URLSearchParams(location.search).get("book");
-if (["1", "2"].includes(requestedBook)) book = Number(requestedBook);
-bookMenu.value = String(book);
-const vocabulary = () => cards.filter((c) => c.book === book);
+const bookMenu = $("book"), courseMenu = $("course");
+const params = new URLSearchParams(location.search);
+const names = {class:"Our class",pavc:"Practical Audio-Visual Chinese",mtc:"NTNU · MTC"};
+const requestedBook = params.get("book");
+const requestedCourse = params.get("course") || (requestedBook ? "class" : prefs.course);
+let course = Object.hasOwn(names,requestedCourse) ? requestedCourse : "class";
+let book = Number(requestedBook || (course===(prefs.course||"class") && prefs.book) || (course==="class"?2:1));
+const catalog = {class:{}};
+for (const c of cards) (catalog.class[c.book] ||= []).push(c);
+for (const [src,books] of Object.entries(courses)) {
+  catalog[src]={};
+  for(const [b,units] of Object.entries(books)){
+    catalog[src][b]=Object.entries(units).flatMap(([n,m])=>m.words.map(([z,p,f],i)=>({
+      book:Number(b),l:"Lesson "+n,z,p,f,
+      a:pronunciationFiles[z+"|"+p]?.[0],recording:pronunciationFiles[z+"|"+p]?.[1],
+      uid:[src,b,n,z,p,i].join(":")
+    })));
+  }
+}
+function selectBooks(){
+  courseMenu.value=course;
+  const books=Object.keys(catalog[course]);
+  if(!books.includes(String(book)))book=Number(books[0]);
+  bookMenu.replaceChildren(...books.map(b=>new Option("Book "+b,b)));
+  bookMenu.value=String(book);
+}
+selectBooks();
+const vocabulary = () => catalog[course][book];
+const lessonNumber = l => l==="December 23"?"6":l.split(" ")[1]||"all";
+const displayLesson = l => l==="December 23"?"Lesson 6":l;
+function lessonRanges(rows) {
+  const spans=[];
+  for(const n of rows.map(l=>Number(lessonNumber(l))).sort((a,b)=>a-b)){
+    const prev=spans.at(-1);
+    if(prev && prev[1]===n-1)prev[1]=n;
+    else spans.push([n,n]);
+  }
+  return spans.map(([a,b])=>a===b?a:a+"–"+b).join(", ");
+}
 let flags =
     prefs.flags &&
     typeof prefs.flags === "object" &&
@@ -54,13 +87,13 @@ let flags =
   reverse = !!prefs.reverse,
   scope =
     [...new Set(vocabulary().map((c) => c.l))].find(
-      (l) => (!requestedBook || prefs.book === book) && legacy(l) === prefs.scope,
+      (l) => (prefs.course||"class")===course && (!requestedBook || prefs.book===book) && legacy(l) === prefs.scope,
     ) || "All";
 const requestedLesson = new URLSearchParams(location.search).get("lesson");
 if (requestedLesson==="all") scope="All";
 else if (requestedLesson) {
-  const target = book===2 && requestedLesson==="6" ? "December 23" : "Lesson "+requestedLesson;
-  if (vocabulary().some(c=>c.l===target)) scope=target;
+  const target = course==="class" && book===2 && requestedLesson==="6" ? "December 23" : "Lesson "+requestedLesson;
+  scope=vocabulary().some(c=>c.l===target)?target:"All";
 }
 const marked = () => vocabulary().filter((c) => flags[id(c)]);
 const notebook = $("notebook");
@@ -74,8 +107,8 @@ function refreshNotebook() {
   const learned = vocabulary().filter(c => missedBefore.has(id(c)) && !flags[id(c)]);
   $("reviewCount").textContent = pending.length + (pending.length === 1 ? " word" : " words");
   $("reviewHint").textContent = pending.length
-    ? "Book " + book + " · Missed or skipped across all lessons"
-    : "Book " + book + " · Missed and skipped words appear here";
+    ? names[course] + " · Book " + book + " · Missed or skipped across all lessons"
+    : names[course] + " · Book " + book + " · Missed and skipped words appear here";
   $("practiceMissed").hidden = !pending.length;
   if (!notebook.open) { $("reviewWords").replaceChildren(); return; }
   const list = $("reviewWords");
@@ -90,7 +123,7 @@ function refreshNotebook() {
       row.className = "savedWord";
       row.innerHTML = '<button type="button" class="pronounce">' + sound +
         '</button><div><b lang="zh-TW">' + c.z + '</b> ' + c.p +
-        '<small>' + c.f + '</small></div><small>' + c.l + '</small>';
+        '<small>' + c.f + '</small></div><small>' + displayLesson(c.l) + '</small>';
       row.firstChild.setAttribute("aria-label", "Play " + c.z);
       row.firstChild.onclick = () => play(c);
       list.append(row);
@@ -114,7 +147,7 @@ function save() {
     localStorage.setItem(
       key,
       JSON.stringify({
-        book,
+        book,course,
         flags,
         missed: [...missedBefore],
         reverse,
@@ -181,22 +214,29 @@ menu.innerHTML = Object.entries(modes)
 const tutorTile = $("meetJade");
 $("artwork").onclick = () => $("credit").showModal();
 function setup() {
-  if (requestedLesson) {
-    const current = new URL(location.href);
-    if (scope==="All") current.searchParams.set("lesson","all");
-    else current.searchParams.set("lesson",scope==="December 23"?6:scope.split(" ")[1]);
-    history.replaceState(null,"",current);
+  const selected=lessonNumber(scope);
+  const current=new URL(location.href);
+  const tutorURL=new URL(tutorTile.href);
+  for(const url of [current,tutorURL]){
+    url.searchParams.set("course",course);
+    url.searchParams.set("book",book);
+    url.searchParams.set("lesson",selected);
   }
-  const tutorURL = new URL(tutorTile.href);
-  tutorURL.searchParams.set("book",book);
-  tutorURL.searchParams.set("lesson",scope==="December 23"?6:scope.split(" ")[1]||"all");
+  history.replaceState(null,"",current);
   tutorTile.href=tutorURL.href;
-  const study = new URL($("library").href);
+  const study=new URL(course==="mtc"?"/mtc/":"/library/",tutorURL);
   study.searchParams.set("book",book);
-  const selected = tutorURL.searchParams.get("lesson");
-  // The first two restaurant/telephone decks use the older classroom numbering.
-  study.searchParams.set("lesson", Number(book)===2 ? ({"1":"3","3":"4"}[selected] || selected) : selected);
+  const related=course==="class" && book===2 ? ({"1":"3","3":"4"}[selected] || selected) : selected;
+  study.searchParams.set("lesson",related);
   $("library").href=study.href;
+  $("library").querySelector("small").textContent=course==="mtc"?"NTNU · A Course in Contemporary Chinese":
+    "Practical Audio-Visual Chinese"+(course==="class"?" · Related material":"")+(related!=="all"?" · Lesson "+related:"");
+  const lessons=[...new Set(vocabulary().map(c=>c.l))];
+  const description=course==="class"?"Class sheets "+lessonRanges(lessons)
+    :course==="mtc"?"A Course in Contemporary Chinese · NTNU numbering":"Illustrated textbook · Textbook numbering";
+  const wordCount=vocabulary().filter(c=>scope==="All" || c.l===scope).length;
+  const topic=course!=="class" && selected!=="all" ? " · "+courses[course][book][selected].title : "";
+  $("sourceInfo").textContent=description+" · "+lessons.length+" lessons · "+wordCount+" words"+topic;
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
   const home = mode === "home";
@@ -239,17 +279,11 @@ function setup() {
     });
     return;
   }
-  for (const l of ["All", ...new Set(vocabulary().map((c) => c.l))])
-    sel.add(
-      new Option(
-        (l === "All" ? "All lessons" : l === "December 23" ? "Lesson 6" : l) +
-          " · " +
-          (l === "All"
-            ? vocabulary().length
-            : vocabulary().filter((c) => c.l === l).length),
-        l,
-      ),
-    );
+  for(const l of ["All",...lessons]){
+    const label=l==="All"?"All lessons":displayLesson(l);
+    const title=course!=="class" && l!=="All"?courses[course][book][lessonNumber(l)].title:"";
+    sel.add(new Option(title?label+" · "+title:label,l));
+  }
   if (review) sel.add(new Option("Review list", "review"));
   sel.value = review ? "review" : scope;
   if (home) {
@@ -286,15 +320,22 @@ function setup() {
   start(mode === "cards" ? source() : shuffle(source()));
 }
 const bookScopes = {};
+const lastBook = {};
+courseMenu.onchange = () => {
+  lastBook[course]=book;
+  bookScopes[course+book]=scope;
+  course=courseMenu.value;
+  book=lastBook[course] || 1;
+  selectBooks();
+  scope=bookScopes[course+book] || "All";
+  review=false;
+  save();
+  setup();
+};
 bookMenu.onchange = () => {
-  bookScopes[book] = scope;
+  bookScopes[course+book] = scope;
   book = Number(bookMenu.value);
-  if (requestedBook) {
-    const url = new URL(location.href);
-    url.searchParams.set("book", String(book));
-    history.replaceState(null, "", url);
-  }
-  scope = bookScopes[book] || "All";
+  scope = bookScopes[course+book] || "All";
   review = false;
   if (vocabulary().length) save();
   setup();
@@ -321,7 +362,7 @@ window.onhashchange = () => {
 function clear() {
   $("wordToggle").hidden = true;
   clearInterval(timer);
-  player.pause();
+  stopClip();
   $("status").textContent = "";
   stage.replaceChildren();
 }
@@ -358,23 +399,56 @@ function prepare(audio, path) {
     audio.src = path;
   }
 }
-player.onplaying = () => document.body.classList.add("playing");
 player.onpause = player.onended = () =>
   document.body.classList.remove("playing");
-function play(c, rate = 1, example = false) {
+const forms = z => {
+  const base=z.replace(/[(（][^()（）]*[)）]/g,"").replace(/number|noun|\+/gi,"").trim();
+  const alt=z.match(/[(（]=?([^()（）]+)[)）]/)?.[1]?.trim();
+  const variants=[base,z,z.replace(/[()（）]/g,"")];
+  if(base.includes("="))variants.push(...base.split("="));
+  if(base==="唐朝/代")variants.push("唐朝","唐代");
+  if(base==="有/無福消受")variants.push("有福消受","無福消受");
+  if(base==="鍥而不舍/捨")variants.push("鍥而不舍","鍥而不捨");
+  if(alt && ["故宮","公車","台灣"].includes(alt))variants.push(alt);
+  return variants.filter(Boolean);
+};
+let playSequence=0, loadingTimer;
+function stopClip(){
+  playSequence++;
+  clearTimeout(loadingTimer);
+  player.onplaying=()=>document.body.classList.add("playing");
   player.pause();
-  const path = example ? c.b : c.a;
-  if (player.getAttribute("src") !== path || player.error) player.src = path;
-  else if (player.readyState > 0) player.currentTime = 0;
-  player.playbackRate = rate;
+}
+window.addEventListener("pagehide",stopClip);
+function play(c, rate = 1, example = false) {
+  stopClip();
+  const local=example?c.b:c.a;
+  const recording=example?null:c.recording;
   $("status").textContent =
-    c.book === 2 && c.z === "行" && !example && !!$("example")
+    !c.uid && c.book === 2 && c.z === "行" && !example && !!$("example")
       ? "Audio: 第一行 · first line"
       : "";
-  player.play().catch((e) => {
-    if (e.name !== "AbortError")
-      $("status").textContent = "Tap to play again or check your sound.";
-  });
+  function load(path){
+    const seq=++playSequence;
+    const fallback=()=>{
+      if(seq!==playSequence)return;
+      clearTimeout(loadingTimer);
+      if(path!==local)return load(local);
+      $("status").textContent="Tap to play again or check your sound.";
+    };
+    if(!path)return fallback();
+    if(player.getAttribute("src")!==path || player.error)player.src=path;
+    else if(player.readyState>0)player.currentTime=0;
+    player.playbackRate=rate;
+    player.onplaying=()=>{
+      if(seq!==playSequence)return;
+      clearTimeout(loadingTimer);
+      document.body.classList.add("playing");
+    };
+    if(path!==local)loadingTimer=setTimeout(fallback,1800);
+    player.play().catch(e=>{if(e.name!=="AbortError")fallback()});
+  }
+  load(recording||local);
 }
 const answer = (c) =>
   '<span class="answer"><span class="zh" lang="zh-TW">' +
@@ -384,7 +458,7 @@ const answer = (c) =>
   '</span><span class="english">' +
   c.f +
   "</span></span>";
-const example = (c) =>
+const example = (c) => !c.x ? "" :
   btn(
     "example",
     '<span lang="zh-TW">' +
@@ -431,7 +505,7 @@ function show() {
   clear();
   if (i >= deck.length) return finish();
   const c = deck[i];
-  progress(c.l, i + 1, deck.length, i);
+  progress(displayLesson(c.l), i + 1, deck.length, i);
   if (mode === "cards") return flash();
   if (mode === "dictation") {
     prepare(player, c.a);
@@ -470,7 +544,7 @@ function show() {
       e.preventDefault();
       const typed = field.value.trim();
       if (!typed) return;
-      const correct = norm(typed) === norm(c.z);
+      const correct = forms(c.z).some(z=>norm(typed)===norm(z));
       $("reveal").click();
       const feedback = document.createElement("p");
       feedback.className = correct ? "good" : "bad";
@@ -594,6 +668,19 @@ const norm = (s) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f\s….,'’?!。！？-]/g, "")
     .replace(/([a-z])[0-5]/g, "$1");
+function writtenAnswers(c){
+  const alternatives={
+    "唐朝/代":["tangchao","tangdai"],
+    "有/無福消受":["youfuxiaoshou","wufuxiaoshou"],
+    "台北 101":["taibeiyilingyi","taibei101"],
+    "奧會=奧林匹克委員會":["aohui","aolinpikeweiyuanhui"],
+    "鍥而不舍/捨":["qieerbushe"],
+  };
+  const pinyin=alternatives[c.z] || c.p.split("/").flatMap(p=>[
+    p.replace(/[（(][^）)]*[）)]/g,""),p.replace(/[（()）]/g,""),
+  ]);
+  return [...forms(c.z),...pinyin].filter(v=>norm(v));
+}
 function ask(c, type) {
   const pool = vocabulary().filter(
     (x) =>
@@ -606,7 +693,7 @@ function ask(c, type) {
   );
   const local = pool.filter((x) => x.l === c.l);
   const others = shuffle(local.length >= 3 ? local : pool),
-    options = shuffle([c, ...others.slice(0, 3)]);
+    options = shuffle([c, ...[...new Map(others.map(o=>[o.f,o])).values()].slice(0, 3)]);
   const offered = Math.random() < 0.5 ? c : others[0];
   const written = type === "written",
     tf = type === "tf",
@@ -701,7 +788,7 @@ function ask(c, type) {
     $("entry").form.onsubmit = (e) => {
       e.preventDefault();
       const v = $("entry").value.trim();
-      if (v) submit([c.z, ...c.p.split("/")].some(a => norm(a) === norm(v)), v);
+      if (v) submit(writtenAnswers(c).some(a => norm(a) === norm(v)), v);
     };
   } else if (tf) {
     for (const value of [true, false])

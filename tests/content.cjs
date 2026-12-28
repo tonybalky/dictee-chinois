@@ -44,6 +44,21 @@ async function test() {
         flash();
         checkLayout();
       }
+      // Check every fallback MP3 on the test server. No external voice service.
+      const imported = [...Object.values(catalog.pavc),...Object.values(catalog.mtc)].flat();
+      for (const c of imported) {
+        check(c.a && c.a.startsWith("audio/"),"Missing file: "+c.z);
+        clips.add(c.a);
+      }
+      // Stress the longest terms, translations and pinyin on small screens.
+      for(const field of ["z","f","p"]){
+        start([...imported].sort((a,b)=>b[field].length-a[field].length).slice(0,20));
+        for(i=0;i<deck.length;i++){
+          back=true;
+          flash();
+          checkLayout();
+        }
+      }
       const files = [...clips];
       for (let k = 0; k < files.length; k += 5) {
         await Promise.all(
@@ -60,10 +75,10 @@ async function test() {
         );
       }
       await ctx.close();
-      return [cards.length, clips.size];
+      return [cards.length+imported.length, clips.size];
     });
-    assert(stats[0] >= 472);
-    assert(stats[1] >= 944);
+    assert(stats[0] >= 5629);
+    assert(stats[1] >= 5000);
     console.log(stats, "words and decodable audio clips");
   } finally {
     await browser.close();

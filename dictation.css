@@ -1802,3 +1802,29 @@ dialog button{width:100%;background:#153f38;color:white}
 #library:hover{background:#22594c}
 [data-mode=home] nav{grid-row:3}
 [data-mode=home] #notebook{grid-row:4}
+
+/* Keep the source visible while switching exercises. */
+#sourcePicker{grid-column:1/-1;flex:1 0 100%;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;align-items:center;text-align:left}
+#sourcePicker label{font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase}
+#tools #course{width:100%;min-width:0;max-width:100%;font-weight:600;color:#fffbee;background-color:#16483e;border-color:#16483e;color-scheme:dark}
+#sourceInfo{grid-column:1/-1;font:500 13px/1.45 system-ui;color:#354f46;overflow-wrap:anywhere}
+body:not([data-mode=home]) #tools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;max-width:100%}
+#tools #filters{min-width:0}
+#stage .zh,#stage .english,.pairs button,.choices button{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #sourcePicker{grid-template-columns:minmax(0,1fr);gap:5px}
+ #tools #course{font-size:15px;padding-left:12px}
+ #sourceInfo{font-size:12px}
+}
+@media(min-width:951px){
+ body[data-mode=home] #tools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+ body[data-mode=home] #tools #lessons{width:100%;min-width:0}
+}
+#tools #course{background-image:linear-gradient(45deg,transparent 50%,#f8e7c3 50%),linear-gradient(135deg,#f8e7c3 50%,transparent 50%)}
+#tools #lessons{text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:951px){
+ body[data-mode=home] #sourcePicker{background:#fffdf4e8;border-radius:18px;padding:10px 12px}
+}
+[data-mode=home] #tools #filters{display:block;width:100%;min-width:0;overflow:hidden}
+[data-mode=home] #tools #lessons{width:100%;min-width:0;max-width:100%;display:block}
+[data-mode=home] #tools #settings{display:none}

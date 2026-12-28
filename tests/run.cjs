@@ -36,6 +36,7 @@ async function run() {
       for (const name of [
         "performance",
         "navigation",
+        "sources",
         "jade",
         "exercises",
         "content",
@@ -47,7 +48,7 @@ async function run() {
           ["tests/" + name + ".cjs", base],
           {
             encoding: "utf8",
-            timeout: 120000,
+            timeout: name==="content"?240000:120000,
             env: { ...process.env, BROWSER: engine },
           },
         );

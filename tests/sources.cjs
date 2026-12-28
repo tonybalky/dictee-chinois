@@ -1,0 +1,80 @@
+const assert=require("node:assert/strict");
+const pw=require("playwright");
+const engine=process.env.BROWSER||"chromium";
+const site=process.argv[2];
+(async()=>{
+ const browser=await pw[engine].launch();
+ try{
+ const p=await browser.newPage({viewport:{width:320,height:690},isMobile:true,hasTouch:true});
+ p.setDefaultTimeout(9000);
+ const errors=[];
+ p.on("pageerror",e=>errors.push(e.message));
+ // Never depend on a third party to complete a local exercise.
+ await p.route("https://upload.wikimedia.org/**",r=>r.abort());
+ await p.goto(site+"?course=mtc&book=6&lesson=10#cards");
+ await p.waitForSelector("#turn");
+ assert.equal(await p.inputValue("#book"),"6");
+ assert.equal(await p.inputValue("#lessons"),"Lesson 10");
+ await p.tap("#turn");await p.tap("#again");
+ await p.reload();await p.waitForSelector("#turn");
+ assert.equal(await p.textContent("#reviewCount"),"1 word");
+ await p.selectOption("#course","class");
+ assert.equal(await p.textContent("#reviewCount"),"0 words");
+ assert.equal(await p.locator("#book option").count(),2);
+ await p.selectOption("#book","2");
+ await p.selectOption("#lessons","Lesson 1");
+ assert.equal(new URL(await p.getAttribute("#library","href")).searchParams.get("lesson"),"3");
+ assert.equal(new URL(await p.getAttribute("#meetJade","href")).searchParams.get("lesson"),"1");
+ await p.selectOption("#course","pavc");
+ await p.selectOption("#book","2");
+ await p.selectOption("#lessons","Lesson 1");
+ assert.equal(new URL(await p.getAttribute("#library","href")).searchParams.get("lesson"),"1");
+ const report=await p.evaluate(async()=>{
+   const strokes=(await (await fetch("handwriting/strokes.json")).json()).strokes;
+   let units=0,words=0,seen=new Set();
+   for(const [src,counts] of Object.entries({class:[11,4],pavc:[12,13],mtc:[15,15,12,12,10,10]})){
+     for(const [i,count] of counts.entries()){
+       const b=i+1,rows=catalog[src][b];
+       if(new Set(rows.map(c=>c.l)).size!==count)throw Error(src+b);
+       units+=count;
+       for(const c of rows){
+         if(!c.a || !c.p || !c.f || seen.has(id(c)))throw Error(c.z+" / "+id(c));
+         seen.add(id(c));words++;
+         if(!writtenAnswers(c).some(a=>norm(a)===norm(c.z)))throw Error("Missing answer: "+c.z);
+         for(const ch of c.z.match(/\p{Script=Han}/gu)||[])if(!strokes[ch])throw Error("Missing "+ch);
+       }
+     }
+   }
+   return {units,words};
+ });
+ assert.deepEqual(report,{units:114,words:5629});
+ for(const src of ["mtc","pavc","class"]){
+   await p.selectOption("#course",src);
+   await p.selectOption("#book","2");
+   await p.selectOption("#lessons",src==="class"?"December 23":"Lesson 6");
+   for(const [hash,selector] of Object.entries({home:"#library",dictation:"#reveal",cards:"#turn",learn:"#opt0",write:"#entry",test:"#begin",match:"#left0"})){
+     await p.evaluate(h=>{location.hash=h},hash);
+     await p.waitForSelector(selector);
+     if(hash==="test"){await p.click("#begin");await p.waitForSelector("#skip")}
+     const ok=await p.evaluate(([src,hash])=>{
+       if(document.documentElement.scrollWidth>innerWidth)throw Error("Overflow: "+src+" "+hash+JSON.stringify([innerWidth,document.documentElement.scrollWidth,scrollX,...[...document.querySelectorAll("*")].filter(el=>el.scrollWidth>el.clientWidth&&el.clientWidth>0).map(el=>[el.id||el.tagName,el.scrollWidth,el.clientWidth]).slice(0,15)]));
+       if(new URL($("meetJade").href).searchParams.get("course")!==src)throw Error("Call source");
+       if(hash==="home")return true;
+       return deck.length>0 && deck.every(c=>c.l===scope&&c.book===2&&(src==="class"?!c.uid:c.uid.startsWith(src+":")));
+     },[src,hash]);
+     assert(ok,src+hash);
+   }
+ }
+ await p.goto(site+"?course=pavc&book=1&lesson=1#cards");
+ await p.waitForSelector("#turn");await p.tap("#listen");
+ await p.waitForFunction(()=>player.currentTime>0);
+ await p.goto(site+"?course=mtc&book=1&lesson=1#dictation");
+ await p.waitForSelector("#listen");
+ await p.evaluate(()=>{start([Object.values(catalog.mtc).flat().find(c=>c.z==="一來一往")])});
+ await p.tap("#slow");await p.waitForFunction(()=>player.currentTime>0);
+ assert.equal(await p.evaluate(()=>player.playbackRate),.8);
+ await p.tap("#reveal");assert.equal(await p.locator("#example").count(),0);
+ assert.deepEqual(errors,[]);
+ console.log(engine,report,"sources, review, links, handwriting coverage, six modes and MP3 playback OK");
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

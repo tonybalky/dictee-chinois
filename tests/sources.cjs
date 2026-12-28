@@ -11,6 +11,12 @@ const site=process.argv[2];
  p.on("pageerror",e=>errors.push(e.message));
  // Never depend on a third party to complete a local exercise.
  await p.route("https://upload.wikimedia.org/**",r=>r.abort());
+ await p.goto(site+"?course=mtc&book=3&lesson=all#home");
+ await p.waitForSelector("#lessons option",{state:"attached"});
+ assert.equal(await p.textContent("#sourceInfo"),"851 words in this book");
+ assert.equal(await p.locator("#lessons option:checked").textContent(),"All 12 lessons");
+ await p.selectOption("#lessons","Lesson 1");
+ assert.equal(await p.textContent("#sourceInfo"),await p.evaluate(()=>source().length+" words in this lesson"));
  await p.goto(site+"?course=mtc&book=6&lesson=10#cards");
  await p.waitForSelector("#turn");
  assert.equal(await p.inputValue("#book"),"6");

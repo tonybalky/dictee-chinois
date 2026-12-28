@@ -1804,16 +1804,16 @@ dialog button{width:100%;background:#153f38;color:white}
 [data-mode=home] #notebook{grid-row:4}
 
 /* Keep the source visible while switching exercises. */
-#sourcePicker{grid-column:1/-1;flex:1 0 100%;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;align-items:center;text-align:left}
+#sourcePicker{grid-column:1/-1;flex:1 0 100%;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 8px;align-items:center;text-align:left}
 #sourcePicker label{font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase}
-#tools #course{width:100%;min-width:0;max-width:100%;font-weight:600;color:#fffbee;background-color:#16483e;border-color:#16483e;color-scheme:dark}
-#sourceInfo{grid-column:1/-1;font:500 13px/1.45 system-ui;color:#354f46;overflow-wrap:anywhere}
+#tools #course{grid-column:1/-1;width:100%;min-width:0;max-width:100%;font-weight:600;color:#fffbee;background-color:#16483e;border-color:#16483e;color-scheme:dark}
+#sourceInfo{text-align:right;font:600 13px/1.45 system-ui;color:#28584a;font-variant-numeric:tabular-nums}
 body:not([data-mode=home]) #tools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;max-width:100%}
 #tools #filters{min-width:0}
 #stage .zh,#stage .english,.pairs button,.choices button{overflow-wrap:anywhere}
 @media(max-width:600px){
- #sourcePicker{grid-template-columns:minmax(0,1fr);gap:5px}
- #tools #course{font-size:15px;padding-left:12px}
+ #sourcePicker label{font-size:10px}
+ #tools #course{font-size:clamp(14px,4vw,16px);padding-left:12px}
  #sourceInfo{font-size:12px}
 }
 @media(min-width:951px){

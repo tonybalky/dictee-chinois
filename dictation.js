@@ -191,6 +191,12 @@ function setup() {
   tutorURL.searchParams.set("book",book);
   tutorURL.searchParams.set("lesson",scope==="December 23"?6:scope.split(" ")[1]||"all");
   tutorTile.href=tutorURL.href;
+  const study = new URL($("library").href);
+  study.searchParams.set("book",book);
+  const selected = tutorURL.searchParams.get("lesson");
+  // The first two restaurant/telephone decks use the older classroom numbering.
+  study.searchParams.set("lesson", Number(book)===2 ? ({"1":"3","3":"4"}[selected] || selected) : selected);
+  $("library").href=study.href;
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
   const home = mode === "home";

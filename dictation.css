@@ -1795,3 +1795,10 @@ dialog p a{display:inline;text-decoration:underline;font:inherit}
 dialog button{width:100%;background:#153f38;color:white}
 #openMac{margin:12px 0;text-decoration:underline}
 @media(max-width:385px){[data-mode=home] footer{letter-spacing:.2px}}
+#library{display:none}
+[data-mode=home] #library{display:flex;grid-column:2;grid-row:2;align-items:center;gap:16px;background:#16483e;color:#fffaec;padding:17px 21px;border-radius:19px;font:600 22px/1.1 Georgia,serif;text-decoration:none}
+#library small{display:block;margin-top:5px;color:#d9e5d9;font:500 13px/1.35 system-ui}
+#library svg{width:32px;flex:none;fill:none;stroke:#f7cf91;stroke-linejoin:round;stroke-width:1.45}
+#library:hover{background:#22594c}
+[data-mode=home] nav{grid-row:3}
+[data-mode=home] #notebook{grid-row:4}

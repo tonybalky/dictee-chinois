@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#f3f0e4" />
     <title>Mandarin · Study modes</title>
     <link rel="preload" as="image" href="jade.webp" fetchpriority="high">
-    <link rel="stylesheet" href="dictation.css?v=17" />
+    <link rel="stylesheet" href="dictation.css?v=18" />
     <script defer src="vocabulaire.js?v=9"></script>
     <script defer src="recordings.js?v=1"></script>
     <script defer src="courses.js?v=1"></script>
     <script defer src="handwriting.js?v=10"></script>
-    <script defer src="dictation.js?v=17"></script>
+    <script defer src="dictation.js?v=18"></script>
 
   </head>
   <body data-mode="home">
@@ -45,12 +45,12 @@
         <div class="row" id="tools">
           <div id="sourcePicker">
             <label for="course">Lesson source</label>
+            <small id="sourceInfo" role="status"></small>
             <select id="course" aria-describedby="sourceInfo">
-              <option value="class">Our class · Vocabulary sheets</option>
+              <option value="class">Our class worksheets</option>
               <option value="pavc">Practical Audio-Visual Chinese</option>
-              <option value="mtc">NTNU · MTC</option>
+              <option value="mtc">NTNU · Contemporary Chinese</option>
             </select>
-            <small id="sourceInfo"></small>
           </div>
           <select id="book" aria-label="Book">
             <option value="1">Book 1</option>

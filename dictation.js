@@ -41,7 +41,7 @@ try {
 } catch {}
 const bookMenu = $("book"), courseMenu = $("course");
 const params = new URLSearchParams(location.search);
-const names = {class:"Our class",pavc:"Practical Audio-Visual Chinese",mtc:"NTNU · MTC"};
+const names = {class:"Our class",pavc:"Practical Audio-Visual Chinese",mtc:"NTNU"};
 const requestedBook = params.get("book");
 const requestedCourse = params.get("course") || (requestedBook ? "class" : prefs.course);
 let course = Object.hasOwn(names,requestedCourse) ? requestedCourse : "class";
@@ -69,15 +69,6 @@ selectBooks();
 const vocabulary = () => catalog[course][book];
 const lessonNumber = l => l==="December 23"?"6":l.split(" ")[1]||"all";
 const displayLesson = l => l==="December 23"?"Lesson 6":l;
-function lessonRanges(rows) {
-  const spans=[];
-  for(const n of rows.map(l=>Number(lessonNumber(l))).sort((a,b)=>a-b)){
-    const prev=spans.at(-1);
-    if(prev && prev[1]===n-1)prev[1]=n;
-    else spans.push([n,n]);
-  }
-  return spans.map(([a,b])=>a===b?a:a+"–"+b).join(", ");
-}
 let flags =
     prefs.flags &&
     typeof prefs.flags === "object" &&
@@ -229,14 +220,9 @@ function setup() {
   const related=course==="class" && book===2 ? ({"1":"3","3":"4"}[selected] || selected) : selected;
   study.searchParams.set("lesson",related);
   $("library").href=study.href;
-  $("library").querySelector("small").textContent=course==="mtc"?"NTNU · A Course in Contemporary Chinese":
+  $("library").querySelector("small").textContent=course==="mtc"?"Grammar, vocabulary & audio":
     "Practical Audio-Visual Chinese"+(course==="class"?" · Related material":"")+(related!=="all"?" · Lesson "+related:"");
   const lessons=[...new Set(vocabulary().map(c=>c.l))];
-  const description=course==="class"?"Class sheets "+lessonRanges(lessons)
-    :course==="mtc"?"A Course in Contemporary Chinese · NTNU numbering":"Illustrated textbook · Textbook numbering";
-  const wordCount=vocabulary().filter(c=>scope==="All" || c.l===scope).length;
-  const topic=course!=="class" && selected!=="all" ? " · "+courses[course][book][selected].title : "";
-  $("sourceInfo").textContent=description+" · "+lessons.length+" lessons · "+wordCount+" words"+topic;
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
   const home = mode === "home";
@@ -258,6 +244,9 @@ function setup() {
   stage.hidden = home && hasWords;
   $("status").hidden = home;
   if (!marked().length) review = false;
+  const wordCount=source().length;
+  $("sourceInfo").textContent=wordCount+(wordCount===1?" word":" words")+
+    (review?" to review":scope==="All"?" in this book":" in this lesson");
   sel.replaceChildren();
   const empty = !vocabulary().length;
   sel.parentElement.hidden = empty;
@@ -280,7 +269,7 @@ function setup() {
     return;
   }
   for(const l of ["All",...lessons]){
-    const label=l==="All"?"All lessons":displayLesson(l);
+    const label=l==="All"?"All "+lessons.length+(course==="class"?" worksheets":" lessons"):displayLesson(l);
     const title=course!=="class" && l!=="All"?courses[course][book][lessonNumber(l)].title:"";
     sel.add(new Option(title?label+" · "+title:label,l));
   }

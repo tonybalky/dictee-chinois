@@ -41,7 +41,7 @@ try {
 } catch {}
 const bookMenu = $("book"), courseMenu = $("course");
 const params = new URLSearchParams(location.search);
-const names = {class:"Our class",pavc:"Practical Audio-Visual Chinese",mtc:"NTNU"};
+const names = {class:"Our class",pavc:"NTU Manual",mtc:"NTNU"};
 const requestedBook = params.get("book");
 const requestedCourse = params.get("course") || (requestedBook ? "class" : prefs.course);
 let course = Object.hasOwn(names,requestedCourse) ? requestedCourse : "class";
@@ -67,7 +67,8 @@ function selectBooks(){
 }
 selectBooks();
 const vocabulary = () => catalog[course][book];
-const lessonNumber = l => l==="December 23"?"6":l.split(" ")[1]||"all";
+const isRange=l=>/^\d+-\d+$/.test(l);
+const lessonNumber = l => isRange(l)?l:l==="December 23"?"6":l.split(" ")[1]||"all";
 const displayLesson = l => l==="December 23"?"Lesson 6":l;
 let flags =
     prefs.flags &&
@@ -80,13 +81,17 @@ let flags =
     [...new Set(vocabulary().map((c) => c.l))].find(
       (l) => (prefs.course||"class")===course && (!requestedBook || prefs.book===book) && legacy(l) === prefs.scope,
     ) || "All";
-const requestedLesson = new URLSearchParams(location.search).get("lesson");
+const lessonStops=()=>[...new Set(vocabulary().map(c=>Number(lessonNumber(c.l))))].sort((a,b)=>a-b);
+const requestedLesson = params.get("lesson") || (!requestedBook && (prefs.course||"class")===course && isRange(prefs.scope)?prefs.scope:null);
 if (requestedLesson==="all") scope="All";
+else if(LessonRange.valid(requestedLesson,lessonStops())) scope=requestedLesson;
 else if (requestedLesson) {
   const target = course==="class" && book===2 && requestedLesson==="6" ? "December 23" : "Lesson "+requestedLesson;
   scope=vocabulary().some(c=>c.l===target)?target:"All";
 }
-const marked = () => vocabulary().filter((c) => flags[id(c)]);
+const inRange=c=>!isRange(scope)||LessonRange.contains(scope,Number(lessonNumber(c.l)));
+const reviewPool=()=>vocabulary().filter(inRange);
+const marked = () => reviewPool().filter((c) => flags[id(c)]);
 const notebook = $("notebook");
 const missedBefore = new Set([
   ...Object.keys(flags).filter(k => flags[k]),
@@ -95,10 +100,10 @@ const missedBefore = new Set([
 function refreshNotebook() {
   const pending = marked();
   for (const c of pending) missedBefore.add(id(c));
-  const learned = vocabulary().filter(c => missedBefore.has(id(c)) && !flags[id(c)]);
+  const learned = reviewPool().filter(c => missedBefore.has(id(c)) && !flags[id(c)]);
   $("reviewCount").textContent = pending.length + (pending.length === 1 ? " word" : " words");
   $("reviewHint").textContent = pending.length
-    ? names[course] + " · Book " + book + " · Missed or skipped across all lessons"
+    ? names[course] + " · Book " + book + (isRange(scope)?" · Lessons "+scope.replace("-","–"):" · Missed or skipped across all lessons")
     : names[course] + " · Book " + book + " · Missed and skipped words appear here";
   $("practiceMissed").hidden = !pending.length;
   if (!notebook.open) { $("reviewWords").replaceChildren(); return; }
@@ -156,7 +161,7 @@ function flag(c, ok) {
 function updateReview() {
   refreshNotebook();
   $("review").textContent = review
-    ? "All lessons"
+    ? (isRange(scope)?"Back to range":"All lessons")
     : "Review · " + marked().length;
   $("review").disabled = !review && !marked().length;
   $("review").title = "Words to review in Book " + book + " on this browser";
@@ -164,7 +169,7 @@ function updateReview() {
 const source = () =>
   review
     ? marked()
-    : vocabulary().filter((c) => scope === "All" || c.l === scope);
+    : vocabulary().filter((c) => scope === "All" || c.l === scope || (isRange(scope)&&inRange(c)));
 let mode,
   review = false,
   deck,
@@ -218,10 +223,15 @@ function setup() {
   const study=new URL(course==="mtc"?"/mtc/":"/library/",tutorURL);
   study.searchParams.set("book",book);
   const related=course==="class" && book===2 ? ({"1":"3","3":"4"}[selected] || selected) : selected;
-  study.searchParams.set("lesson",related);
+  let libraryLesson=related;
+  if(course==="class" && isRange(scope)){
+    const mapped=lessonStops().filter(n=>LessonRange.contains(scope,n)).map(n=>book===2?({1:3,3:4}[n]||n):n);
+    libraryLesson=mapped[0]+"-"+mapped.at(-1);
+  }
+  study.searchParams.set("lesson",libraryLesson);
   $("library").href=study.href;
   $("library").querySelector("small").textContent=course==="mtc"?"Grammar, vocabulary & audio":
-    "Practical Audio-Visual Chinese"+(course==="class"?" · Related material":"")+(related!=="all"?" · Lesson "+related:"");
+    "NTU Manual"+(course==="class"?" · Related material":"")+(libraryLesson!=="all"?(isRange(libraryLesson)?" · Lessons ":" · Lesson ")+libraryLesson.replace("-","–"):"");
   const lessons=[...new Set(vocabulary().map(c=>c.l))];
   const hash = location.hash.slice(1);
   mode = Object.hasOwn(modes, hash) ? hash : "home";
@@ -246,7 +256,7 @@ function setup() {
   if (!marked().length) review = false;
   const wordCount=source().length;
   $("sourceInfo").textContent=wordCount+(wordCount===1?" word":" words")+
-    (review?" to review":scope==="All"?" in this book":" in this lesson");
+    (review?" to review":scope==="All"?" in this book":isRange(scope)?" in this range":" in this lesson");
   sel.replaceChildren();
   const empty = !vocabulary().length;
   sel.parentElement.hidden = empty;
@@ -273,6 +283,13 @@ function setup() {
     const title=course!=="class" && l!=="All"?courses[course][book][lessonNumber(l)].title:"";
     sel.add(new Option(title?label+" · "+title:label,l));
   }
+  if(isRange(scope))sel.add(new Option("Lessons "+scope.replace("-","–"),scope));
+  LessonRange.mount($("rangePicker"),lessonStops(),selected,next=>{
+    scope=next==="all"?"All":isRange(next)?next:lessons.find(l=>lessonNumber(l)===next);
+    review=false;
+    save();
+    setup();
+  });
   if (review) sel.add(new Option("Review list", "review"));
   sel.value = review ? "review" : scope;
   if (home) {
@@ -330,6 +347,7 @@ bookMenu.onchange = () => {
   setup();
 };
 sel.onchange = () => {
+  if(sel.value==="review")return;
   review = false;
   scope = sel.value;
   save();
@@ -337,7 +355,7 @@ sel.onchange = () => {
 };
 on("review", () => {
   review = !review;
-  if (!review) scope = "All";
+  if (!review && !isRange(scope)) scope = "All";
   save();
   setup();
 });
@@ -671,7 +689,7 @@ function writtenAnswers(c){
   return [...forms(c.z),...pinyin].filter(v=>norm(v));
 }
 function ask(c, type) {
-  const pool = vocabulary().filter(
+  const pool = reviewPool().filter(
     (x) =>
       x.z !== c.z && x.f !== c.f &&
       ![["哪裡", "哪兒"], ["這裡", "這兒"], ["那裡", "那兒"],

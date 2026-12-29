@@ -80,6 +80,29 @@ const site=process.argv[2];
  await p.tap("#slow");await p.waitForFunction(()=>player.currentTime>0);
  assert.equal(await p.evaluate(()=>player.playbackRate),.8);
  await p.tap("#reveal");assert.equal(await p.locator("#example").count(),0);
+ await p.goto(site+"?course=pavc&book=2&lesson=all#home");
+ const line=p.locator("#rangePicker .line");
+ await line.scrollIntoViewIfNeeded();
+ const rect=await line.boundingBox();
+ await p.mouse.move(rect.x+rect.width,rect.y+2);
+ await p.mouse.down();
+ await p.mouse.move(rect.x+rect.width*5/12,rect.y+2,{steps:6});
+ await p.mouse.up();
+ assert.equal(await p.inputValue("#lessons"),"1-6");
+ assert.equal(await p.textContent("#sourceInfo"),"46 words in this range");
+ await p.reload();
+ await p.waitForSelector("#rangePicker .line");
+ assert.equal(await p.inputValue("#lessons"),"1-6");
+ for(const name of ["cards","test","write","learn","dictation","match"]){
+   await p.evaluate(m=>location.hash=m,name);
+   await p.waitForFunction(m=>mode===m,name);
+   assert(await p.evaluate(()=>deck.length>0 && deck.every(c=>+lessonNumber(c.l)<=6) &&
+     reviewPool().every(c=>+lessonNumber(c.l)<=6)));
+ }
+ await p.locator('[aria-label="First lesson"]').press("ArrowRight");
+ assert.equal(await p.inputValue("#lessons"),"2-6");
+ await p.selectOption("#lessons","Lesson 4");
+ assert.equal(await p.inputValue("#lessons"),"Lesson 4");
  assert.deepEqual(errors,[]);
  console.log(engine,report,"sources, review, links, handwriting coverage, six modes and MP3 playback OK");
  }finally{await browser.close()}

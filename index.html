@@ -6,12 +6,14 @@
     <meta name="theme-color" content="#f3f0e4" />
     <title>Mandarin · Study modes</title>
     <link rel="preload" as="image" href="jade.webp" fetchpriority="high">
-    <link rel="stylesheet" href="dictation.css?v=18" />
+    <link rel="stylesheet" href="dictation.css?v=19" />
     <script defer src="vocabulaire.js?v=9"></script>
     <script defer src="recordings.js?v=1"></script>
     <script defer src="courses.js?v=1"></script>
     <script defer src="handwriting.js?v=10"></script>
-    <script defer src="dictation.js?v=18"></script>
+    <link rel="stylesheet" href="lesson-range.css?v=1">
+    <script defer src="lesson-range.js?v=1"></script>
+    <script defer src="dictation.js?v=19"></script>
 
   </head>
   <body data-mode="home">
@@ -48,7 +50,7 @@
             <small id="sourceInfo" role="status"></small>
             <select id="course" aria-describedby="sourceInfo">
               <option value="class">Our class worksheets</option>
-              <option value="pavc">Practical Audio-Visual Chinese</option>
+              <option value="pavc">NTU Manual</option>
               <option value="mtc">NTNU · Contemporary Chinese</option>
             </select>
           </div>
@@ -60,6 +62,7 @@
             <select id="lessons" aria-label="Lesson"></select>
             <div id="settings"></div>
           </div>
+          <div id="rangePicker" class="lessonRange"></div>
         </div>
         <a id="library" href="https://jade-voice-tonybalky.vercel.app/library/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>

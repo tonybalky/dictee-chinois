@@ -1,0 +1,12 @@
+.lessonRange{grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box;padding:10px 15px 9px;background:#fffdf4ed;border:1px solid #244e3f26;border-radius:16px;color:#16483e;font:500 13px/1.25 system-ui;text-align:left;user-select:none;-webkit-user-select:none}
+.lessonRange .limits,.lessonRange .ticks{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.lessonRange .limits strong{font:700 13px/1.25 system-ui;text-align:right}
+.lessonRange .rail{position:relative;height:36px;cursor:pointer;touch-action:none;margin:0 -8px}
+.lessonRange .line{position:absolute;inset:16px 13px;height:5px;border-radius:6px;background:linear-gradient(to right,#d4dfd8 var(--from),#187459 var(--from) var(--to),#d4dfd8 var(--to))}
+.lessonRange .line:before,.lessonRange .line:after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%);left:var(--from);width:17px;height:17px;background:#176049;border:3px solid #fffdf6;box-shadow:0 1px 4px #113a3650;border-radius:50%}
+.lessonRange .line:after{left:var(--to)}
+.lessonRange .rail input[type=range]{pointer-events:none;opacity:0;position:absolute;inset:0;margin:0;padding:0;min-width:0;width:100%;height:100%;min-height:0}
+.lessonRange .rail:focus-within{outline:2px solid #bc552d;border-radius:12px}
+.lessonRange .ticks{margin:0 5px;gap:0;color:#687672;font:500 11px/1.1 system-ui}
+.lessonRange .ticks span{width:0;display:flex;justify-content:center}
+.lessonRange .ticks .included{color:#15523f;font-weight:750}

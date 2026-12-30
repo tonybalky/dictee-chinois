@@ -55,7 +55,7 @@ for (const [src,books] of Object.entries(courses)) {
   catalog[src]={};
   for(const [b,units] of Object.entries(books)){
     catalog[src][b]=Object.entries(units).flatMap(([n,m])=>m.words.map(([z,p,f],i)=>({
-      book:Number(b),l:"Lesson "+n,z,p,f,unit:n,wordIndex:i,
+      source:src,book:Number(b),l:"Lesson "+n,z,p,f,unit:n,wordIndex:i,
       a:pronunciationFiles[z+"|"+p]?.[0],recording:pronunciationFiles[z+"|"+p]?.[1],
       uid:[src,b,n,z,p,i].join(":")
     })));
@@ -588,10 +588,10 @@ function show() {
   ask(c, mode === "write" ? "written" : deck[i].type);
 }
 function cardBack(c) {
-  if(course==="class")return CardContext.render(c.z,[c.wordType,c.x,c.y,c.t],sound);
-  if(course==="pavc"){
-    const key=book+"/"+c.unit;
-    const credit='<a href="https://drive.google.com/file/d/'+cardData.sources[key]+'/view" target="_blank" rel="noopener noreferrer">Word source · NTU Manual '+book+' · Lesson '+c.unit+' · No. '+(c.wordIndex+1)+' ↗</a>';
+  if(!c.source)return CardContext.render(c.z,[c.wordType,c.x,c.y,c.t],sound);
+  if(c.source==="pavc"){
+    const key=c.book+"/"+c.unit;
+    const credit='<a href="https://drive.google.com/file/d/'+cardData.sources[key]+'/view" target="_blank" rel="noopener noreferrer">Word source · NTU Manual '+c.book+' · Lesson '+c.unit+' · No. '+(c.wordIndex+1)+' ↗</a>';
     return CardContext.render(c.z,cardData.manual[key][c.wordIndex],"",credit);
   }
   return '<div id="cardUsage" aria-live="polite">Loading example…</div>';
@@ -622,7 +622,7 @@ function flash() {
     '<div class="wrap">' +
     (back
       ? '<div class="paper back">' +
-        btn("turn", answer(course==="mtc"?{...c,f:c.f.replace(/^\(\s*[A-Z][A-Za-z-]*\s*\)\s*/,"")}:c)) +
+        btn("turn", answer(c.source==="mtc"?{...c,f:c.f.replace(/^\(\s*[A-Z][A-Za-z-]*\s*\)\s*/,"")}:c)) +
         cardBack(c) +
         "</div>"
       : front) +
@@ -631,7 +631,7 @@ function flash() {
     actions(
       btn("prev", "←", "arrow") + gradeButtons() + btn("next", "→", "arrow"),
     );
-  if(back && course==="mtc")loadUsage(c);
+  if(back && c.source==="mtc")loadUsage(c);
   $("prev").disabled = !i;
   if (flags[id(c)]) $("status").textContent = "Saved in Review · Book " + book;
   $("again").title = "Save this word to Review";

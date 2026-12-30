@@ -47,12 +47,15 @@ const requestedCourse = params.get("course") || (requestedBook ? "class" : prefs
 let course = Object.hasOwn(names,requestedCourse) ? requestedCourse : "class";
 let book = Number(requestedBook || (course===(prefs.course||"class") && prefs.book) || (course==="class"?2:1));
 const catalog = {class:{}};
-for (const c of cards) (catalog.class[c.book] ||= []).push(c);
+cards.forEach((c,i)=>{
+  c.wordType=cardData.labels[i];
+  (catalog.class[c.book] ||= []).push(c);
+});
 for (const [src,books] of Object.entries(courses)) {
   catalog[src]={};
   for(const [b,units] of Object.entries(books)){
     catalog[src][b]=Object.entries(units).flatMap(([n,m])=>m.words.map(([z,p,f],i)=>({
-      book:Number(b),l:"Lesson "+n,z,p,f,
+      book:Number(b),l:"Lesson "+n,z,p,f,unit:n,wordIndex:i,
       a:pronunciationFiles[z+"|"+p]?.[0],recording:pronunciationFiles[z+"|"+p]?.[1],
       uid:[src,b,n,z,p,i].join(":")
     })));
@@ -584,6 +587,26 @@ function show() {
   }
   ask(c, mode === "write" ? "written" : deck[i].type);
 }
+function cardBack(c) {
+  if(course==="class")return CardContext.render(c.z,[c.wordType,c.x,c.y,c.t],sound);
+  if(course==="pavc"){
+    const key=book+"/"+c.unit;
+    const credit='<a href="https://drive.google.com/file/d/'+cardData.sources[key]+'/view" target="_blank" rel="noopener noreferrer">Word source · NTU Manual '+book+' · Lesson '+c.unit+' · No. '+(c.wordIndex+1)+' ↗</a>';
+    return CardContext.render(c.z,cardData.manual[key][c.wordIndex],"",credit);
+  }
+  return '<div id="cardUsage" aria-live="polite">Loading example…</div>';
+}
+function loadUsage(c){
+  const target=$("cardUsage");
+  if(!target)return;
+  CardContext.book(c.book).then(units=>{
+    if(target.isConnected)target.innerHTML=CardContext.render(c.z,units[c.unit][c.wordIndex]);
+  }).catch(()=>{
+    if(!target.isConnected)return;
+    target.innerHTML=btn("retryExample","Retry example");
+    on("retryExample",()=>loadUsage(c));
+  });
+}
 function flash() {
   clear();
   const c = deck[i];
@@ -599,8 +622,8 @@ function flash() {
     '<div class="wrap">' +
     (back
       ? '<div class="paper back">' +
-        btn("turn", answer(c)) +
-        example(c) +
+        btn("turn", answer(course==="mtc"?{...c,f:c.f.replace(/^\(\s*[A-Z][A-Za-z-]*\s*\)\s*/,"")}:c)) +
+        cardBack(c) +
         "</div>"
       : front) +
     speaker() +
@@ -608,6 +631,7 @@ function flash() {
     actions(
       btn("prev", "←", "arrow") + gradeButtons() + btn("next", "→", "arrow"),
     );
+  if(back && course==="mtc")loadUsage(c);
   $("prev").disabled = !i;
   if (flags[id(c)]) $("status").textContent = "Saved in Review · Book " + book;
   $("again").title = "Save this word to Review";

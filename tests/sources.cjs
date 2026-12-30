@@ -103,6 +103,20 @@ const site=process.argv[2];
  assert.equal(await p.inputValue("#lessons"),"2-6");
  await p.selectOption("#lessons","Lesson 4");
  assert.equal(await p.inputValue("#lessons"),"Lesson 4");
+ await p.goto(site+"?course=pavc&book=2&lesson=1-6#cards");
+ await p.click("#yes");
+ await p.click("#yes");
+ assert.equal(await p.locator(".cx").count(),0);
+ await p.click("#turn");
+ assert.match(await p.innerText(".cx-alt"),/我的感冒好了/);
+ await p.evaluate(()=>{i=deck.findIndex(c=>c.z==="往");back=true;flash()});
+ assert.match(await p.innerText(".cx-hint"),/direction/);
+ assert.match(await p.getAttribute(".cx-source a","href"),/1gTV8Gr_Ne6USi10Rk6Da8sBgagLB2PKU/);
+ assert.deepEqual(await p.evaluate(async()=>{
+   const books=await Promise.all([1,2,3,4,5,6].map(CardContext.book));
+   const count=b=>Object.values(b).flat().filter(([tag,x,y])=>tag&&x&&y).length;
+   return [cardData.labels.filter(Boolean).length,count(cardData.manual),books.reduce((n,b)=>n+count(b),0)];
+ }),[472,225,4932]);
  assert.deepEqual(errors,[]);
  console.log(engine,report,"sources, review, links, handwriting coverage, six modes and MP3 playback OK");
  }finally{await browser.close()}

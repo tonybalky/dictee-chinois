@@ -1,0 +1,20 @@
+.cx{width:100%;max-width:650px;box-sizing:border-box;min-width:0;margin:12px auto 0;padding:14px 17px;border-radius:18px;background:#eef4e9;border:1px solid #d9e5d5;color:#163e36;text-align:left;font:15px/1.45 system-ui;overflow-wrap:anywhere}
+.cx-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.cx-header span:first-child{background:#155648;color:#fffdf2;border-radius:14px;padding:4px 10px;font:600 12px/1.35 system-ui}
+.cx-header span:last-child,.cx-alt b{font:700 10px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#4b685d}
+.cx .cx-line{position:relative;display:grid;gap:4px;width:100%;box-sizing:border-box;padding:3px 0;color:inherit;font:inherit;background:none;border:0;text-align:left;border-radius:0;min-height:0;white-space:normal}
+.cx button.cx-line{padding-right:26px}
+.cx .cx-line svg{position:absolute;top:10px;right:0}
+.cx .cx-zh{font:500 clamp(20px,3vw,25px)/1.5 "PingFang TC","Noto Sans TC",sans-serif}
+.cx mark{color:#913815;background:#fde3bd;border-radius:4px;padding:0 1px;font-weight:650}
+.cx .cx-py{font:500 15px/1.4 system-ui;color:#925034}
+.cx .cx-en{font:400 15px/1.4 system-ui}
+.cx .cx-hint,.cx .cx-alt{border-top:1px solid #cbdccd;padding-top:8px;margin-top:7px;font-size:14px}
+.cx .cx-source{margin-top:9px;font-size:11px;line-height:1.5;color:#456658}
+.cx .cx-source a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
+[data-mode=cards] .paper.back:has(.cx){height:auto;max-height:none;min-width:0;padding-top:46px}
+[data-mode=cards] .paper.back:has(.cx) #turn{min-height:0;padding:0}
+[data-mode=cards] .paper.back:has(.cx) .zh{font-size:clamp(35px,6vw,60px)}
+[data-mode=cards] .paper.back:has(.cx) .english{font-size:clamp(19px,3vw,26px)}
+@media(max-width:500px){.cx{padding:11px 12px}.cx .cx-py,.cx .cx-en{font-size:14px}.cx .cx-header{margin-bottom:3px}}
+#cardUsage{width:100%;min-width:0}
